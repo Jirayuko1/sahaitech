@@ -108,11 +108,11 @@ export function LiveChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end">
       {/* Chat Window */}
       {isOpen && (
         <div
-          className="mb-3 w-[calc(100vw-2rem)] sm:w-[375px] max-w-[390px] bg-[#0E1013] rounded-xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] border border-white/[0.12] overflow-hidden flex flex-col"
+          className="mb-3 w-[calc(100vw-1.5rem)] sm:w-[380px] max-w-[390px] bg-[#0E1013] rounded-xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] border border-white/[0.12] overflow-hidden flex flex-col"
           role="dialog"
           aria-label="แชทด่วนกับทีม SahaiTech"
         >
@@ -171,7 +171,7 @@ export function LiveChatWidget() {
                     value={leadName}
                     onChange={(e) => setLeadName(e.target.value)}
                     placeholder="เช่น คุณธนพล / บจก. สหพัฒน์"
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#0E1013] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0E1013] px-3 py-2 text-base sm:text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
                 </div>
 
@@ -186,7 +186,7 @@ export function LiveChatWidget() {
                     value={leadContact}
                     onChange={(e) => setLeadContact(e.target.value)}
                     placeholder="เช่น 089-xxx-xxxx หรือ @lineid"
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#0E1013] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0E1013] px-3 py-2 text-base sm:text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
                 </div>
 
@@ -210,7 +210,7 @@ export function LiveChatWidget() {
             </div>
           ) : (
             /* Step 2: Active Live Chat Room */
-            <div className="flex flex-col h-[390px] max-h-[68vh] bg-[#08090A]">
+            <div className="flex flex-col h-[390px] max-h-[68dvh] bg-[#08090A]">
               {/* Visitor Info Strip + LINE Handoff */}
               <div className="px-3.5 py-2 bg-[#0E1013] border-b border-white/[0.07] flex items-center justify-between gap-2 text-[11px]">
                 <span className="text-[#9DA3AE] truncate">
@@ -286,7 +286,7 @@ export function LiveChatWidget() {
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder="พิมพ์คำถามที่ต้องการสอบถาม..."
-                  className="flex-1 rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
+                  className="flex-1 rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-base sm:text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                 />
                 <button
                   type="submit"

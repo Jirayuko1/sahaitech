@@ -234,7 +234,7 @@ export function ClientPortal({
     <div
       className={`bg-[#08090A] text-[#F7F8F8] overflow-hidden flex flex-col ${
         mode === 'modal'
-          ? 'rounded-2xl max-w-5xl w-full shadow-2xl border border-white/[0.12] max-h-[90vh]'
+          ? 'rounded-t-2xl sm:rounded-2xl max-w-5xl w-full shadow-2xl border-t sm:border border-white/[0.12] max-h-[92dvh]'
           : 'min-h-screen w-full'
       }`}
       onClick={(e) => e.stopPropagation()}
@@ -349,7 +349,7 @@ export function ClientPortal({
                     value={projectIdInput}
                     onChange={(e) => setProjectIdInput(e.target.value)}
                     placeholder="เช่น SHT-2026"
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 font-mono text-sm font-semibold uppercase text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 font-mono text-base sm:text-sm font-semibold uppercase text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
                 </div>
 
@@ -366,7 +366,7 @@ export function ClientPortal({
                     value={pinInput}
                     onChange={(e) => setPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
                     placeholder="••••"
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 font-mono text-sm tracking-[0.35em] font-semibold text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 font-mono text-base sm:text-sm tracking-[0.35em] font-semibold text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
                 </div>
 
@@ -657,7 +657,7 @@ export function ClientPortal({
                     value={commentText}
                     onChange={(e) => setCommentText(e.target.value)}
                     placeholder="เช่น ขอเพิ่มช่องกรอกเลขผู้เสียภาษีในใบเสร็จ หรือแนบไฟล์โลโก้ใหม่..."
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] p-3 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] p-3 text-base sm:text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
 
                   <div>
@@ -736,7 +736,7 @@ export function ClientPortal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label="SahaiTech Client Portal"

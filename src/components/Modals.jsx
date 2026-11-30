@@ -16,19 +16,19 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="privacy-modal-title"
       onClick={onClose}
     >
       <div
-        className="bg-[#0E1013] text-[#F7F8F8] rounded-xl max-w-xl w-full overflow-hidden shadow-2xl border border-white/[0.12]"
+        className="bg-[#0E1013] text-[#F7F8F8] rounded-t-2xl sm:rounded-xl max-w-xl w-full overflow-hidden shadow-2xl border-t sm:border border-white/[0.12] max-h-[88dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 bg-[#0B0C0E] border-b border-white/[0.08] flex items-center justify-between">
+        <div className="px-5 sm:px-6 py-4 bg-[#0B0C0E] border-b border-white/[0.08] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-emerald-400" />
+            <Shield className="w-4 h-4 text-[#9DA3AE]" />
             <h3 id="privacy-modal-title" className="font-semibold text-sm sm:text-[15px]">
               นโยบายความเป็นส่วนตัว (Privacy Policy)
             </h3>
@@ -37,13 +37,13 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่างนโยบายความเป็นส่วนตัว"
-            className="p-1 rounded-md text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06]"
+            className="p-1.5 rounded-md text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-6 space-y-4 max-h-[68vh] overflow-y-auto thin-scroll text-xs sm:text-[13px] text-[#9DA3AE] leading-relaxed">
+        <div className="p-5 sm:p-6 space-y-4 flex-1 overflow-y-auto thin-scroll text-xs sm:text-[13px] text-[#9DA3AE] leading-relaxed">
           {PRIVACY_POLICY_SECTIONS.map((sec) => (
             <div key={sec.heading}>
               <h4 className="font-semibold text-[#F7F8F8] mb-1">{sec.heading}</h4>
@@ -52,7 +52,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
           ))}
         </div>
 
-        <div className="px-6 py-3.5 bg-[#0B0C0E] border-t border-white/[0.08] flex items-center justify-between">
+        <div className="px-5 sm:px-6 py-3.5 bg-[#0B0C0E] border-t border-white/[0.08] flex items-center justify-between shrink-0">
           <span className="text-[11px] font-mono text-[#8C929C]">UPDATED · 2026</span>
           <button
             type="button"
@@ -111,14 +111,14 @@ export function LineContactModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="line-modal-title"
       onClick={onClose}
     >
       <div
-        className="bg-[#0E1013] text-[#F7F8F8] rounded-xl max-w-sm w-full p-6 text-center shadow-2xl border border-white/[0.12] relative space-y-4"
+        className="bg-[#0E1013] text-[#F7F8F8] rounded-t-2xl sm:rounded-xl max-w-sm w-full p-6 text-center shadow-2xl border-t sm:border border-white/[0.12] relative space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <button

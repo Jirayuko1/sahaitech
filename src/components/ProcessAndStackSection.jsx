@@ -60,16 +60,18 @@ export function ProcessAndStackSection() {
   return (
     <section
       id="process"
-      className="py-16 sm:py-20 lg:py-24 bg-[#08090A] linear-section-band border-b border-white/[0.07]"
+      className="py-12 sm:py-16 lg:py-24 bg-[#08090A] linear-section-band border-b border-white/[0.07]"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         {/* Header */}
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs text-[#8A909B] mb-2.5">04 — ขั้นตอนการทำงานและเทคโนโลยี</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#F7F8F8] tracking-[-0.02em] leading-[1.24]">
-            ขั้นตอนการทำงาน 4 ขั้นตอนที่ตรวจสอบได้จริง
-          </h2>
-          <p className="text-[#9DA3AE] text-sm sm:text-base leading-relaxed mt-3">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs text-[#8A909B] mb-2">04 — ขั้นตอนการทำงานและเทคโนโลยี</p>
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-semibold text-[#F7F8F8] tracking-[-0.02em] leading-[1.24]">
+              ขั้นตอนการทำงาน 4 ขั้นตอนที่ตรวจสอบได้จริง
+            </h2>
+          </div>
+          <p className="text-[#9DA3AE] text-sm sm:text-[15px] max-w-md leading-relaxed">
             กำหนดสิ่งส่งมอบชัดเจนในทุกเฟส ลดความเสี่ยงเรื่องงานไม่ตรงสเปกหรือล่าช้าเกินกำหนด
           </p>
         </div>
@@ -77,24 +79,32 @@ export function ProcessAndStackSection() {
         {/* 4-Step Unified Linear Hairline Grid */}
         <div className="rounded-xl border border-white/[0.08] bg-white/[0.08] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden">
           {WORK_PROCESS_STEPS.map((item, index) => (
-            <div key={item.step} className="bg-[#0D0F12] p-6 flex flex-col justify-between">
+            <div key={item.step} className="bg-[#0D0F12] p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-5">
-                  <span className="w-8 h-8 rounded-lg font-mono text-xs font-semibold flex items-center justify-center bg-white/[0.05] border border-white/[0.1] text-[#F7F8F8]">
-                    {item.step}
+                {/* Compact inline step number + title on mobile, classic stacked on sm+ */}
+                <div className="flex items-center justify-between gap-3 mb-3 sm:mb-5">
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-lg font-mono text-xs font-semibold flex items-center justify-center bg-white/[0.05] border border-white/[0.1] text-[#F7F8F8] shrink-0">
+                      {item.step}
+                    </span>
+                    <h3 className="sm:hidden text-[15px] font-semibold text-[#F7F8F8] leading-snug">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <span className="font-mono text-[10px] text-[#8A909B] shrink-0">
+                    PHASE 0{index + 1}
                   </span>
-                  <span className="font-mono text-[10px] text-[#8A909B]">PHASE 0{index + 1}</span>
                 </div>
 
-                <h3 className="text-base font-semibold text-[#F7F8F8] leading-snug">
+                <h3 className="hidden sm:block text-base font-semibold text-[#F7F8F8] leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-[13px] text-[#9DA3AE] leading-relaxed mt-2.5">
+                <p className="text-[13px] text-[#9DA3AE] leading-relaxed mt-1 sm:mt-2.5">
                   {item.description}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/[0.06]">
+              <div className="mt-4 sm:mt-6 pt-3.5 sm:pt-4 border-t border-white/[0.06]">
                 <p className="text-[10px] font-mono text-[#8A909B] uppercase">สิ่งส่งมอบ</p>
                 <p className="text-xs font-medium text-[#D0D6E0] mt-1 flex items-start gap-1.5">
                   <FileCheck2 className="w-3.5 h-3.5 text-[#9DA3AE] shrink-0 mt-0.5" />
@@ -106,11 +116,11 @@ export function ProcessAndStackSection() {
         </div>
 
         {/* Fair Terms + Tech Stack Bento */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Fair Terms */}
-          <div className="lg:col-span-5 linear-card rounded-xl p-6 flex flex-col justify-between">
+          <div className="lg:col-span-5 linear-card rounded-xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8A909B] mb-3">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8A909B] mb-2.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#9DA3AE]" />
                 <span>การรับประกันและเงื่อนไข</span>
               </div>
@@ -134,34 +144,36 @@ export function ProcessAndStackSection() {
             </div>
           </div>
 
-          {/* Tech Stack */}
-          <div className="lg:col-span-7 linear-card rounded-xl p-6 flex flex-col justify-between">
+          {/* Tech Stack (Compact 2-col on mobile, 3-col on lg+) */}
+          <div className="lg:col-span-7 linear-card rounded-xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5">
                 <div>
                   <p className="font-mono text-xs text-[#8A909B]">เทคโนโลยีที่ใช้พัฒนา</p>
                   <h3 className="text-lg font-semibold text-[#F7F8F8] mt-1">
                     มาตรฐานสากลที่รองรับการขยายระยะยาว
                   </h3>
                 </div>
-                <span className="text-[11px] font-mono text-[#8A909B]">Clean Architecture</span>
+                <span className="text-[11px] font-mono text-[#8A909B] hidden sm:inline">
+                  Clean Architecture
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
                 {TECH_STACK.map((tech) => (
                   <div
                     key={tech.name}
-                    className="rounded-lg bg-[#08090A] border border-white/[0.07] hover:border-white/[0.15] p-3.5 space-y-2 transition-colors"
+                    className="rounded-lg bg-[#08090A] border border-white/[0.07] hover:border-white/[0.15] p-3 sm:p-3.5 space-y-2 transition-colors"
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-md bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
                         <TechLogo name={tech.name} />
                       </div>
-                      <div>
-                        <p className="font-medium text-[13px] text-[#F7F8F8] leading-tight">
+                      <div className="min-w-0">
+                        <p className="font-medium text-xs sm:text-[13px] text-[#F7F8F8] leading-tight truncate">
                           {tech.name}
                         </p>
-                        <p className="font-mono text-[10px] text-[#8A909B]">{tech.role}</p>
+                        <p className="font-mono text-[10px] text-[#8A909B] truncate">{tech.role}</p>
                       </div>
                     </div>
                     <p className="text-[11px] text-[#9DA3AE] leading-relaxed">{tech.benefit}</p>

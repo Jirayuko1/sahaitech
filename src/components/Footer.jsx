@@ -5,11 +5,11 @@ import { BRAND_CONFIG, NAV_LINKS } from '../data/portfolioData';
 
 export function Footer({ onOpenPrivacy, onOpenPortal }) {
   return (
-    <footer className="bg-[#08090A] text-[#9DA3AE] border-t border-white/[0.08] pt-14 pb-24 sm:pb-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.07]">
+    <footer className="bg-[#08090A] text-[#9DA3AE] border-t border-white/[0.08] pt-12 sm:pt-14 pb-24 sm:pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/[0.07]">
           {/* Brand Summary */}
-          <div className="md:col-span-5 space-y-3.5">
+          <div className="sm:col-span-2 lg:col-span-5 space-y-3.5">
             <div className="flex items-center gap-2.5">
               <BrandMark size={26} />
               <span className="font-semibold text-[15px] text-[#F7F8F8]">SahaiTech</span>
@@ -23,9 +23,9 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
           </div>
 
           {/* Navigation */}
-          <div className="md:col-span-3 space-y-3 text-[13px]">
+          <div className="lg:col-span-3 space-y-3 text-[13px]">
             <h3 className="font-medium text-[#F7F8F8]">เมนูลัด</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className="hover:text-[#F7F8F8] transition-colors">
@@ -47,7 +47,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
           </div>
 
           {/* Contact */}
-          <div className="md:col-span-4 space-y-3 text-[13px]">
+          <div className="lg:col-span-4 space-y-3 text-[13px]">
             <h3 className="font-medium text-[#F7F8F8]">ช่องทางติดต่อ</h3>
             <ul className="space-y-2.5">
               <li className="flex items-center gap-2.5 text-[#D0D6E0]">
@@ -101,7 +101,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
           <p>
             © {BRAND_CONFIG.copyrightYear} {BRAND_CONFIG.name}. สงวนลิขสิทธิ์ทั้งหมด
           </p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-5">
             <button
               type="button"
               onClick={onOpenPrivacy}

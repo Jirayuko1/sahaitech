@@ -542,7 +542,7 @@ function ClinicQueueDemo() {
                 value={patientName}
                 onChange={(e) => setPatientName(e.target.value)}
                 placeholder="เช่น คุณสุภัทรา"
-                className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-base sm:text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
               />
             </div>
             <div>
@@ -553,7 +553,7 @@ function ClinicQueueDemo() {
                 id="demo-clinic-treatment"
                 value={treatment}
                 onChange={(e) => setTreatment(e.target.value)}
-                className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-xs text-[#F7F8F8] focus:border-[#5E6AD2] focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-base sm:text-xs text-[#F7F8F8] focus:border-[#5E6AD2] focus:outline-none"
               >
                 <option className="bg-[#0E1013]">ขูดหินปูนและตรวจสุขภาพฟัน</option>
                 <option className="bg-[#0E1013]">ปรึกษาจัดฟันใส</option>
@@ -742,7 +742,7 @@ function ClassroomEngineDemo() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {students.map((s) => {
               const isPicked = pickedIds.includes(s.id);
               const isCurrent = currentPick?.id === s.id;
@@ -832,17 +832,17 @@ export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
 
   return (
     <div
-      className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="live-demo-modal-title"
       onClick={onClose}
     >
       <div
-        className="bg-[#0E1013] text-[#F7F8F8] rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl border border-white/[0.12] my-auto"
+        className="bg-[#0E1013] text-[#F7F8F8] rounded-t-2xl sm:rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl border-t sm:border border-white/[0.12] max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#0B0C0E] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 border-b border-white/[0.08]">
+        <div className="bg-[#0B0C0E] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 border-b border-white/[0.08] shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
               <Terminal className="w-3 h-3" />
@@ -862,14 +862,14 @@ export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 max-h-[72vh] overflow-y-auto thin-scroll">
+        <div className="p-4 sm:p-6 flex-1 overflow-y-auto thin-scroll">
           {demoItem.demoType === 'stock' && <StockOrderDemo />}
           {demoItem.demoType === 'kiosk' && <KioskNfcDemo />}
           {demoItem.demoType === 'clinic' && <ClinicQueueDemo />}
           {demoItem.demoType === 'classroom' && <ClassroomEngineDemo />}
         </div>
 
-        <div className="px-5 sm:px-6 py-3.5 bg-[#0B0C0E] border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3.5 bg-[#0B0C0E] border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
           <p className="text-xs text-[#9DA3AE]">
             ต้องการพัฒนาระบบลักษณะนี้ให้เข้ากับขั้นตอนงานของบริษัทคุณ?
           </p>
@@ -879,7 +879,7 @@ export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
               onClose();
               onRequestQuote(demoItem.title);
             }}
-            className="h-9 px-4 rounded-lg bg-[#5E6AD2] hover:bg-[#6E7BF2] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
+            className="w-full sm:w-auto min-h-[42px] sm:min-h-0 sm:h-9 px-4 rounded-lg bg-[#F7F8F8] hover:bg-white text-[#08090A] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
           >
             <span>ขอประเมินราคาระบบนี้ฟรี</span>
             <ArrowRight className="w-3.5 h-3.5" />
