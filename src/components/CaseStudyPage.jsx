@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,7 +10,49 @@ import {
 import { BrandMark } from './BrandMark';
 import { Footer } from './Footer';
 import { InteractiveSystemPreview } from './LiveDemoModal';
+import { ProjectCardMedia } from './ProjectCardMedia';
 import { CASE_STUDIES } from '../data/portfolioData';
+
+function RelatedProjectCard({ rel, onSelectStudy }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelectStudy(rel)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+      className="group text-left focus-ring rounded-lg"
+    >
+      <ProjectCardMedia
+        image={rel.image}
+        imageAlt={rel.imageAlt}
+        previewVideo={rel.previewVideo}
+        isHovered={hovered}
+      />
+      <div className="flex items-center justify-between gap-3 mt-4 mb-2">
+        <span className="font-mono text-[11px] text-[#B9B9B9]">
+          {rel.code} · {rel.clientLabel}
+        </span>
+        <span className="font-mono text-[10px] text-[#878787] uppercase">
+          {rel.shortBadge}
+        </span>
+      </div>
+      <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-blue-400 transition-colors leading-snug">
+        {rel.title}
+      </h3>
+      <p className="text-xs sm:text-sm text-[#B9B9B9] mt-2 line-clamp-2">
+        {rel.shortSummary}
+      </p>
+      <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-white">
+        <span>ดูรายละเอียดโปรเจกต์</span>
+        <ArrowUpRight className="w-3.5 h-3.5" />
+      </span>
+    </button>
+  );
+}
 
 export function CaseStudyPage({
   study,
@@ -371,41 +413,11 @@ export function CaseStudyPage({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {relatedStudies.map((rel) => (
-                <button
+                <RelatedProjectCard
                   key={rel.id}
-                  type="button"
-                  onClick={() => onSelectStudy(rel)}
-                  className="group text-left focus-ring rounded-lg"
-                >
-                  <div className="aspect-[16/10] rounded-lg overflow-hidden bg-[#222222] border border-white/[0.08]">
-                    <img
-                      src={rel.image}
-                      alt={rel.imageAlt}
-                      width={1376}
-                      height={768}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-3 mt-4 mb-2">
-                    <span className="font-mono text-[11px] text-[#B9B9B9]">
-                      {rel.code} · {rel.clientLabel}
-                    </span>
-                    <span className="font-mono text-[10px] text-[#878787] uppercase">
-                      {rel.shortBadge}
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-blue-400 transition-colors leading-snug">
-                    {rel.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#B9B9B9] mt-2 line-clamp-2">
-                    {rel.shortSummary}
-                  </p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-white">
-                    <span>ดูรายละเอียดโปรเจกต์</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </button>
+                  rel={rel}
+                  onSelectStudy={onSelectStudy}
+                />
               ))}
             </div>
           </div>

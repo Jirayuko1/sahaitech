@@ -1,6 +1,61 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { CASE_STUDIES, CASE_STUDY_FILTERS } from '../data/portfolioData';
+import { ProjectCardMedia } from './ProjectCardMedia';
+
+function ProjectCard({ study, onOpenCaseStudy }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <article className="group">
+      <button
+        type="button"
+        onClick={() => onOpenCaseStudy(study)}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        aria-label={`เปิดดูรายละเอียดโปรเจกต์ ${study.title}`}
+        className="block w-full text-left focus-ring rounded-lg"
+      >
+        <ProjectCardMedia
+          image={study.image}
+          imageAlt={study.imageAlt}
+          previewVideo={study.previewVideo}
+          isHovered={hovered}
+        />
+
+        {/* Single Crisp Meta Row (Left: Code / Industry · Right: Category Tag) */}
+        <div className="flex items-center justify-between gap-4 mt-5 mb-3">
+          <span className="font-mono text-[11px] sm:text-xs font-medium text-white tracking-[0.04em]">
+            {study.code}
+            <span className="text-white/30 mx-2">·</span>
+            <span className="text-[#B9B9B9]">{study.clientLabel}</span>
+          </span>
+          <span className="font-mono text-[10px] sm:text-[11px] font-medium text-[#878787] uppercase tracking-[0.06em] shrink-0">
+            {study.shortBadge}
+          </span>
+        </div>
+
+        {/* Concise Bold Project Title */}
+        <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-blue-400 transition-colors leading-[1.3] tracking-[-0.015em]">
+          {study.title}
+        </h3>
+
+        {/* Concise 1–2 Line Summary */}
+        <p className="text-sm sm:text-[15px] text-[#B9B9B9] leading-[1.68] mt-2.5 line-clamp-2">
+          {study.shortSummary}
+        </p>
+
+        {/* Subtle Editorial Read-More Cue */}
+        <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white/80 group-hover:text-white transition-colors">
+          <span>ดูรายละเอียดโปรเจกต์</span>
+          <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </div>
+      </button>
+    </article>
+  );
+}
 
 export function PortfolioSection({ onOpenCaseStudy }) {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -82,55 +137,11 @@ export function PortfolioSection({ onOpenCaseStudy }) {
           }`}
         >
           {filteredStudies.map((study) => (
-            <article key={study.id} className="group">
-              <button
-                type="button"
-                onClick={() => onOpenCaseStudy(study)}
-                aria-label={`เปิดดูรายละเอียดโปรเจกต์ ${study.title}`}
-                className="block w-full text-left focus-ring rounded-lg"
-              >
-                {/* Clean Full-Bleed Showcase Image (No Cluttered Overlays) */}
-                <div className="relative w-full aspect-[16/10] rounded-lg bg-[#222222] overflow-hidden border border-white/[0.08]">
-                  <img
-                    src={study.image}
-                    alt={study.imageAlt}
-                    width={1376}
-                    height={768}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-
-                {/* Single Crisp Meta Row (Left: Code / Industry · Right: Category Tag) */}
-                <div className="flex items-center justify-between gap-4 mt-5 mb-3">
-                  <span className="font-mono text-[11px] sm:text-xs font-medium text-white tracking-[0.04em]">
-                    {study.code}
-                    <span className="text-white/30 mx-2">·</span>
-                    <span className="text-[#B9B9B9]">{study.clientLabel}</span>
-                  </span>
-                  <span className="font-mono text-[10px] sm:text-[11px] font-medium text-[#878787] uppercase tracking-[0.06em] shrink-0">
-                    {study.shortBadge}
-                  </span>
-                </div>
-
-                {/* Concise Bold Project Title */}
-                <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-blue-400 transition-colors leading-[1.3] tracking-[-0.015em]">
-                  {study.title}
-                </h3>
-
-                {/* Concise 1–2 Line Summary */}
-                <p className="text-sm sm:text-[15px] text-[#B9B9B9] leading-[1.68] mt-2.5 line-clamp-2">
-                  {study.shortSummary}
-                </p>
-
-                {/* Subtle Editorial Read-More Cue */}
-                <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white/80 group-hover:text-white transition-colors">
-                  <span>ดูรายละเอียดโปรเจกต์</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-              </button>
-            </article>
+            <ProjectCard
+              key={study.id}
+              study={study}
+              onOpenCaseStudy={onOpenCaseStudy}
+            />
           ))}
         </div>
       </div>

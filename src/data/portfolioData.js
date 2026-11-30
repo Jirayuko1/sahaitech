@@ -216,6 +216,7 @@ export const CASE_STUDIES = [
     impactSubtext: 'ผลลัพธ์จริงหลังเปิดใช้งานระบบในสายงานค้าส่งและคลังสินค้า',
     image: '/images/case-stock-oms.jpg',
     imageAlt: 'หน้าจอระบบจัดการคลังสินค้าและตัดสต็อกอัตโนมัติพร้อมเครื่องสแกนบาร์โค้ด',
+    previewVideo: '/videos/case-stock-oms.mp4',
     recommendedPackage: 'ระบบจัดการหลังบ้าน / Web Application',
     recommendedBudget: '35,000 – 50,000 บาท',
     demoType: 'stock',
