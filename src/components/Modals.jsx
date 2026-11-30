@@ -1,15 +1,29 @@
-import React, { useEffect } from 'react';
-import { X, Shield, ExternalLink, MessageSquare } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+  X,
+  Shield,
+  ExternalLink,
+  MessageSquare,
+  Copy,
+  Check,
+  Clock,
+  ShieldCheck,
+} from 'lucide-react';
 import { BRAND_CONFIG, PRIVACY_POLICY_SECTIONS } from '../data/portfolioData';
 
 export function PrivacyPolicyModal({ isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -67,47 +81,48 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
   );
 }
 
-function LineQrGraphic() {
-  return (
-    <svg viewBox="0 0 120 120" className="w-36 h-36 text-slate-950" fill="currentColor" aria-hidden="true">
-      <rect x="6" y="6" width="32" height="32" rx="4" fill="none" stroke="currentColor" strokeWidth="6" />
-      <rect x="16" y="16" width="12" height="12" rx="2" />
-      <rect x="82" y="6" width="32" height="32" rx="4" fill="none" stroke="currentColor" strokeWidth="6" />
-      <rect x="92" y="16" width="12" height="12" rx="2" />
-      <rect x="6" y="82" width="32" height="32" rx="4" fill="none" stroke="currentColor" strokeWidth="6" />
-      <rect x="16" y="92" width="12" height="12" rx="2" />
-      <rect x="48" y="8" width="8" height="8" rx="1" />
-      <rect x="62" y="8" width="8" height="16" rx="1" />
-      <rect x="48" y="24" width="10" height="10" rx="1" />
-      <rect x="8" y="48" width="16" height="8" rx="1" />
-      <rect x="30" y="48" width="8" height="18" rx="1" />
-      <rect x="48" y="48" width="24" height="24" rx="4" fill="#06C755" />
-      <rect x="80" y="48" width="12" height="8" rx="1" />
-      <rect x="100" y="48" width="14" height="14" rx="1" />
-      <rect x="8" y="64" width="12" height="10" rx="1" />
-      <rect x="80" y="64" width="10" height="12" rx="1" />
-      <rect x="98" y="68" width="16" height="8" rx="1" />
-      <rect x="48" y="82" width="10" height="16" rx="1" />
-      <rect x="64" y="82" width="12" height="10" rx="1" />
-      <rect x="84" y="84" width="14" height="14" rx="1" />
-      <rect x="104" y="84" width="10" height="30" rx="1" />
-      <rect x="48" y="104" width="28" height="10" rx="1" />
-      <rect x="84" y="104" width="14" height="10" rx="1" />
-    </svg>
-  );
-}
-
 export function LineContactModal({ isOpen, onClose }) {
+  const [copied, setCopied] = useState(false);
+
   useEffect(() => {
     if (!isOpen) return;
+    setCopied(false);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [isOpen, onClose]);
 
+  const handleCopyLineId = async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(BRAND_CONFIG.lineId);
+      } else {
+        const area = document.createElement('textarea');
+        area.value = BRAND_CONFIG.lineId;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   if (!isOpen) return null;
+
+  const hasQrImage = Boolean(BRAND_CONFIG.lineQrImage && BRAND_CONFIG.lineQrImage.trim());
 
   return (
     <div
@@ -118,58 +133,128 @@ export function LineContactModal({ isOpen, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-white text-slate-900 rounded-t-2xl sm:rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-200 relative space-y-4"
+        className="bg-white text-slate-900 rounded-t-2xl sm:rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[90dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="ปิดหน้าต่าง LINE OA"
-          className="absolute top-4 right-4 p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100"
-        >
-          <X className="w-4 h-4" />
-        </button>
-
-        <div className="w-12 h-12 rounded-xl bg-[#06C755]/15 text-[#06C755] flex items-center justify-center mx-auto">
-          <MessageSquare className="w-6 h-6" />
-        </div>
-
-        <div>
-          <h3 id="line-modal-title" className="text-base font-semibold text-slate-950">
-            แอด LINE Official Account
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            สแกน QR Code หรือค้นหาไอดี{' '}
-            <strong className="font-mono text-slate-950">{BRAND_CONFIG.lineId}</strong>
-          </p>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 inline-flex flex-col items-center gap-2">
-          <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs">
-            <LineQrGraphic />
+        {/* Consistent Executive Dark Header */}
+        <div className="px-5 sm:px-6 py-4 bg-[#090C12] text-white flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-[#06C755]/20 border border-[#06C755]/40 text-[#06C755] flex items-center justify-center shrink-0">
+              <MessageSquare className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <h3 id="line-modal-title" className="font-semibold text-sm text-white truncate">
+                ติดต่อผ่าน LINE Official Account
+              </h3>
+              <p className="text-[11px] text-slate-400 truncate">
+                ส่งเอกสารบรีฟและปรึกษาทีมวิศวกรโดยตรง
+              </p>
+            </div>
           </div>
-          <span className="font-mono text-xs font-semibold text-slate-700">
-            LINE ID: {BRAND_CONFIG.lineId}
-          </span>
-        </div>
 
-        <div className="space-y-2 pt-1">
-          <a
-            href={BRAND_CONFIG.lineUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full min-h-[44px] sm:h-10 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
-          >
-            <span>เปิดแอป LINE ทันที</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
           <button
             type="button"
             onClick={onClose}
-            className="w-full min-h-[40px] sm:h-9 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+            aria-label="ปิดหน้าต่าง LINE Official Account"
+            className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.08] shrink-0"
           >
-            ปิดหน้าต่าง
+            <X className="w-4 h-4" />
           </button>
+        </div>
+
+        {/* Body */}
+        <div className="p-5 sm:p-6 space-y-5 overflow-y-auto thin-scroll">
+          {hasQrImage ? (
+            <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col items-center gap-3 text-center">
+              <div className="p-2.5 bg-white rounded-xl border border-slate-200 shadow-2xs">
+                <img
+                  src={BRAND_CONFIG.lineQrImage}
+                  alt={`QR Code LINE Official Account ${BRAND_CONFIG.lineId}`}
+                  className="w-44 h-44 object-contain"
+                />
+              </div>
+              <p className="text-xs text-slate-600">
+                สแกน QR Code ด้วยแอป LINE หรือค้นหาไอดี{' '}
+                <strong className="font-mono text-slate-950">{BRAND_CONFIG.lineId}</strong>
+              </p>
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-center space-y-3">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-700">
+                LINE Official Account
+              </span>
+
+              <div>
+                <p className="font-mono text-2xl sm:text-[26px] font-bold text-slate-950 tracking-tight select-all">
+                  {BRAND_CONFIG.lineId}
+                </p>
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  คัดลอกไอดีเพื่อเพิ่มเพื่อนในแอป LINE หรือกดปุ่มด้านล่างเพื่อเปิดห้องสนทนากับทีมงานได้ทันที
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Service Info */}
+          <div className="grid grid-cols-1 gap-2.5 text-xs text-slate-600">
+            <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5">
+              <Clock className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-slate-900">{BRAND_CONFIG.responseSla}</p>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  เวลาทำการ {BRAND_CONFIG.workingHours}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-slate-900">รองรับการส่งไฟล์เอกสาร TOR / Excel / UI ตัวอย่าง</p>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  ข้อมูลธุรกิจทุกโครงการถูกรักษาเป็นความลับตามมาตรฐาน NDA
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div className="space-y-2.5 pt-1">
+            <a
+              href={BRAND_CONFIG.lineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full min-h-[44px] sm:h-11 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-ring"
+            >
+              <span>เปิดแชทผ่าน LINE Official ทันที</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyLineId}
+              className="w-full min-h-[44px] sm:h-10 px-4 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-ring"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-400" />
+                  <span>คัดลอก LINE ID แล้ว ({BRAND_CONFIG.lineId})</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4" />
+                  <span>คัดลอก LINE ID ({BRAND_CONFIG.lineId})</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full min-h-[40px] sm:h-9 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+            >
+              ปิดหน้าต่าง
+            </button>
+          </div>
         </div>
       </div>
     </div>

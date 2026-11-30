@@ -38,7 +38,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
               <button
                 type="button"
                 onClick={onOpenPortal}
-                aria-label="ทดลองเข้าดูระบบติดตามงาน Client Portal"
+                aria-label="เปิดดูตัวอย่างระบบติดตามโครงการ Client Portal"
                 className="block w-full rounded-xl bg-[#0F141F] border border-white/[0.12] overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.6)] focus-ring"
               >
                 <div className="relative aspect-[16/9] bg-[#090C12]">
@@ -60,7 +60,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                   onClick={onOpenPortal}
                   className="font-sans text-white font-medium shrink-0"
                 >
-                  เปิดดูระบบ
+                  เข้าสู่ระบบ
                 </button>
               </figcaption>
             </figure>
@@ -96,11 +96,11 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 onClick={onOpenPortal}
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] sm:h-11 px-5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-semibold text-sm transition-colors focus-ring"
               >
-                <span>ทดลองเข้าดูระบบติดตามงาน (Demo)</span>
+                <span>ดูตัวอย่างระบบติดตามโครงการ</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <span className="text-xs font-mono text-slate-400 text-center sm:text-left">
-                ID: <strong className="text-slate-200">SHT-2026</strong> · PIN:{' '}
+                รหัสตัวอย่าง: <strong className="text-slate-200">SHT-2026</strong> · PIN:{' '}
                 <strong className="text-slate-200">1234</strong>
               </span>
             </div>
@@ -112,7 +112,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
               <button
                 type="button"
                 onClick={onOpenPortal}
-                aria-label="ทดลองเข้าดูระบบติดตามงาน Client Portal"
+                aria-label="เปิดดูตัวอย่างระบบติดตามโครงการ Client Portal"
                 className="group block w-full rounded-2xl bg-[#0F141F] border border-white/[0.12] overflow-hidden shadow-[0_28px_72px_rgba(0,0,0,0.68)] focus-ring"
               >
                 <div className="relative aspect-[16/9] bg-[#090C12]">
@@ -137,7 +137,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                   onClick={onOpenPortal}
                   className="text-white hover:text-blue-300 hover:underline underline-offset-4 font-medium shrink-0 transition-colors"
                 >
-                  เปิดดูระบบจำลอง →
+                  เข้าสู่ระบบติดตามโครงการ →
                 </button>
               </figcaption>
             </figure>

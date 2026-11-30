@@ -44,12 +44,12 @@ export function MobileActionBar({ chatOpen, onOpenChat }) {
         <button
           type="button"
           onClick={onOpenChat}
-          aria-label="เปิดแชทด่วนกับทีมพัฒนา"
+          aria-label="ปรึกษาทีมวิศวกร"
           className="relative min-h-[42px] px-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.14] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
           <MessageSquare className="w-3.5 h-3.5" />
-          <span>แชท</span>
+          <span>สอบถาม</span>
         </button>
       </div>
     </div>

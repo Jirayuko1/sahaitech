@@ -74,12 +74,20 @@ export default function App() {
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
-  const handleRequestQuoteFromDemo = useCallback((demoTitle) => {
+  const handleRequestQuoteFromDemo = useCallback((demoItem) => {
+    const title = typeof demoItem === 'string' ? demoItem : demoItem?.title || '';
+    const formValue =
+      (typeof demoItem === 'object' && demoItem?.recommendedPackage) ||
+      'ระบบจัดการหลังบ้าน / Web Application';
+    const recommendedBudget =
+      (typeof demoItem === 'object' && demoItem?.recommendedBudget) ||
+      '35,000 – 50,000 บาท';
+
     setPreselectedPackage({
-      formValue: 'ระบบจัดการหลังบ้าน / Web Application',
-      recommendedBudget: '35,000 – 50,000 บาท',
-      prefillNote: `สนใจพัฒนาระบบลักษณะเดียวกับตัวอย่าง: ${demoTitle}`,
-      bannerLabel: `อ้างอิงจาก Live Demo: ${demoTitle}`,
+      formValue,
+      recommendedBudget,
+      prefillNote: `สนใจพัฒนาระบบลักษณะเดียวกับตัวอย่าง: ${title}`,
+      bannerLabel: `อ้างอิงจากตัวอย่างระบบ: ${title}`,
       ts: Date.now(),
     });
     const el = document.getElementById('contact');

@@ -169,7 +169,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 </div>
                 <div>
                   <h3 className="font-semibold text-sm text-slate-950">
-                    ต้องการส่งรูปตัวอย่างหรือคุยด่วนทาง LINE?
+                    ต้องการส่งเอกสารบรีฟหรือปรึกษาด่วนทาง LINE?
                   </h3>
                   <p className="text-xs text-slate-600">
                     LINE Official: <strong className="font-mono text-slate-950">{BRAND_CONFIG.lineId}</strong>
@@ -192,8 +192,17 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   onClick={onOpenLineModal}
                   className="min-h-[42px] sm:h-10 px-3.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  <QrCode className="w-3.5 h-3.5" />
-                  <span>ดู QR Code</span>
+                  {BRAND_CONFIG.lineQrImage ? (
+                    <>
+                      <QrCode className="w-3.5 h-3.5" />
+                      <span>ดู QR Code</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>คัดลอก LINE ID</span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>

@@ -9,7 +9,7 @@ function generateAutoReply(input) {
     return 'เว็บไซต์ธุรกิจ / Sales Landing Page เริ่มต้นที่ 15,000 บาทครับ ใช้เวลาพัฒนาประมาณ 2–3 สัปดาห์ รองรับมือถือ 100% พร้อมติดตั้ง Pixel ยิงแอดได้ทันที ไม่ทราบว่าธุรกิจของคุณเป็นประเภทไหนครับ?';
   }
   if (msg.includes('หลังบ้าน') || msg.includes('สต็อก') || msg.includes('pos') || msg.includes('crm') || msg.includes('คิว')) {
-    return 'ระบบจัดการหลังบ้าน / Web Application เฉพาะทาง เริ่มต้นที่ 35,000 บาทครับ ออกแบบฐานข้อมูลตามขั้นตอนงานจริงของธุรกิจ เชื่อมแจ้งเตือน LINE OA และแบ่งสิทธิ์พนักงานได้ คุณสามารถกด “ทดลองเล่น Live Demo” บนหน้าเว็บเพื่อดูตัวอย่างการทำงานได้เลยครับ';
+    return 'ระบบจัดการหลังบ้าน / Web Application เฉพาะทาง เริ่มต้นที่ 35,000 บาทครับ ออกแบบฐานข้อมูลตามขั้นตอนงานจริงของธุรกิจ เชื่อมแจ้งเตือน LINE OA และแบ่งสิทธิ์พนักงานได้ ท่านสามารถกด “ทดลองใช้งานระบบตัวอย่าง” ในส่วนผลงานบนหน้าเว็บเพื่อตรวจสอบรูปแบบการทำงานจริงได้เลยครับ';
   }
   if (msg.includes('แอป') || msg.includes('มือถือ') || msg.includes('kiosk') || msg.includes('nfc') || msg.includes('ios') || msg.includes('android')) {
     return 'บริการพัฒนาแอปพลิเคชันมือถือ (Flutter รองรับทั้ง iOS/Android) รวมถึงระบบตู้ Kiosk และเชื่อมต่ออุปกรณ์ฮาร์ดแวร์/NFC เริ่มต้นที่ 50,000 บาทครับ ต้องการให้เชื่อมต่อกับอุปกรณ์หรือระบบหลังบ้านเดิมด้วยไหมครับ?';
@@ -89,8 +89,8 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
     enterChatRoom(`${leadName.trim()} (${leadContact.trim()})`);
   };
 
-  const handleSkipDemo = () => {
-    enterChatRoom('ผู้เยี่ยมชม (โหมดทดลองแชท)');
+  const handleStartQuickChat = () => {
+    enterChatRoom('ผู้ติดต่อทั่วไป');
   };
 
   const sendMessage = (text) => {
@@ -129,7 +129,7 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
         <div
           className="mb-3 w-[calc(100vw-1.5rem)] sm:w-[380px] max-w-[390px] bg-white rounded-2xl shadow-[0_24px_60px_rgba(15,23,42,0.28)] border border-slate-200 overflow-hidden flex flex-col"
           role="dialog"
-          aria-label="แชทด่วนกับทีม SahaiTech"
+          aria-label="ปรึกษาทีมวิศวกร SahaiTech"
         >
           {/* Header */}
           <div className="bg-[#090C12] text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b border-slate-800">
@@ -171,7 +171,7 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
           {!leadSubmitted ? (
             <div className="p-5 bg-slate-50 space-y-4">
               <div className="rounded-xl bg-white border border-slate-200 p-3.5 text-xs text-slate-600 leading-relaxed">
-                กรอกชื่อและช่องทางติดต่อสั้นๆ เพื่อเริ่มแชทกับทีมพัฒนา หากคุณปิดหน้าเว็บก่อน ทีมงานจะส่งข้อมูลประเมินราคากลับให้ได้ต่อเนื่อง
+                กรอกชื่อและช่องทางติดต่อเบื้องต้นเพื่อเริ่มสนทนากับทีมวิศวกร เพื่อให้ทีมงานสามารถจัดส่งสรุปขอบเขตและประเมินราคาให้ท่านได้อย่างต่อเนื่อง
               </div>
 
               <form onSubmit={handlePreChatSubmit} className="space-y-3">
@@ -209,17 +209,17 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
                   type="submit"
                   className="w-full min-h-[42px] sm:h-9 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
                 >
-                  เริ่มพูดคุยกับทีมงาน
+                  เริ่มสนทนากับทีมวิศวกร
                 </button>
               </form>
 
               <div className="text-center pt-0.5">
                 <button
                   type="button"
-                  onClick={handleSkipDemo}
+                  onClick={handleStartQuickChat}
                   className="text-[11px] text-slate-500 hover:text-blue-600 underline underline-offset-2"
                 >
-                  ข้ามเพื่อทดลองแชท (โหมดสาธิต)
+                  เริ่มสนทนาเบื้องต้นโดยยังไม่ระบุเบอร์โทร
                 </button>
               </div>
             </div>
@@ -321,7 +321,7 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={isOpen ? 'ปิดหน้าต่างแชทด่วน' : 'เปิดแชทด่วนกับทีมพัฒนา'}
+        aria-label={isOpen ? 'ปิดหน้าต่างปรึกษาทีมวิศวกร' : 'เปิดหน้าต่างปรึกษาทีมวิศวกร'}
         className={`${
           scrolledPastHero && !isOpen ? 'hidden md:flex' : 'flex'
         } bg-[#090C12] hover:bg-slate-900 text-white border border-slate-700 px-3.5 py-2.5 rounded-full shadow-[0_12px_32px_rgba(15,23,42,0.35)] items-center gap-2.5 transition-all focus-ring`}
@@ -333,8 +333,8 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
           )}
         </div>
         <div className="text-left hidden sm:block pr-1">
-          <p className="text-xs font-semibold text-white leading-tight">แชทด่วนกับทีม Dev</p>
-          <p className="text-[10px] text-emerald-400 mt-0.5">ออนไลน์ · สอบถามราคา</p>
+          <p className="text-xs font-semibold text-white leading-tight">ปรึกษาทีมวิศวกร</p>
+          <p className="text-[10px] text-emerald-400 mt-0.5">ออนไลน์ · ประเมินราคาฟรี</p>
         </div>
       </button>
     </div>

@@ -12,6 +12,8 @@ export const BRAND_CONFIG = {
   mobile: '089-412-8890',
   lineId: '@sahaitech',
   lineUrl: 'https://line.me/R/ti/p/@sahaitech',
+  // หากมีรูป QR Code ของ LINE OA จริง ให้วางไฟล์ที่ public/images/line-qr.png แล้วใส่ '/images/line-qr.png'
+  lineQrImage: '',
   location: 'กรุงเทพมหานคร (รับพัฒนาและดูแลลูกค้าทั่วประเทศ)',
   workingHours: 'จันทร์ – เสาร์ 09:00 – 18:30 น.',
   responseSla: 'ตอบกลับและประเมินราคาเบื้องต้นภายใน 24 ชม.',
@@ -143,6 +145,8 @@ export const CASE_STUDIES = [
     ],
     image: '/images/case-stock-oms.jpg',
     imageAlt: 'หน้าจอระบบจัดการคลังสินค้าและตัดสต็อกอัตโนมัติพร้อมเครื่องสแกนบาร์โค้ด',
+    recommendedPackage: 'ระบบจัดการหลังบ้าน / Web Application',
+    recommendedBudget: '35,000 – 50,000 บาท',
     demoType: 'stock',
   },
   {
@@ -163,6 +167,8 @@ export const CASE_STUDIES = [
     ],
     image: '/images/case-kiosk-nfc.jpg',
     imageAlt: 'ตู้ Kiosk หน้าจอสัมผัสสั่งซื้อเครื่องดื่มพร้อมการแตะบัตรพนักงาน NFC ชำระเงิน',
+    recommendedPackage: 'แอปพลิเคชันมือถือ & ระบบเชื่อมต่อฮาร์ดแวร์',
+    recommendedBudget: '50,000 – 150,000 บาท',
     demoType: 'kiosk',
   },
   {
@@ -183,6 +189,8 @@ export const CASE_STUDIES = [
     ],
     image: '/images/case-clinic-queue.jpg',
     imageAlt: 'หน้าจอระบบจองคิวและตารางนัดหมายแพทย์บนแท็บเล็ตคู่กับหน้าจอยืนยันคิวบนมือถือ',
+    recommendedPackage: 'ระบบจัดการหลังบ้าน / Web Application',
+    recommendedBudget: '35,000 – 50,000 บาท',
     demoType: 'clinic',
   },
   {
@@ -203,6 +211,8 @@ export const CASE_STUDIES = [
     ],
     image: '/images/case-classroom-engine.jpg',
     imageAlt: 'แพลตฟอร์มจัดการห้องเรียนและแบ่งกลุ่ม Workshop แบบเรียลไทม์บนหน้าจอแล็ปท็อป',
+    recommendedPackage: 'ระบบจัดการหลังบ้าน / Web Application',
+    recommendedBudget: '35,000 – 50,000 บาท',
     demoType: 'classroom',
   },
 ];
@@ -265,7 +275,7 @@ export const CLIENT_PORTAL_PROJECTS = {
         authorRole: 'team',
         title: 'อัปเดตเวอร์ชัน v0.8.4 — ระบบตัดสต็อกอัตโนมัติและสรุปยอดขายรายวัน',
         description:
-          'พัฒนาโมดูลตัดสต็อกตามสาขาและหน้า Dashboard สรุปยอดขายเรียบร้อยแล้ว สามารถกดปุ่ม "เปิดลิงก์ทดสอบระบบ" ด้านบนเพื่อลองสร้างออเดอร์จำลองได้ทันทีครับ สัปดาห์หน้าจะเริ่มเชื่อมแจ้งเตือน LINE OA',
+          'พัฒนาโมดูลตัดสต็อกตามสาขาและหน้า Dashboard สรุปยอดขายเรียบร้อยแล้ว สามารถกดปุ่ม "เปิดระบบทดสอบ" ด้านบนเพื่อตรวจสอบการสร้างออเดอร์ได้ทันทีครับ สัปดาห์หน้าจะเริ่มเชื่อมแจ้งเตือน LINE OA',
         deliverables: ['ระบบรับออเดอร์และตัดสต็อกเรียลไทม์', 'รายงานส่งออก CSV/Excel', 'แจ้งเตือนสินค้าต่ำกว่าจุดสั่งซื้อ'],
         attachment: null,
       },
@@ -447,7 +457,7 @@ export const FAQ_ITEMS = [
   {
     question: 'ระหว่างพัฒนาตรวจสอบงานได้อย่างไร และหลังส่งมอบดูแลต่อนานแค่ไหน?',
     answer:
-      'ลูกค้าทุกคนจะได้รับลิงก์ห้องติดตามงานส่วนตัว (/track) พร้อมรหัส PIN 4 หลัก เพื่อเช็กความคืบหน้าและลองเล่น Staging Link ได้ทุกสัปดาห์ หลังส่งมอบระบบจริงเรารับประกันแก้ไขบั๊กฟรี 90 วัน และมีทีมซัพพอร์ตให้คำปรึกษาต่อเนื่องครับ',
+      'ลูกค้าทุกคนจะได้รับลิงก์ห้องติดตามงานส่วนตัว (/track) พร้อมรหัส PIN 4 หลัก เพื่อตรวจสอบความคืบหน้าและทดสอบระบบบน Staging Link ได้ทุกสัปดาห์ หลังส่งมอบระบบจริงเรารับประกันแก้ไขบั๊กฟรี 90 วัน และมีทีมซัพพอร์ตให้คำปรึกษาต่อเนื่องครับ',
   },
 ];
 

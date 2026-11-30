@@ -30,8 +30,8 @@ export function PortfolioSection({ onOpenDemo }) {
           </div>
           <p className="text-sm text-slate-600 max-w-md leading-relaxed">
             เลือกดูตามหมวดหมู่ธุรกิจของคุณ แล้วกด{' '}
-            <span className="text-slate-950 font-semibold">“ทดลองเล่น Live Demo”</span>{' '}
-            เพื่อลองใช้งานหน้าจอระบบจำลองได้ทันที
+            <span className="text-slate-950 font-semibold">“ทดลองใช้งานระบบตัวอย่าง”</span>{' '}
+            เพื่อตรวจสอบรูปแบบหน้าจอและขั้นตอนการทำงานจริงได้ทันที
           </p>
         </div>
 
@@ -88,11 +88,11 @@ export function PortfolioSection({ onOpenDemo }) {
               className="group bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col justify-between"
             >
               <div>
-                {/* Full-bleed Studio Product Photograph with Inviting Live Demo Pill */}
+                {/* Full-bleed Studio Product Photograph with Interactive System Preview Pill */}
                 <button
                   type="button"
                   onClick={() => onOpenDemo(study)}
-                  aria-label={`เปิดดู Live Demo ของ ${study.title}`}
+                  aria-label={`เปิดดูตัวอย่างระบบของ ${study.title}`}
                   className="block relative w-full aspect-[16/9] bg-slate-950 overflow-hidden text-left focus-ring"
                 >
                   <img
@@ -113,7 +113,7 @@ export function PortfolioSection({ onOpenDemo }) {
                   </span>
                   <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 group-hover:bg-blue-600 text-slate-950 group-hover:text-white text-xs font-semibold shadow-md transition-colors">
                     <Play className="w-3 h-3 fill-current" />
-                    <span>ลองเล่น Live Demo</span>
+                    <span>ดูตัวอย่างระบบจริง</span>
                   </span>
                 </button>
 
@@ -191,7 +191,7 @@ export function PortfolioSection({ onOpenDemo }) {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[42px] sm:min-h-0 sm:h-9 px-4 rounded-lg bg-slate-950 hover:bg-blue-600 text-white text-xs font-semibold transition-colors shrink-0 focus-ring"
                 >
                   <Play className="w-3 h-3 fill-current" />
-                  <span>ทดลองเล่น Live Demo</span>
+                  <span>ทดลองใช้งานระบบตัวอย่าง</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
                 </button>
               </div>
