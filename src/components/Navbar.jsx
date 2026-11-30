@@ -23,7 +23,7 @@ export function Navbar({ onOpenPortal }) {
       className={`sticky top-0 z-40 transition-colors duration-200 border-b ${
         scrolled
           ? 'bg-[#08090A]/85 backdrop-blur-xl border-white/[0.08]'
-          : 'bg-[#08090A]/70 backdrop-blur-md border-white/[0.06]'
+          : 'bg-[#08090A]/75 backdrop-blur-md border-white/[0.06]'
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -42,7 +42,7 @@ export function Navbar({ onOpenPortal }) {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-[13px] font-medium text-[#9DA3AE] hover:text-[#F7F8F8] transition-colors focus-ring rounded"
+                className="text-[13px] font-normal text-[#9DA3AE] hover:text-[#F7F8F8] transition-colors focus-ring rounded"
               >
                 {link.label}
               </a>
@@ -54,9 +54,9 @@ export function Navbar({ onOpenPortal }) {
             <button
               type="button"
               onClick={handlePortalClick}
-              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-white/[0.1] hover:border-white/[0.2] bg-white/[0.03] hover:bg-white/[0.06] text-[#D0D6E0] hover:text-[#F7F8F8] text-xs font-medium transition-colors focus-ring"
+              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-white/[0.1] hover:border-white/[0.2] bg-transparent hover:bg-white/[0.04] text-[#D0D6E0] hover:text-[#F7F8F8] text-xs font-medium transition-colors focus-ring"
             >
-              <Lock className="w-3 h-3 text-emerald-400" />
+              <Lock className="w-3 h-3 text-[#8A909B]" />
               <span>ติดตามสถานะงาน</span>
             </button>
 
@@ -98,9 +98,9 @@ export function Navbar({ onOpenPortal }) {
             <button
               type="button"
               onClick={handlePortalClick}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-white/[0.1] bg-white/[0.04] text-emerald-400 text-sm font-medium"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-white/[0.1] bg-white/[0.04] text-[#F7F8F8] text-sm font-medium"
             >
-              <Lock className="w-4 h-4" />
+              <Lock className="w-4 h-4 text-[#9DA3AE]" />
               <span>ติดตามสถานะงาน (Client Portal)</span>
             </button>
           </div>

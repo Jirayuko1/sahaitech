@@ -17,7 +17,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
             <p className="text-[13px] text-[#9DA3AE] leading-relaxed max-w-sm">
               ทีมวิศวกรซอฟต์แวร์รับพัฒนาเว็บไซต์ ระบบจัดการหลังบ้าน แอปพลิเคชันมือถือ และระบบเชื่อมต่อฮาร์ดแวร์ตามสั่งสำหรับธุรกิจ SME และองค์กร
             </p>
-            <p className="text-[11px] font-mono text-emerald-400">
+            <p className="text-[11px] font-mono text-[#8A909B]">
               Source Code 100% · Weekly Updates · 90-Day Bug Warranty
             </p>
           </div>
@@ -37,9 +37,9 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
                 <button
                   type="button"
                   onClick={onOpenPortal}
-                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[#D0D6E0] hover:text-[#F7F8F8] transition-colors"
                 >
-                  <Lock className="w-3 h-3" />
+                  <Lock className="w-3 h-3 text-[#8A909B]" />
                   <span>ห้องติดตามสถานะงาน (/track)</span>
                 </button>
               </li>
@@ -51,7 +51,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
             <h3 className="font-medium text-[#F7F8F8]">ช่องทางติดต่อ</h3>
             <ul className="space-y-2.5">
               <li className="flex items-center gap-2.5 text-[#D0D6E0]">
-                <Phone className="w-3.5 h-3.5 text-[#8A94FF] shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-[#8A909B] shrink-0" />
                 <span className="font-mono text-xs flex flex-wrap items-center gap-1.5">
                   <a
                     href={`tel:${BRAND_CONFIG.phone.replace(/[^0-9+]/g, '')}`}
@@ -69,7 +69,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
                 </span>
               </li>
               <li className="flex items-center gap-2.5 text-[#D0D6E0]">
-                <MessageSquare className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#8A909B] shrink-0" />
                 <span>
                   LINE Official:{' '}
                   <a
@@ -83,12 +83,12 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
                 </span>
               </li>
               <li className="flex items-center gap-2.5 text-[#D0D6E0]">
-                <Mail className="w-3.5 h-3.5 text-[#8A94FF] shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-[#8A909B] shrink-0" />
                 <a href={`mailto:${BRAND_CONFIG.email}`} className="hover:text-[#F7F8F8] transition-colors">
                   {BRAND_CONFIG.email}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 text-[#8C929C]">
+              <li className="flex items-start gap-2.5 text-[#8A909B]">
                 <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                 <span>{BRAND_CONFIG.location}</span>
               </li>
@@ -97,7 +97,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C929C]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A909B]">
           <p>
             © {BRAND_CONFIG.copyrightYear} {BRAND_CONFIG.name}. สงวนลิขสิทธิ์ทั้งหมด
           </p>
@@ -112,7 +112,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
             <button
               type="button"
               onClick={onOpenPortal}
-              className="hover:text-emerald-400 transition-colors"
+              className="hover:text-[#F7F8F8] transition-colors"
             >
               Client Portal
             </button>

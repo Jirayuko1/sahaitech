@@ -307,17 +307,17 @@ export function LiveChatWidget() {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? 'ปิดหน้าต่างแชทด่วน' : 'เปิดแชทด่วนกับทีมพัฒนา'}
-        className="bg-[#121418] hover:bg-[#171A20] text-[#F7F8F8] border border-white/[0.14] px-3.5 py-2.5 rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center gap-2.5 transition-all focus-ring"
+        className="bg-[#0D0F12] hover:bg-[#14171C] text-[#F7F8F8] border border-white/[0.14] px-3.5 py-2.5 rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center gap-2.5 transition-all focus-ring"
       >
-        <div className="relative w-7 h-7 rounded-full bg-[#5E6AD2] text-white flex items-center justify-center shrink-0">
+        <div className="relative w-7 h-7 rounded-full bg-[#F7F8F8] text-[#08090A] flex items-center justify-center shrink-0">
           {isOpen ? <X className="w-3.5 h-3.5" /> : <MessageSquare className="w-3.5 h-3.5" />}
           {!isOpen && (
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#121418]" />
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0D0F12]" />
           )}
         </div>
         <div className="text-left hidden sm:block pr-1">
           <p className="text-xs font-medium text-[#F7F8F8] leading-tight">แชทด่วนกับทีม Dev</p>
-          <p className="text-[10px] text-emerald-400 mt-0.5">ออนไลน์ · สอบถามราคา</p>
+          <p className="text-[10px] text-[#9DA3AE] mt-0.5">ออนไลน์ · สอบถามราคา</p>
         </div>
       </button>
     </div>

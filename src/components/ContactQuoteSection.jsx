@@ -103,7 +103,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     : BRAND_CONFIG.lineUrl;
 
   const inputClass =
-    'w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 text-sm text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none transition-colors';
+    'w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 text-sm text-[#F7F8F8] placeholder:text-[#8A909B] focus:border-white/[0.35] focus:outline-none transition-colors';
 
   return (
     <section
@@ -115,8 +115,8 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
           {/* Left Consultation Context & LINE OA Card */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="font-mono text-xs text-[#8C929C] mb-2.5">05 / ปรึกษาและขอใบเสนอราคา</p>
-              <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#F7F8F8] tracking-[-0.02em] leading-[1.25]">
+              <p className="font-mono text-xs text-[#8A909B] mb-2.5">05 — ปรึกษาและขอใบเสนอราคา</p>
+              <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#F7F8F8] tracking-[-0.02em] leading-[1.24]">
                 ปรึกษาโปรเจกต์และขอใบเสนอราคาฟรี
               </h2>
               <p className="text-[#9DA3AE] text-sm sm:text-[15px] leading-relaxed mt-3">
@@ -126,17 +126,17 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
 
             <div className="space-y-3 pt-1">
               <div className="flex items-start gap-3 text-sm">
-                <Clock className="w-4 h-4 text-[#8A94FF] shrink-0 mt-1" />
+                <Clock className="w-4 h-4 text-[#9DA3AE] shrink-0 mt-1" />
                 <div>
                   <p className="font-medium text-[#F7F8F8]">{BRAND_CONFIG.responseSla}</p>
-                  <p className="text-xs text-[#8C929C]">เวลาทำการ {BRAND_CONFIG.workingHours}</p>
+                  <p className="text-xs text-[#8A909B]">เวลาทำการ {BRAND_CONFIG.workingHours}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 text-sm">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
+                <ShieldCheck className="w-4 h-4 text-[#9DA3AE] shrink-0 mt-1" />
                 <div>
                   <p className="font-medium text-[#F7F8F8]">รักษาความลับข้อมูลธุรกิจ 100% (NDA Ready)</p>
-                  <p className="text-xs text-[#8C929C]">เอกสารและไอเดียของคุณจะไม่ถูกเปิดเผยต่อบุคคลภายนอก</p>
+                  <p className="text-xs text-[#8A909B]">เอกสารและไอเดียของคุณจะไม่ถูกเปิดเผยต่อบุคคลภายนอก</p>
                 </div>
               </div>
             </div>
@@ -144,7 +144,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
             {/* Direct LINE OA Card */}
             <div className="linear-card rounded-xl p-5 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#06C755]/15 border border-[#06C755]/30 text-[#06C755] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[#D0D6E0] flex items-center justify-center shrink-0">
                   <MessageSquare className="w-4 h-4" />
                 </div>
                 <div>
@@ -183,7 +183,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
           <div className="lg:col-span-7">
             <div className="linear-card rounded-xl p-6 sm:p-8">
               {highlightBanner && (
-                <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300 flex items-center gap-2">
+                <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-white/[0.05] border border-white/[0.14] text-xs text-[#D0D6E0] flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>
                     เลือกประเภทระบบอัตโนมัติแล้ว: <strong className="text-white">{highlightBanner}</strong>
@@ -195,7 +195,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="quote-name" className="block text-xs font-medium text-[#D0D6E0] mb-1.5">
-                      ชื่อ-นามสกุล / ชื่อบริษัท <span className="text-rose-400">*</span>
+                      ชื่อ-นามสกุล / ชื่อบริษัท <span className="text-[#8A909B]">*</span>
                     </label>
                     <input
                       id="quote-name"
@@ -210,7 +210,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
 
                   <div>
                     <label htmlFor="quote-contact" className="block text-xs font-medium text-[#D0D6E0] mb-1.5">
-                      เบอร์โทร หรือ LINE ID <span className="text-rose-400">*</span>
+                      เบอร์โทร หรือ LINE ID <span className="text-[#8A909B]">*</span>
                     </label>
                     <input
                       id="quote-contact"
@@ -227,7 +227,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="quote-system" className="block text-xs font-medium text-[#D0D6E0] mb-1.5">
-                      ประเภทระบบที่สนใจ <span className="text-rose-400">*</span>
+                      ประเภทระบบที่สนใจ <span className="text-[#8A909B]">*</span>
                     </label>
                     <select
                       id="quote-system"
@@ -236,13 +236,13 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                       className={inputClass}
                     >
                       {SERVICE_PACKAGES.map((pkg) => (
-                        <option key={pkg.id} value={pkg.formValue} className="bg-[#0E1013] text-[#F7F8F8]">
+                        <option key={pkg.id} value={pkg.formValue} className="bg-[#0D0F12] text-[#F7F8F8]">
                           {pkg.name} (เริ่มต้น {pkg.startingPrice} บ.)
                         </option>
                       ))}
                       <option
                         value="ปรึกษาออกแบบระบบตามโจทย์ธุรกิจเฉพาะทาง"
-                        className="bg-[#0E1013] text-[#F7F8F8]"
+                        className="bg-[#0D0F12] text-[#F7F8F8]"
                       >
                         ปรึกษาออกแบบระบบตามโจทย์ธุรกิจเฉพาะทาง
                       </option>
@@ -260,7 +260,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                       className={inputClass}
                     >
                       {BUDGET_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt} className="bg-[#0E1013] text-[#F7F8F8]">
+                        <option key={opt} value={opt} className="bg-[#0D0F12] text-[#F7F8F8]">
                           {opt}
                         </option>
                       ))}
@@ -284,13 +284,13 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
 
                 <button
                   type="submit"
-                  className="w-full h-11 px-6 rounded-lg bg-[#5E6AD2] hover:bg-[#6E7BF2] text-white font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] focus-ring"
+                  className="w-full h-11 px-6 rounded-lg bg-[#F7F8F8] hover:bg-white text-[#08090A] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors focus-ring"
                 >
                   <span>ส่งข้อมูลเพื่อขอใบเสนอราคาฟรี</span>
                   <Send className="w-4 h-4" />
                 </button>
 
-                <p className="text-[11px] text-[#8C929C] text-center">
+                <p className="text-[11px] text-[#8A909B] text-center">
                   การส่งแบบฟอร์มนี้เป็นการขอประเมินราคาเบื้องต้น ไม่มีค่าใช้จ่ายใดๆ และข้อมูลของคุณถูกคุ้มครองตามนโยบายความเป็นส่วนตัว
                 </p>
               </form>
@@ -299,7 +299,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
         </div>
       </div>
 
-      {/* Submission Summary Modal (Linear Dark Style) */}
+      {/* Submission Summary Modal */}
       {submittedSummary && (
         <div
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
@@ -309,10 +309,10 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
           onClick={() => setSubmittedSummary(null)}
         >
           <div
-            className="bg-[#0E1013] rounded-xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/[0.12]"
+            className="bg-[#0D0F12] rounded-xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/[0.12]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#0B0C0E] px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+            <div className="bg-[#0A0B0E] px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <h3 id="quote-summary-title" className="font-semibold text-sm text-[#F7F8F8]">
