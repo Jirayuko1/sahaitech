@@ -1,5 +1,6 @@
 import React from 'react';
-import { Lock, CheckCircle2, CircleDot, Circle, ExternalLink, Clock, FileUp, ArrowRight } from 'lucide-react';
+import { Lock, ExternalLink, Clock, FileUp, ArrowRight } from 'lucide-react';
+import { CLIENT_PORTAL_SHOWCASE_MEDIA } from '../data/portfolioData';
 
 export function ClientPortalShowcase({ onOpenPortal }) {
   return (
@@ -68,99 +69,55 @@ export function ClientPortalShowcase({ onOpenPortal }) {
               </div>
             </div>
 
-            {/* Right Preview: Linear Project Cycle / Milestones Aesthetic */}
+            {/* Right Visual: Real Studio Hardware Image of Client Portal */}
             <div className="lg:col-span-6">
               <div className="rounded-xl bg-[#08090A] border border-white/[0.1] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-                {/* Preview Topbar */}
+                {/* Subtle Portal Bar */}
                 <div className="px-4 py-2.5 bg-[#0B0C0E] border-b border-white/[0.07] flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2 font-mono text-[#8C929C]">
                     <Lock className="w-3 h-3 text-emerald-400" />
                     <span>sahaitech.co.th/track</span>
                   </div>
                   <span className="px-2 py-0.5 rounded bg-[#5E6AD2]/15 border border-[#5E6AD2]/35 text-[#9FA8FF] font-mono text-[10px]">
-                    #SHT-2026
+                    #SHT-2026 · 75%
                   </span>
                 </div>
 
-                {/* Preview Interior */}
-                <div className="p-5 space-y-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] font-mono text-[#8C929C]">
-                        บจก. สหพัฒน์ คอมเมิร์ซ แอนด์ ซัพพลาย
-                      </p>
-                      <h3 className="text-sm sm:text-[15px] font-semibold text-[#F7F8F8] mt-0.5">
-                        ระบบจัดการสต็อกและออเดอร์หน้าร้าน (Multi-Branch OMS)
-                      </h3>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="font-mono text-lg font-semibold text-emerald-400">75%</span>
-                      <p className="text-[10px] font-mono text-[#8C929C]">CYCLE 3/4</p>
-                    </div>
-                  </div>
+                {/* Real Laptop Photograph of Client Portal */}
+                <button
+                  type="button"
+                  onClick={onOpenPortal}
+                  aria-label="ทดลองเข้าดูระบบติดตามงาน Client Portal"
+                  className="group block relative w-full aspect-[16/9] bg-[#08090A] overflow-hidden focus-ring"
+                >
+                  <img
+                    src={CLIENT_PORTAL_SHOWCASE_MEDIA.image}
+                    alt={CLIENT_PORTAL_SHOWCASE_MEDIA.imageAlt}
+                    width={1376}
+                    height={768}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                  />
+                </button>
 
-                  {/* Linear Milestone Rows */}
-                  <div className="rounded-lg bg-[#0E1013] border border-white/[0.07] divide-y divide-white/[0.06]">
-                    {[
-                      { label: '1. Requirement & โครงสร้างฐานข้อมูล', pct: 100, state: 'done' },
-                      { label: '2. ออกแบบ UI/UX Prototype', pct: 100, state: 'done' },
-                      { label: '3. พัฒนาระบบ & เชื่อม LINE API', pct: 75, state: 'active' },
-                      { label: '4. ทดสอบ UAT & ส่งมอบระบบจริง', pct: 0, state: 'pending' },
-                    ].map((phase) => (
-                      <div key={phase.label} className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
-                        <div className="flex items-center gap-2 min-w-0">
-                          {phase.state === 'done' ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                          ) : phase.state === 'active' ? (
-                            <CircleDot className="w-3.5 h-3.5 text-[#8A94FF] shrink-0" />
-                          ) : (
-                            <Circle className="w-3.5 h-3.5 text-[#8C929C] shrink-0" />
-                          )}
-                          <span
-                            className={`truncate ${
-                              phase.state === 'active'
-                                ? 'text-[#F7F8F8] font-medium'
-                                : phase.state === 'done'
-                                ? 'text-[#D0D6E0]'
-                                : 'text-[#8C929C]'
-                            }`}
-                          >
-                            {phase.label}
-                          </span>
-                        </div>
-                        <span
-                          className={`font-mono text-[11px] shrink-0 ${
-                            phase.state === 'done'
-                              ? 'text-emerald-400'
-                              : phase.state === 'active'
-                              ? 'text-[#8A94FF]'
-                              : 'text-[#8C929C]'
-                          }`}
-                        >
-                          {phase.pct}%
-                        </span>
-                      </div>
-                    ))}
+                {/* Interactive Staging Footer Bar */}
+                <div className="px-4 py-3 bg-[#0B0C0E] border-t border-white/[0.07] flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-[#F7F8F8] truncate">
+                      Staging Build v0.8.4-rc พร้อมทดสอบ
+                    </p>
+                    <p className="text-[11px] font-mono text-[#8C929C] truncate mt-0.5">
+                      staging-oms.sahaitech-preview.app
+                    </p>
                   </div>
-
-                  {/* Staging Bar */}
-                  <div className="rounded-lg bg-[#0E1013] border border-white/[0.07] p-3 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-[#F7F8F8] truncate">
-                        Staging Build v0.8.4-rc พร้อมทดสอบ
-                      </p>
-                      <p className="text-[11px] font-mono text-[#8C929C] truncate mt-0.5">
-                        staging-oms.sahaitech-preview.app
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={onOpenPortal}
-                      className="px-3 py-1.5 rounded-md bg-white/[0.06] hover:bg-[#5E6AD2] border border-white/[0.1] hover:border-[#5E6AD2] text-[#F7F8F8] text-xs font-medium transition-colors shrink-0"
-                    >
-                      เปิดดู
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={onOpenPortal}
+                    className="px-3 py-1.5 rounded-md bg-white/[0.06] hover:bg-[#5E6AD2] border border-white/[0.1] hover:border-[#5E6AD2] text-[#F7F8F8] text-xs font-medium transition-colors shrink-0"
+                  >
+                    เปิดดูจริง
+                  </button>
                 </div>
               </div>
             </div>

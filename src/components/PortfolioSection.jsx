@@ -2,104 +2,6 @@ import React from 'react';
 import { Play, ArrowUpRight, Clock } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 
-/**
- * Recessed Linear-style UI schematic preview with subtle bottom mask
- */
-function CaseSchematicPreview({ demoType }) {
-  if (demoType === 'stock') {
-    return (
-      <div className="bg-[#0B0C0E] border-b border-white/[0.07] px-5 pt-5 pb-4">
-        <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3 space-y-2.5 linear-preview-fade">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#8C929C]">
-            <span>STOCK-OMS · REALTIME</span>
-            <span className="text-emerald-400">AUTO-DEDUCT</span>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-md bg-[#0E1013] border border-white/[0.06] px-2.5 py-2">
-              <div className="text-[10px] text-[#8C929C]">SKU ปกติ</div>
-              <div className="font-mono text-xs font-medium text-[#F7F8F8] mt-0.5">142 รายการ</div>
-            </div>
-            <div className="rounded-md bg-[#0E1013] border border-white/[0.06] px-2.5 py-2">
-              <div className="text-[10px] text-[#8C929C]">ใกล้หมด</div>
-              <div className="font-mono text-xs font-medium text-amber-400 mt-0.5">3 รายการ</div>
-            </div>
-            <div className="rounded-md bg-[#0E1013] border border-white/[0.06] px-2.5 py-2">
-              <div className="text-[10px] text-[#8C929C]">แจ้ง LINE</div>
-              <div className="font-mono text-xs font-medium text-emerald-400 mt-0.5">ซิงก์แล้ว</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (demoType === 'kiosk') {
-    return (
-      <div className="bg-[#0B0C0E] border-b border-white/[0.07] px-5 pt-5 pb-4">
-        <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3 flex items-center justify-between gap-3 linear-preview-fade">
-          <div className="space-y-1.5 flex-1">
-            <div className="text-[10px] font-mono text-[#8C929C]">KIOSK TERMINAL #04</div>
-            <div className="flex flex-wrap gap-1.5">
-              <span className="px-2 py-1 rounded bg-[#0E1013] border border-white/[0.07] text-[10px] text-[#D0D6E0]">
-                อเมริกาโน่ ฿65
-              </span>
-              <span className="px-2 py-1 rounded bg-[#0E1013] border border-white/[0.07] text-[10px] text-[#D0D6E0]">
-                มัทฉะ ฿85
-              </span>
-            </div>
-          </div>
-          <div className="rounded-md bg-emerald-500/10 border border-emerald-500/25 px-3 py-2 text-right shrink-0">
-            <div className="text-[10px] font-mono text-emerald-400">NFC TAP</div>
-            <div className="text-xs font-medium text-[#F7F8F8]">12 วิ / รายการ</div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (demoType === 'clinic') {
-    return (
-      <div className="bg-[#0B0C0E] border-b border-white/[0.07] px-5 pt-5 pb-4">
-        <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3 space-y-2 linear-preview-fade">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#8C929C]">
-            <span>LINE LIFF · CLINIC QUEUE</span>
-            <span className="text-[#8A94FF]">REMINDER -24H</span>
-          </div>
-          <div className="grid grid-cols-3 gap-2 text-[10px]">
-            <div className="rounded-md bg-[#0E1013] border border-white/[0.06] px-2.5 py-2">
-              <div className="font-mono text-emerald-400">10:00</div>
-              <div className="text-[#D0D6E0] mt-0.5 truncate">กำลังตรวจ</div>
-            </div>
-            <div className="rounded-md bg-[#0E1013] border border-[#5E6AD2]/45 px-2.5 py-2">
-              <div className="font-mono text-[#8A94FF]">10:30</div>
-              <div className="text-[#F7F8F8] mt-0.5 truncate">คิวถัดไป</div>
-            </div>
-            <div className="rounded-md bg-[#0E1013] border border-white/[0.06] px-2.5 py-2">
-              <div className="font-mono text-[#8C929C]">11:00</div>
-              <div className="text-[#8C929C] mt-0.5 truncate">ว่างจองได้</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="bg-[#0B0C0E] border-b border-white/[0.07] px-5 pt-5 pb-4">
-      <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3 space-y-2 linear-preview-fade">
-        <div className="flex items-center justify-between text-[10px] font-mono text-[#8C929C]">
-          <span>CLASSROOM ENGINE · WS</span>
-          <span className="text-emerald-400">32 ONLINE</span>
-        </div>
-        <div className="flex items-center justify-between gap-2 rounded-md bg-[#0E1013] border border-white/[0.06] px-3 py-2 text-[11px]">
-          <span className="text-[#D0D6E0] truncate">สุ่มผู้เรียนไม่ซ้ำ + แบ่ง 4 กลุ่มอัตโนมัติ</span>
-          <span className="font-mono text-[#8A94FF] shrink-0">40ms</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function PortfolioSection({ onOpenDemo }) {
   return (
     <section
@@ -122,22 +24,49 @@ export function PortfolioSection({ onOpenDemo }) {
           </p>
         </div>
 
-        {/* 2x2 Linear Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {/* 2x2 Linear Bento Grid with Real Product Photography */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {CASE_STUDIES.map((study) => (
             <article
               key={study.id}
-              className="linear-card linear-card-hover rounded-xl overflow-hidden flex flex-col justify-between"
+              className="group linear-card linear-card-hover rounded-xl overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <CaseSchematicPreview demoType={study.demoType} />
+                {/* Real Studio Showcase Image */}
+                <button
+                  type="button"
+                  onClick={() => onOpenDemo(study)}
+                  aria-label={`เปิดดู Live Demo ของ ${study.title}`}
+                  className="block relative w-full aspect-[16/9] bg-[#0B0C0E] border-b border-white/[0.07] overflow-hidden text-left focus-ring"
+                >
+                  <img
+                    src={study.image}
+                    alt={study.imageAlt}
+                    width={1376}
+                    height={768}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  {/* Subtle bottom gradient for crisp card transition */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0E1013] via-[#0E1013]/35 to-transparent"
+                  />
+                  {/* Clean Corner Index Pill */}
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#08090A]/80 backdrop-blur-md border border-white/[0.12] font-mono text-[10px] font-semibold text-[#F7F8F8]">
+                    {study.code}
+                  </span>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#08090A]/80 backdrop-blur-md border border-white/[0.12] text-[11px] font-medium text-[#D0D6E0] opacity-90 group-hover:opacity-100 group-hover:border-[#5E6AD2] transition-all">
+                    <Play className="w-2.5 h-2.5 fill-current text-emerald-400" />
+                    <span>Live Demo</span>
+                  </span>
+                </button>
 
                 <div className="p-6 space-y-5">
                   {/* Metadata */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-[11px] font-medium text-[#D0D6E0] bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-md">
-                      <span className="font-mono text-[#8A94FF]">{study.code}</span>
-                      <span className="text-white/20">/</span>
                       <span>{study.category}</span>
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#8C929C]">
@@ -193,7 +122,7 @@ export function PortfolioSection({ onOpenDemo }) {
                   {study.techTags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-[10px] font-mono text-[#8A8F98]"
+                      className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-[10px] font-mono text-[#9DA3AE]"
                     >
                       {tag}
                     </span>

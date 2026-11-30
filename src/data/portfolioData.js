@@ -34,6 +34,8 @@ export const HERO_CONTENT = {
   primaryCta: 'ประเมินราคาโปรเจกต์ฟรี',
   secondaryCta: 'ดูตัวอย่างผลงาน',
   mockupCaption: 'ตัวอย่างผลงานจริงที่พัฒนาให้ลูกค้า',
+  mockupImage: '/images/hero-showcase.jpg',
+  mockupAlt: 'ตัวอย่างหน้าจอระบบ Web Backoffice Dashboard บนแล็ปท็อปคู่กับ Mobile App บนสมาร์ตโฟนที่ SahaiTech พัฒนาให้ลูกค้า',
   trustHighlights: [
     {
       label: 'ส่งมอบ Source Code 100%',
@@ -128,6 +130,8 @@ export const CASE_STUDIES = [
       { label: 'เวลาที่ประหยัดได้', value: '3.5 ชม./วัน' },
       { label: 'สต็อกคลาดเคลื่อน', value: '0%' },
     ],
+    image: '/images/case-stock-oms.jpg',
+    imageAlt: 'หน้าจอระบบจัดการคลังสินค้าและตัดสต็อกอัตโนมัติพร้อมเครื่องสแกนบาร์โค้ด',
     demoType: 'stock',
   },
   {
@@ -146,6 +150,8 @@ export const CASE_STUDIES = [
       { label: 'เวลาต่อรายการ', value: '12 วินาที' },
       { label: 'รองรับลูกค้าช่วงพีค', value: '+220%' },
     ],
+    image: '/images/case-kiosk-nfc.jpg',
+    imageAlt: 'ตู้ Kiosk หน้าจอสัมผัสสั่งซื้อเครื่องดื่มพร้อมการแตะบัตรพนักงาน NFC ชำระเงิน',
     demoType: 'kiosk',
   },
   {
@@ -164,6 +170,8 @@ export const CASE_STUDIES = [
       { label: 'ลดการผิดนัด (No-Show)', value: '-68%' },
       { label: 'ลดงานตอบแชทจองคิว', value: '-60%' },
     ],
+    image: '/images/case-clinic-queue.jpg',
+    imageAlt: 'หน้าจอระบบจองคิวและตารางนัดหมายแพทย์บนแท็บเล็ตคู่กับหน้าจอยืนยันคิวบนมือถือ',
     demoType: 'clinic',
   },
   {
@@ -182,9 +190,16 @@ export const CASE_STUDIES = [
       { label: 'ลดเวลาเตรียมกิจกรรม', value: '-80%' },
       { label: 'การมีส่วนร่วมในคลาส', value: '+65%' },
     ],
+    image: '/images/case-classroom-engine.jpg',
+    imageAlt: 'แพลตฟอร์มจัดการห้องเรียนและแบ่งกลุ่ม Workshop แบบเรียลไทม์บนหน้าจอแล็ปท็อป',
     demoType: 'classroom',
   },
 ];
+
+export const CLIENT_PORTAL_SHOWCASE_MEDIA = {
+  image: '/images/client-portal-preview.jpg',
+  imageAlt: 'ตัวอย่างหน้าจอระบบติดตามงานลูกค้า SahaiTech Client Portal แสดงความคืบหน้า 75% และไทม์ไลน์ 4 เฟส',
+};
 
 export const CLIENT_PORTAL_PROJECTS = {
   'SHT-2026': {
