@@ -4,20 +4,31 @@
   --font-sans: "IBM Plex Sans Thai", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-slate-950: #090E1A;
-  --color-slate-925: #0D1425;
-  --color-slate-900: #111827;
+  /* Linear-inspired Obsidian Dark Slate & Indigo/Emerald Tokens */
+  --color-obsidian-950: #08090A;
+  --color-obsidian-900: #0E1013;
+  --color-obsidian-850: #121418;
+  --color-obsidian-800: #171A20;
+  --color-linear-indigo: #5E6AD2;
+  --color-linear-indigo-hover: #6E7BF2;
+  --color-ink-primary: #F7F8F8;
+  --color-ink-secondary: #8A8F98;
+  --color-ink-muted: #62666D;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
+    color-scheme: dark;
+    background-color: #08090A;
   }
 
   body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
+    background-color: #08090A;
+    color: #F7F8F8;
   }
 
   button:not(:disabled),
@@ -26,21 +37,56 @@
   }
 }
 
-/* Subtle architectural grid for dark hero surface (hairline, non-intrusive) */
-.surface-architectural {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* Linear-style ultra-subtle top radial ambient sheen (NO neon blur blobs) */
+.linear-hero-sheen {
+  background: radial-gradient(
+    80% 55% at 50% -10%,
+    rgba(94, 106, 210, 0.14) 0%,
+    rgba(94, 106, 210, 0.03) 42%,
+    transparent 75%
+  );
+}
+
+/* Subtle architectural top hairline divider & vertical fade per section */
+.linear-section-band {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 240px);
+}
+
+/* Linear card specular top-edge highlight */
+.linear-card {
+  background-color: #0E1013;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.linear-card-hover {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.linear-card-hover:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background-color: #111418;
+}
+
+/* Linear popular highlight card */
+.linear-card-featured {
+  background: linear-gradient(180deg, rgba(94, 106, 210, 0.12) 0%, #0E1013 48%);
+  border: 1px solid rgba(94, 106, 210, 0.45);
+  box-shadow: inset 0 1px 0 0 rgba(140, 152, 255, 0.22);
+}
+
+/* Subtle bottom mask for recessed UI previews */
+.linear-preview-fade {
+  mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.35) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.35) 100%);
 }
 
 /* Refined focus ring */
 .focus-ring:focus-visible {
-  outline: 2px solid #4F46E5;
+  outline: 2px solid #5E6AD2;
   outline-offset: 2px;
 }
 
-/* Subtle custom scrollbar for modals & chat */
+/* Minimal dark scrollbar */
 .thin-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -49,9 +95,9 @@
   background: transparent;
 }
 .thin-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.35);
+  background-color: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 .thin-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(100, 116, 139, 0.55);
+  background-color: rgba(255, 255, 255, 0.25);
 }

@@ -94,7 +94,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#08090A] text-[#F7F8F8]">
       <Navbar onOpenPortal={handleOpenPortal} />
 
       <main className="flex-1">

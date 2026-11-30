@@ -24,7 +24,6 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
   const [submittedSummary, setSubmittedSummary] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  // Sync when user clicks "เลือกแพ็กเกจนี้" or "ขอประเมินราคาระบบนี้ฟรี"
   useEffect(() => {
     if (!preselectedPackage) return;
     if (preselectedPackage.formValue) {
@@ -89,53 +88,60 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     ? `https://line.me/R/oaMessage/${BRAND_CONFIG.lineId}/?${encodeURIComponent(submittedSummary.rawText)}`
     : BRAND_CONFIG.lineUrl;
 
+  const inputClass =
+    'w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 text-sm text-[#F7F8F8] placeholder:text-[#62666D] focus:border-[#5E6AD2] focus:outline-none transition-colors';
+
   return (
-    <section id="contact" className="py-16 sm:py-20 lg:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="contact"
+      className="py-16 sm:py-20 lg:py-24 bg-[#08090A] linear-section-band"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Consultation Context & LINE OA Card */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">
-                Free Consultation &amp; Quotation
-              </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-950 tracking-tight leading-[1.25] mt-2">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8A94FF] mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#5E6AD2]" />
+                <span>GET A FREE QUOTE</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#F7F8F8] tracking-[-0.02em] leading-[1.25]">
                 ปรึกษาโปรเจกต์และขอใบเสนอราคาฟรี
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-3">
+              <p className="text-[#8A8F98] text-sm sm:text-[15px] leading-relaxed mt-3">
                 เล่าขั้นตอนการทำงานเดิมหรือปัญหาที่ต้องการแก้ให้เราฟัง ทีมวิศวกรจะช่วยวิเคราะห์ขอบเขตระบบ แนะนำเทคโนโลยีที่คุ้มค่า และประเมินงบประมาณเบื้องต้นให้ฟรีโดยไม่มีข้อผูกมัด
               </p>
             </div>
 
             <div className="space-y-3 pt-1">
               <div className="flex items-start gap-3 text-sm">
-                <Clock className="w-4 h-4 text-indigo-600 shrink-0 mt-1" />
+                <Clock className="w-4 h-4 text-[#8A94FF] shrink-0 mt-1" />
                 <div>
-                  <p className="font-semibold text-slate-900">{BRAND_CONFIG.responseSla}</p>
-                  <p className="text-xs text-slate-500">เวลาทำการ {BRAND_CONFIG.workingHours}</p>
+                  <p className="font-medium text-[#F7F8F8]">{BRAND_CONFIG.responseSla}</p>
+                  <p className="text-xs text-[#62666D]">เวลาทำการ {BRAND_CONFIG.workingHours}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 text-sm">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
                 <div>
-                  <p className="font-semibold text-slate-900">รักษาความลับข้อมูลธุรกิจ 100% (NDA Ready)</p>
-                  <p className="text-xs text-slate-500">เอกสารและไอเดียของคุณจะไม่ถูกเปิดเผยต่อบุคคลภายนอก</p>
+                  <p className="font-medium text-[#F7F8F8]">รักษาความลับข้อมูลธุรกิจ 100% (NDA Ready)</p>
+                  <p className="text-xs text-[#62666D]">เอกสารและไอเดียของคุณจะไม่ถูกเปิดเผยต่อบุคคลภายนอก</p>
                 </div>
               </div>
             </div>
 
             {/* Direct LINE OA Card */}
-            <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 space-y-4">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-[#06C755]/15 text-[#06C755] flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-5 h-5" />
+            <div className="linear-card rounded-xl p-5 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-[#06C755]/15 border border-[#06C755]/30 text-[#06C755] flex items-center justify-center shrink-0">
+                  <MessageSquare className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm sm:text-base text-slate-950">
+                  <h3 className="font-semibold text-sm text-[#F7F8F8]">
                     ต้องการส่งรูปตัวอย่างหรือคุยด่วนทาง LINE?
                   </h3>
-                  <p className="text-xs text-slate-600">
-                    LINE Official: <strong className="font-mono text-slate-900">{BRAND_CONFIG.lineId}</strong>
+                  <p className="text-xs text-[#8A8F98]">
+                    LINE Official: <strong className="font-mono text-[#F7F8F8]">{BRAND_CONFIG.lineId}</strong>
                   </p>
                 </div>
               </div>
@@ -145,7 +151,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   href={BRAND_CONFIG.lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2.5 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  className="h-9 px-3.5 rounded-lg bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>เปิดแชท LINE OA</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -153,23 +159,23 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 <button
                   type="button"
                   onClick={onOpenLineModal}
-                  className="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  className="h-9 px-3.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-[#D0D6E0] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  <QrCode className="w-4 h-4" />
+                  <QrCode className="w-3.5 h-3.5" />
                   <span>ดู QR Code</span>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Right Quote Request Form */}
+          {/* Right Quote Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8">
+            <div className="linear-card rounded-xl p-6 sm:p-8">
               {highlightBanner && (
-                <div className="mb-5 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>
-                    เลือกประเภทระบบอัตโนมัติแล้ว: <strong>{highlightBanner}</strong>
+                    เลือกประเภทระบบอัตโนมัติแล้ว: <strong className="text-white">{highlightBanner}</strong>
                   </span>
                 </div>
               )}
@@ -177,8 +183,8 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-name" className="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
-                      ชื่อ-นามสกุล / ชื่อบริษัท <span className="text-rose-600">*</span>
+                    <label htmlFor="quote-name" className="block text-xs font-medium text-[#D0D6E0] mb-1.5">
+                      ชื่อ-นามสกุล / ชื่อบริษัท <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="quote-name"
@@ -187,13 +193,13 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="เช่น คุณธนพล / บจก. สหพัฒน์"
-                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 focus:border-indigo-600 focus:outline-none"
+                      className={inputClass}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="quote-contact" className="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
-                      เบอร์โทร หรือ LINE ID <span className="text-rose-600">*</span>
+                    <label htmlFor="quote-contact" className="block text-xs font-medium text-[#D0D6E0] mb-1.5">
+                      เบอร์โทร หรือ LINE ID <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="quote-contact"
@@ -202,45 +208,48 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                       value={contactInfo}
                       onChange={(e) => setContactInfo(e.target.value)}
                       placeholder="เช่น 089-xxx-xxxx หรือ @lineid"
-                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 focus:border-indigo-600 focus:outline-none"
+                      className={inputClass}
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-system" className="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
-                      ประเภทระบบที่สนใจ <span className="text-rose-600">*</span>
+                    <label htmlFor="quote-system" className="block text-xs font-medium text-[#D0D6E0] mb-1.5">
+                      ประเภทระบบที่สนใจ <span className="text-rose-400">*</span>
                     </label>
                     <select
                       id="quote-system"
                       value={systemType}
                       onChange={(e) => setSystemType(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 focus:border-indigo-600 focus:outline-none"
+                      className={inputClass}
                     >
                       {SERVICE_PACKAGES.map((pkg) => (
-                        <option key={pkg.id} value={pkg.formValue}>
+                        <option key={pkg.id} value={pkg.formValue} className="bg-[#0E1013] text-[#F7F8F8]">
                           {pkg.name} (เริ่มต้น {pkg.startingPrice} บ.)
                         </option>
                       ))}
-                      <option value="ปรึกษาออกแบบระบบตามโจทย์ธุรกิจเฉพาะทาง">
+                      <option
+                        value="ปรึกษาออกแบบระบบตามโจทย์ธุรกิจเฉพาะทาง"
+                        className="bg-[#0E1013] text-[#F7F8F8]"
+                      >
                         ปรึกษาออกแบบระบบตามโจทย์ธุรกิจเฉพาะทาง
                       </option>
                     </select>
                   </div>
 
                   <div>
-                    <label htmlFor="quote-budget" className="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                    <label htmlFor="quote-budget" className="block text-xs font-medium text-[#D0D6E0] mb-1.5">
                       งบประมาณโดยประมาณ
                     </label>
                     <select
                       id="quote-budget"
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 focus:border-indigo-600 focus:outline-none"
+                      className={inputClass}
                     >
                       {BUDGET_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
+                        <option key={opt} value={opt} className="bg-[#0E1013] text-[#F7F8F8]">
                           {opt}
                         </option>
                       ))}
@@ -249,7 +258,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 </div>
 
                 <div>
-                  <label htmlFor="quote-details" className="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                  <label htmlFor="quote-details" className="block text-xs font-medium text-[#D0D6E0] mb-1.5">
                     รายละเอียดโปรเจกต์
                   </label>
                   <textarea
@@ -258,19 +267,19 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
                     placeholder="เล่าสั้นๆ เช่น ต้องการระบบจัดการสต็อกสำหรับ 3 สาขา เชื่อมแจ้งเตือนออเดอร์เข้ากลุ่ม LINE และออกใบกำกับภาษีได้..."
-                    className="w-full rounded-xl border border-slate-300 bg-white p-4 text-sm text-slate-950 focus:border-indigo-600 focus:outline-none"
+                    className={inputClass}
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-colors focus-ring"
+                  className="w-full h-11 px-6 rounded-lg bg-[#5E6AD2] hover:bg-[#6E7BF2] text-white font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] focus-ring"
                 >
                   <span>ส่งข้อมูลเพื่อขอใบเสนอราคาฟรี</span>
                   <Send className="w-4 h-4" />
                 </button>
 
-                <p className="text-[11px] text-slate-500 text-center">
+                <p className="text-[11px] text-[#62666D] text-center">
                   การส่งแบบฟอร์มนี้เป็นการขอประเมินราคาเบื้องต้น ไม่มีค่าใช้จ่ายใดๆ และข้อมูลของคุณถูกคุ้มครองตามนโยบายความเป็นส่วนตัว
                 </p>
               </form>
@@ -279,43 +288,44 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
         </div>
       </div>
 
-      {/* Submission Summary Modal */}
+      {/* Submission Summary Modal (Linear Dark Style) */}
       {submittedSummary && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="quote-summary-title"
           onClick={() => setSubmittedSummary(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200"
+            className="bg-[#0E1013] rounded-xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/[0.12]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-slate-950 text-white px-6 py-4 flex items-center justify-between">
+            <div className="bg-[#0B0C0E] px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                <h3 id="quote-summary-title" className="font-bold text-sm sm:text-base">
-                  สร้างสรุปข้อมูลขอใบเสนอราคาเรียบร้อยแล้ว
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <h3 id="quote-summary-title" className="font-semibold text-sm text-[#F7F8F8]">
+                  สรุปข้อมูลขอใบเสนอราคาเรียบร้อยแล้ว
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSubmittedSummary(null)}
                 aria-label="ปิดหน้าต่างสรุป"
-                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                className="p-1 rounded-md text-[#8A8F98] hover:text-[#F7F8F8] hover:bg-white/[0.06]"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-6 space-y-4">
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                คุณสามารถกด <strong className="text-slate-900">คัดลอกข้อความสรุป</strong> ด้านล่างแล้วส่งเข้า{' '}
-                <strong className="text-slate-900">LINE OA {BRAND_CONFIG.lineId}</strong> เพื่อรับการประเมินราคาและพูดคุยกับทีมวิศวกรได้ทันที
+            <div className="p-5 sm:p-6 space-y-4">
+              <p className="text-xs sm:text-[13px] text-[#8A8F98] leading-relaxed">
+                คุณสามารถกด <strong className="text-[#F7F8F8]">คัดลอกข้อความ</strong> ด้านล่าง หรือกดปุ่ม{' '}
+                <strong className="text-[#F7F8F8]">เปิดลิงก์ LINE OA ({BRAND_CONFIG.lineId})</strong>{' '}
+                เพื่อส่งข้อความสรุปให้ทีมวิศวกรประเมินราคาต่อได้ทันที
               </p>
 
-              <pre className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-[13px] text-slate-800 whitespace-pre-wrap font-sans leading-relaxed">
+              <pre className="rounded-lg bg-[#08090A] border border-white/[0.08] p-4 text-xs text-[#D0D6E0] whitespace-pre-wrap font-sans leading-relaxed">
                 {submittedSummary.rawText}
               </pre>
 
@@ -323,11 +333,11 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 <button
                   type="button"
                   onClick={handleCopySummary}
-                  className="py-3 px-4 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                  className="h-10 px-4 rounded-lg bg-[#F7F8F8] hover:bg-white text-[#08090A] text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-400" />
+                      <Check className="w-4 h-4 text-emerald-600" />
                       <span>คัดลอกข้อความแล้ว</span>
                     </>
                   ) : (
@@ -342,10 +352,10 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   href={lineShareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                  className="h-10 px-4 rounded-lg bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <span>เปิดลิงก์ LINE OA ทันที</span>
-                  <ExternalLink className="w-4 h-4" />
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
