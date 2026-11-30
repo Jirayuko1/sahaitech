@@ -6,7 +6,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
   return (
     <section
       id="client-portal"
-      className="py-16 sm:py-22 lg:py-28 bg-[#161616] text-white border-b border-white/[0.08]"
+      className="py-16 sm:py-22 lg:py-28 bg-[#1F1F1F] text-white border-t border-white/[0.1] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

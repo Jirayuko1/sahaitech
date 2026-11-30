@@ -4,22 +4,33 @@ import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ClientPortalShowcase } from './components/ClientPortalShowcase';
-import { ClientPortal } from './components/ClientPortal';
 import { ProcessAndStackSection } from './components/ProcessAndStackSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactQuoteSection } from './components/ContactQuoteSection';
 import { Footer } from './components/Footer';
+import { ClientPortal } from './components/ClientPortal';
 import { LiveDemoModal } from './components/LiveDemoModal';
+import { CaseStudyPage } from './components/CaseStudyPage';
+import { PrivacyPolicyModal, LineContactModal } from './components/Modals';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { MobileActionBar } from './components/MobileActionBar';
-import { PrivacyPolicyModal, LineContactModal } from './components/Modals';
+import { CASE_STUDIES } from './data/portfolioData';
 
-function isTrackRoute() {
+function isTrackPath() {
+  if (typeof window === 'undefined') return false;
   return window.location.pathname.replace(/\/+$/, '') === '/track';
 }
 
+function getWorkSlugFromPath() {
+  if (typeof window === 'undefined') return null;
+  const clean = window.location.pathname.replace(/\/+$/, '');
+  if (!clean.startsWith('/work/')) return null;
+  return clean.slice('/work/'.length) || null;
+}
+
 export default function App() {
-  const [routeIsTrack, setRouteIsTrack] = useState(() => isTrackRoute());
+  const [routeIsTrack, setRouteIsTrack] = useState(isTrackPath);
+  const [activeWorkSlug, setActiveWorkSlug] = useState(getWorkSlugFromPath);
   const [portalModalOpen, setPortalModalOpen] = useState(false);
   const [activeDemo, setActiveDemo] = useState(null);
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -29,19 +40,20 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setRouteIsTrack(isTrackRoute());
+      setRouteIsTrack(isTrackPath());
+      setActiveWorkSlug(getWorkSlugFromPath());
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   useEffect(() => {
-    const anyModalOpen =
+    const hasModal =
       (!routeIsTrack && portalModalOpen) ||
       Boolean(activeDemo) ||
       privacyOpen ||
       lineModalOpen;
-    document.body.style.overflow = anyModalOpen ? 'hidden' : '';
+    document.body.style.overflow = hasModal ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -53,9 +65,9 @@ export default function App() {
 
   const handleOpenTrackPage = useCallback(() => {
     setPortalModalOpen(false);
+    setActiveWorkSlug(null);
     window.history.pushState({}, '', '/track');
     setRouteIsTrack(true);
-    window.scrollTo({ top: 0 });
   }, []);
 
   const handleExitTrackPage = useCallback(() => {
@@ -63,10 +75,29 @@ export default function App() {
     setRouteIsTrack(false);
   }, []);
 
+  const handleOpenCaseStudy = useCallback((study) => {
+    if (!study?.id) return;
+    window.history.pushState({}, '', `/work/${study.id}`);
+    setRouteIsTrack(false);
+    setActiveWorkSlug(study.id);
+  }, []);
+
+  const handleExitCaseStudy = useCallback((targetSectionId = null) => {
+    window.history.pushState({}, '', '/');
+    setActiveWorkSlug(null);
+    if (targetSectionId) {
+      setTimeout(() => {
+        const el = document.getElementById(targetSectionId);
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  }, []);
+
   const handleSelectPackage = useCallback((pkg) => {
     setPreselectedPackage({
       formValue: pkg.formValue,
       recommendedBudget: pkg.recommendedBudget,
+      prefillNote: `สนใจแพ็กเกจ ${pkg.name} (เริ่มต้น ${pkg.startingPrice} บาท) ต้องการสอบถามรายละเอียดเพิ่มเติม`,
       bannerLabel: `${pkg.name} (เริ่มต้น ${pkg.startingPrice} บาท)`,
       ts: Date.now(),
     });
@@ -107,11 +138,63 @@ export default function App() {
         <LiveDemoModal
           demoItem={activeDemo}
           onClose={() => setActiveDemo(null)}
-          onRequestQuote={(title) => {
+          onRequestQuote={(selectedDemo) => {
             handleExitTrackPage();
-            setTimeout(() => handleRequestQuoteFromDemo(title), 100);
+            setTimeout(() => handleRequestQuoteFromDemo(selectedDemo), 100);
           }}
         />
+      </>
+    );
+  }
+
+  // Full-Page Case Study Detail View (`/work/<id>`)
+  const activeCaseStudy = activeWorkSlug
+    ? CASE_STUDIES.find((c) => c.id === activeWorkSlug) || null
+    : null;
+
+  if (activeCaseStudy) {
+    return (
+      <>
+        <CaseStudyPage
+          study={activeCaseStudy}
+          onBack={() => handleExitCaseStudy('portfolio')}
+          onSelectStudy={handleOpenCaseStudy}
+          onRequestQuote={(selectedStudy) => {
+            window.history.pushState({}, '', '/');
+            setActiveWorkSlug(null);
+            setTimeout(() => handleRequestQuoteFromDemo(selectedStudy), 80);
+          }}
+          onOpenPortal={handleOpenPortal}
+          onOpenPrivacy={() => setPrivacyOpen(true)}
+          onNavigateHomeSection={(sectionId) => handleExitCaseStudy(sectionId)}
+        />
+
+        <ClientPortal
+          mode="modal"
+          isOpen={portalModalOpen}
+          onClose={() => setPortalModalOpen(false)}
+          onOpenStagingDemo={(demoStudy) => setActiveDemo(demoStudy)}
+          onOpenFullPage={handleOpenTrackPage}
+          suspendEscape={Boolean(activeDemo)}
+        />
+
+        <LiveDemoModal
+          demoItem={activeDemo}
+          onClose={() => setActiveDemo(null)}
+          onRequestQuote={(selectedDemo) => {
+            setPortalModalOpen(false);
+            window.history.pushState({}, '', '/');
+            setActiveWorkSlug(null);
+            setTimeout(() => handleRequestQuoteFromDemo(selectedDemo), 80);
+          }}
+        />
+
+        <PrivacyPolicyModal
+          isOpen={privacyOpen}
+          onClose={() => setPrivacyOpen(false)}
+        />
+
+        <LiveChatWidget isOpen={chatOpen} onOpenChange={setChatOpen} />
       </>
     );
   }
@@ -123,7 +206,7 @@ export default function App() {
       <main className="flex-1">
         <HeroSection />
         <ServicesSection onSelectPackage={handleSelectPackage} />
-        <PortfolioSection onOpenDemo={(study) => setActiveDemo(study)} />
+        <PortfolioSection onOpenCaseStudy={handleOpenCaseStudy} />
         <ClientPortalShowcase onOpenPortal={handleOpenPortal} />
         <ProcessAndStackSection />
         <FaqSection />
@@ -151,9 +234,9 @@ export default function App() {
       <LiveDemoModal
         demoItem={activeDemo}
         onClose={() => setActiveDemo(null)}
-        onRequestQuote={(title) => {
+        onRequestQuote={(selectedDemo) => {
           setPortalModalOpen(false);
-          handleRequestQuoteFromDemo(title);
+          handleRequestQuoteFromDemo(selectedDemo);
         }}
       />
 
@@ -167,17 +250,12 @@ export default function App() {
         onClose={() => setLineModalOpen(false)}
       />
 
-      {/* Mobile Sticky Bottom Conversion Bar (appears after scrolling past Hero) */}
+      {/* Sticky Mobile Conversion Bar & Live Chat Consultation Widget */}
       <MobileActionBar
         chatOpen={chatOpen}
         onOpenChat={() => setChatOpen(true)}
       />
-
-      {/* Floating On-site Live Chat Widget */}
-      <LiveChatWidget
-        isOpen={chatOpen}
-        onOpenChange={setChatOpen}
-      />
+      <LiveChatWidget isOpen={chatOpen} onOpenChange={setChatOpen} />
     </div>
   );
 }

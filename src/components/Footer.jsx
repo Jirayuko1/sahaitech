@@ -3,7 +3,13 @@ import { Phone, Mail, MessageSquare, MapPin, Lock } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { BRAND_CONFIG, NAV_LINKS } from '../data/portfolioData';
 
-export function Footer({ onOpenPrivacy, onOpenPortal }) {
+export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
+  const handleAnchorClick = (e, href) => {
+    if (!onNavigateSection) return;
+    e.preventDefault();
+    onNavigateSection(href.replace(/^#/, ''));
+  };
+
   return (
     <footer className="bg-[#161616] text-[#B9B9B9] border-t border-white/[0.1] pt-14 pb-24 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -30,13 +36,21 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
             <ul className="space-y-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="hover:text-white transition-colors">
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleAnchorClick(e, link.href)}
+                    className="hover:text-white transition-colors"
+                  >
                     {link.label}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#faq" className="hover:text-white transition-colors">
+                <a
+                  href="#faq"
+                  onClick={(e) => handleAnchorClick(e, '#faq')}
+                  className="hover:text-white transition-colors"
+                >
                   คำถามที่พบบ่อย (FAQ)
                 </a>
               </li>

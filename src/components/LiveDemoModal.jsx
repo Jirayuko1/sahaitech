@@ -818,6 +818,17 @@ function ClassroomEngineDemo() {
 /* ============================================================================
  * MODAL WRAPPER (Unified Dark Header + Clean Light Software Workspace)
  * ============================================================================ */
+export function InteractiveSystemPreview({ demoType }) {
+  return (
+    <>
+      {demoType === 'stock' && <StockOrderDemo />}
+      {demoType === 'kiosk' && <KioskNfcDemo />}
+      {demoType === 'clinic' && <ClinicQueueDemo />}
+      {demoType === 'classroom' && <ClassroomEngineDemo />}
+    </>
+  );
+}
+
 export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
   useEffect(() => {
     if (!demoItem) return;

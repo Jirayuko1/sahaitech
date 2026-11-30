@@ -57,7 +57,7 @@ export function Navbar({ onOpenPortal }) {
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         isLightMode
           ? 'bg-white/96 backdrop-blur-md border-b border-[#EBEBEB] shadow-[0_1px_12px_rgba(22,22,22,0.06)]'
-          : 'bg-gradient-to-b from-[#161616]/75 via-[#161616]/35 to-transparent border-b border-white/[0.08]'
+          : 'bg-transparent border-b border-white/[0.08]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

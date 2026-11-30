@@ -38,21 +38,21 @@
   }
 }
 
-/* Editorial Dark Hero Video Scrim (modeled on Netguru full-bleed dark video contrast layering) */
+/* Ultra-clear transparent Hero scrim — keeps video crisp & bright while ensuring left copy readability */
 .hero-video-scrim {
   background:
     linear-gradient(
-      to bottom,
-      rgba(22, 22, 22, 0.72) 0%,
-      rgba(22, 22, 22, 0.48) 38%,
-      rgba(22, 22, 22, 0.78) 78%,
-      rgba(22, 22, 22, 0.96) 100%
+      to right,
+      rgba(10, 10, 10, 0.42) 0%,
+      rgba(10, 10, 10, 0.16) 44%,
+      rgba(10, 10, 10, 0) 75%
     ),
     linear-gradient(
-      to right,
-      rgba(22, 22, 22, 0.78) 0%,
-      rgba(22, 22, 22, 0.42) 55%,
-      rgba(22, 22, 22, 0.25) 100%
+      to bottom,
+      rgba(10, 10, 10, 0.22) 0%,
+      rgba(10, 10, 10, 0) 20%,
+      rgba(10, 10, 10, 0) 80%,
+      rgba(10, 10, 10, 0.5) 100%
     );
 }
 
