@@ -1,9 +1,7 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useEffect } from 'react';
 import {
   ArrowRight,
   ArrowDown,
-  Pause,
-  Play,
   Check,
   Code2,
   CalendarCheck,
@@ -13,60 +11,84 @@ import { HERO_CONTENT } from '../data/portfolioData';
 
 export function HeroSection() {
   const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(true);
   const trustIcons = [Code2, CalendarCheck, ShieldCheck];
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      video.pause();
-      setIsPlaying(false);
-      return;
-    }
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
 
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        setIsPlaying(false);
-      });
-    }
+    const ensurePlaying = () => {
+      if (!video) return;
+      video.muted = true;
+      if (video.paused || video.ended) {
+        if (video.ended) {
+          video.currentTime = 0;
+        }
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
+      }
+    };
+
+    const handleEnded = () => {
+      video.currentTime = 0;
+      ensurePlaying();
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        ensurePlaying();
+      }
+    };
+
+    ensurePlaying();
+
+    video.addEventListener('canplay', ensurePlaying);
+    video.addEventListener('loadeddata', ensurePlaying);
+    video.addEventListener('pause', ensurePlaying);
+    video.addEventListener('ended', handleEnded);
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('pointerdown', ensurePlaying, { passive: true });
+    window.addEventListener('touchstart', ensurePlaying, { passive: true });
+
+    return () => {
+      video.removeEventListener('canplay', ensurePlaying);
+      video.removeEventListener('loadeddata', ensurePlaying);
+      video.removeEventListener('pause', ensurePlaying);
+      video.removeEventListener('ended', handleEnded);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('pointerdown', ensurePlaying);
+      window.removeEventListener('touchstart', ensurePlaying);
+    };
   }, []);
-
-  const toggleVideoPlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().then(() => setIsPlaying(true)).catch(() => {});
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
 
   return (
     <section
       aria-label="แนะนำบริการ SahaiTech"
       className="relative min-h-[90svh] lg:min-h-[min(96svh,880px)] bg-[#161616] text-white overflow-hidden flex flex-col justify-between"
     >
-      {/* Full-Bleed Background Video Layer (Netguru Hero Architecture) */}
-      <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden bg-[#161616]">
+      {/* Full-Bleed Continuous Looping Background Video (Netguru Hero Architecture) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#161616]">
         <video
           ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
-          poster={HERO_CONTENT.heroPoster}
-          className="w-full h-full object-cover object-center scale-[1.02] opacity-80"
+          preload="auto"
+          disablePictureInPicture
+          controlsList="nodownload noplaybackrate nofullscreen"
+          className="w-full h-full object-cover object-center scale-[1.02] opacity-85"
         >
           <source src={HERO_CONTENT.heroVideo} type="video/mp4" />
         </video>
 
-        {/* Multi-layer editorial scrim for effortless headline readability */}
+        {/* Multi-layer editorial scrim for crisp headline contrast */}
         <div className="absolute inset-0 hero-video-scrim" />
       </div>
 
@@ -124,7 +146,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Anchored Netguru Trust Bar + Ambient Video Control */}
+      {/* Bottom Anchored Netguru Trust Bar */}
       <div className="relative z-10 border-t border-white/[0.14] bg-[#161616]/65 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -148,27 +170,8 @@ export function HeroSection() {
               })}
             </div>
 
-            {/* Right Utility Controls: Video Playback Toggle + Scroll Anchor */}
-            <div className="flex items-center justify-between lg:justify-end gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/[0.1] shrink-0">
-              <button
-                type="button"
-                onClick={toggleVideoPlayback}
-                aria-label={isPlaying ? 'หยุดวิดีโอพื้นหลังชั่วคราว' : 'เล่นวิดีโอพื้นหลัง'}
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md bg-white/[0.07] hover:bg-white/[0.14] border border-white/[0.15] text-xs font-mono text-[#D4D4D4] hover:text-white transition-colors focus-ring"
-              >
-                {isPlaying ? (
-                  <>
-                    <Pause className="w-3.5 h-3.5" />
-                    <span>หยุดวิดีโอ</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="w-3.5 h-3.5" />
-                    <span>เล่นวิดีโอ</span>
-                  </>
-                )}
-              </button>
-
+            {/* Right Scroll Anchor */}
+            <div className="hidden lg:flex items-center justify-end shrink-0">
               <a
                 href="#services"
                 className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md text-xs font-medium text-[#D4D4D4] hover:text-white transition-colors"
