@@ -259,15 +259,15 @@ export function ClientPortal({
 
   const portalInner = (
     <div
-      className={`bg-slate-50 text-slate-900 overflow-hidden flex flex-col ${
+      className={`bg-[#F5F5F5] text-[#161616] overflow-hidden flex flex-col ${
         mode === 'modal'
-          ? 'rounded-t-2xl sm:rounded-2xl max-w-5xl w-full shadow-2xl border border-slate-200 max-h-[92dvh]'
+          ? 'rounded-t-xl sm:rounded-xl max-w-5xl w-full shadow-2xl border border-[#EBEBEB] max-h-[92dvh]'
           : 'min-h-screen w-full'
       }`}
       onClick={(e) => e.stopPropagation()}
     >
       {/* Top Executive Dark Header */}
-      <div className="bg-[#090C12] text-white px-5 sm:px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4 shrink-0">
+      <div className="bg-[#161616] text-white px-5 sm:px-6 py-4 border-b border-white/[0.1] flex items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <BrandMark size={28} />
           <div className="min-w-0">

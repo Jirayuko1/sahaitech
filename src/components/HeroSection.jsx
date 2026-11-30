@@ -1,142 +1,183 @@
-import React from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import {
   ArrowRight,
+  ArrowDown,
+  Pause,
+  Play,
+  Check,
   Code2,
   CalendarCheck,
   ShieldCheck,
-  ChevronRight,
-  Check,
 } from 'lucide-react';
 import { HERO_CONTENT } from '../data/portfolioData';
 
 export function HeroSection() {
+  const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(true);
   const trustIcons = [Code2, CalendarCheck, ShieldCheck];
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      video.pause();
+      setIsPlaying(false);
+      return;
+    }
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        setIsPlaying(false);
+      });
+    }
+  }, []);
+
+  const toggleVideoPlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(() => setIsPlaying(true)).catch(() => {});
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
   return (
-    <section className="relative studio-dark-sheen text-white border-b border-slate-800/80 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-10 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
-        {/* Asymmetric 5/7 Split on Desktop | Visual-First Above-the-Fold on Mobile */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
-          {/* Left 5 Columns: Crisp Editorial Copy & CTAs */}
-          <div className="lg:col-span-5 space-y-4 sm:space-y-6">
-            <p className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-blue-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-              <span>{HERO_CONTENT.badge}</span>
-            </p>
+    <section
+      aria-label="แนะนำบริการ SahaiTech"
+      className="relative min-h-[90svh] lg:min-h-[min(96svh,880px)] bg-[#161616] text-white overflow-hidden flex flex-col justify-between"
+    >
+      {/* Full-Bleed Background Video Layer (Netguru Hero Architecture) */}
+      <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden bg-[#161616]">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster={HERO_CONTENT.heroPoster}
+          className="w-full h-full object-cover object-center scale-[1.02] opacity-80"
+        >
+          <source src={HERO_CONTENT.heroVideo} type="video/mp4" />
+        </video>
 
-            <h1 className="text-[26px] sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.24] text-white">
-              {HERO_CONTENT.headlineLead}
-              <br className="hidden sm:inline" />{' '}
-              <span className="text-slate-300">{HERO_CONTENT.headlineHighlight}</span>
-            </h1>
+        {/* Multi-layer editorial scrim for effortless headline readability */}
+        <div className="absolute inset-0 hero-video-scrim" />
+      </div>
 
-            <p className="text-slate-400 text-sm sm:text-[15px] lg:text-base leading-[1.68] max-w-xl">
-              {HERO_CONTENT.subheadline}
-            </p>
-
-            {/* Mobile-only Showcase Visual above CTA so Headline + Image + Primary CTA fit on first screen */}
-            <figure className="lg:hidden space-y-2 pt-1">
-              <div className="rounded-xl bg-[#0F141F] border border-white/[0.12] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-                <div className="relative aspect-[16/9] bg-[#090C12]">
-                  <img
-                    src={HERO_CONTENT.mockupImage}
-                    alt={HERO_CONTENT.mockupAlt}
-                    width={1376}
-                    height={768}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-              </div>
-              <figcaption className="flex items-center justify-between gap-2 text-[11px] text-slate-400 px-0.5">
-                <span className="font-medium text-slate-200">{HERO_CONTENT.mockupCaption}</span>
-                <span className="font-mono text-[10px]">Web Backoffice · Mobile App</span>
-              </figcaption>
-            </figure>
-
-            {/* Primary & Secondary CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] sm:h-12 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm sm:text-[15px] shadow-sm transition-all active:scale-[0.99] focus-ring"
-              >
-                <span>{HERO_CONTENT.primaryCta}</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#portfolio"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:h-12 px-5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-slate-200 hover:text-white font-medium text-sm transition-colors focus-ring"
-              >
-                <span>{HERO_CONTENT.secondaryCta}</span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
-              </a>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400 pt-0.5">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                ประเมินราคาฟรีใน 24 ชม.
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                แบ่งชำระตามงวดงาน · ออกใบเสนอราคาในนามบริษัทได้
-              </span>
-            </div>
+      {/* Main Editorial Content Container */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-10 sm:pt-36 sm:pb-14 lg:pt-44 lg:pb-16 flex-1 flex flex-col justify-center">
+        <div className="max-w-4xl space-y-6 sm:space-y-8">
+          {/* Minimal Architectural Overline */}
+          <div className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-mono tracking-[0.02em] text-[#D4D4D4]">
+            <span className="w-2 h-2 rounded-[2px] bg-[#2563EB] shrink-0" />
+            <span>{HERO_CONTENT.badge}</span>
           </div>
 
-          {/* Right 7 Columns (Desktop): Cinema-Grade Studio Hardware Showcase */}
-          <div className="hidden lg:block lg:col-span-7">
-            <figure className="space-y-3">
-              <div className="rounded-2xl bg-[#0F141F] border border-white/[0.12] overflow-hidden shadow-[0_28px_72px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.08)]">
-                <div className="relative aspect-[16/9] bg-[#090C12]">
-                  <img
-                    src={HERO_CONTENT.mockupImage}
-                    alt={HERO_CONTENT.mockupAlt}
-                    width={1376}
-                    height={768}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-              </div>
+          {/* Commanding Netguru-Style Weight-Contrast H1 */}
+          <h1 className="text-[32px] sm:text-5xl lg:text-[58px] xl:text-[64px] tracking-[-0.03em] leading-[1.15] text-white">
+            <span className="font-normal text-white/85">{HERO_CONTENT.headlineLead}</span>
+            <br />
+            <strong className="font-bold text-white">{HERO_CONTENT.headlineHighlight}</strong>
+          </h1>
 
-              <figcaption className="flex items-center justify-between gap-2 text-xs text-slate-400 px-1">
-                <span className="font-medium text-slate-200">{HERO_CONTENT.mockupCaption}</span>
-                <span className="font-mono text-[11px] text-slate-400">
-                  Web Backoffice · Mobile App (iOS &amp; Android)
-                </span>
-              </figcaption>
-            </figure>
+          {/* Crisp Subheadline */}
+          <p className="text-[#D4D4D4] text-[15px] sm:text-lg leading-[1.7] max-w-2xl font-normal">
+            {HERO_CONTENT.subheadline}
+          </p>
+
+          {/* Sharp-Modern Netguru CTAs */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[50px] sm:h-[54px] px-7 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm sm:text-[15px] transition-colors focus-ring"
+            >
+              <span>{HERO_CONTENT.primaryCta}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+
+            <a
+              href="#portfolio"
+              className="inline-flex items-center justify-center gap-2 min-h-[50px] sm:h-[54px] px-7 rounded-md bg-transparent hover:bg-white text-white hover:text-[#161616] border-[1.5px] border-white/75 hover:border-white font-semibold text-sm sm:text-[15px] transition-colors focus-ring"
+            >
+              <span>{HERO_CONTENT.secondaryCta}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+
+          {/* Concise Assurance Strip */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-[#B9B9B9] pt-1">
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+              ประเมินราคาและวางโครงสร้างเบื้องต้นฟรีภายใน 24 ชม.
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+              แบ่งชำระตามงวดงาน · ออกใบเสนอราคาในนามบริษัทได้
+            </span>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Architectural Trust Strip */}
-        <div className="mt-9 sm:mt-14 pt-6 sm:pt-8 border-t border-white/[0.1] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
-          {HERO_CONTENT.trustHighlights.map((item, idx) => {
-            const Icon = trustIcons[idx];
-            return (
-              <div
-                key={item.label}
-                className={`flex items-start gap-3 py-3 sm:py-0 ${
-                  idx === 0 ? 'pt-0 sm:pr-6' : idx === 1 ? 'sm:px-6' : 'pb-0 sm:pl-6'
-                }`}
+      {/* Bottom Anchored Netguru Trust Bar + Ambient Video Control */}
+      <div className="relative z-10 border-t border-white/[0.14] bg-[#161616]/65 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            {/* 3 Core Engineering Commitments */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 flex-1">
+              {HERO_CONTENT.trustHighlights.map((item, idx) => {
+                const Icon = trustIcons[idx];
+                return (
+                  <div key={item.label} className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-md bg-white/[0.06] border border-white/[0.12] flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-4 h-4 text-blue-400" />
+                    </div>
+                    <div>
+                      <p className="text-[13px] sm:text-sm font-semibold text-white leading-snug">
+                        {item.label}
+                      </p>
+                      <p className="text-xs text-[#B9B9B9] mt-0.5">{item.detail}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right Utility Controls: Video Playback Toggle + Scroll Anchor */}
+            <div className="flex items-center justify-between lg:justify-end gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/[0.1] shrink-0">
+              <button
+                type="button"
+                onClick={toggleVideoPlayback}
+                aria-label={isPlaying ? 'หยุดวิดีโอพื้นหลังชั่วคราว' : 'เล่นวิดีโอพื้นหลัง'}
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md bg-white/[0.07] hover:bg-white/[0.14] border border-white/[0.15] text-xs font-mono text-[#D4D4D4] hover:text-white transition-colors focus-ring"
               >
-                <div className="w-8 h-8 rounded-lg bg-white/[0.05] border border-white/[0.09] flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4 text-slate-200" />
-                </div>
-                <div>
-                  <p className="text-[13px] sm:text-sm font-semibold text-white leading-snug">
-                    {item.label}
-                  </p>
-                  <p className="text-xs text-slate-400 mt-0.5">{item.detail}</p>
-                </div>
-              </div>
-            );
-          })}
+                {isPlaying ? (
+                  <>
+                    <Pause className="w-3.5 h-3.5" />
+                    <span>หยุดวิดีโอ</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5" />
+                    <span>เล่นวิดีโอ</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href="#services"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md text-xs font-medium text-[#D4D4D4] hover:text-white transition-colors"
+              >
+                <span>ดูบริการ</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

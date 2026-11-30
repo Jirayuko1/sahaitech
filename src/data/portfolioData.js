@@ -38,6 +38,9 @@ export const HERO_CONTENT = {
   mockupCaption: 'ตัวอย่างผลงานจริงที่พัฒนาให้ลูกค้า',
   mockupImage: '/images/hero-showcase.jpg',
   mockupAlt: 'ตัวอย่างหน้าจอระบบ Web Backoffice Dashboard บนแล็ปท็อปคู่กับ Mobile App บนสมาร์ตโฟนที่ SahaiTech พัฒนาให้ลูกค้า',
+  // หากต้องการเปลี่ยนวิดีโอพื้นหลังหน้าแรก ให้วางไฟล์ .mp4 ทับที่ public/videos/hero-bg.mp4
+  heroVideo: '/videos/hero-bg.mp4',
+  heroPoster: '/images/hero-video-poster.jpg',
   trustHighlights: [
     {
       label: 'ส่งมอบ Source Code 100%',

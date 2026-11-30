@@ -5,28 +5,28 @@ import { BRAND_CONFIG, NAV_LINKS } from '../data/portfolioData';
 
 export function Footer({ onOpenPrivacy, onOpenPortal }) {
   return (
-    <footer className="bg-[#090C12] text-slate-400 border-t border-slate-800 pt-12 sm:pt-14 pb-24 md:pb-12">
+    <footer className="bg-[#161616] text-[#B9B9B9] border-t border-white/[0.1] pt-14 pb-24 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/[0.08]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-white/[0.1]">
           {/* Brand Summary */}
-          <div className="sm:col-span-2 lg:col-span-5 space-y-3.5">
+          <div className="sm:col-span-2 lg:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
               <BrandMark size={28} />
-              <span className="font-semibold text-base text-white">
+              <span className="font-bold text-base text-white tracking-[-0.02em]">
                 Sahai<span className="text-blue-400">Tech</span>
               </span>
             </div>
-            <p className="text-[13px] text-slate-400 leading-relaxed max-w-sm">
+            <p className="text-[13px] sm:text-sm text-[#B9B9B9] leading-[1.7] max-w-sm">
               ทีมวิศวกรซอฟต์แวร์รับพัฒนาเว็บไซต์ ระบบจัดการหลังบ้าน แอปพลิเคชันมือถือ และระบบเชื่อมต่อฮาร์ดแวร์ตามสั่งสำหรับธุรกิจ SME และองค์กร
             </p>
-            <p className="text-[11px] font-mono text-emerald-400">
+            <p className="text-[11px] font-mono text-blue-400">
               Source Code 100% · Weekly Updates · 90-Day Bug Warranty
             </p>
           </div>
 
           {/* Navigation */}
-          <div className="lg:col-span-3 space-y-3 text-[13px]">
-            <h3 className="font-semibold text-white">เมนูลัด</h3>
+          <div className="lg:col-span-3 space-y-3.5 text-[13px]">
+            <h3 className="font-semibold text-white text-sm">เมนูลัด</h3>
             <ul className="space-y-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
@@ -54,10 +54,10 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
           </div>
 
           {/* Contact */}
-          <div className="lg:col-span-4 space-y-3 text-[13px]">
-            <h3 className="font-semibold text-white">ช่องทางติดต่อ</h3>
-            <ul className="space-y-2.5">
-              <li className="flex items-center gap-2.5 text-slate-200">
+          <div className="lg:col-span-4 space-y-3.5 text-[13px]">
+            <h3 className="font-semibold text-white text-sm">ช่องทางติดต่อ</h3>
+            <ul className="space-y-3">
+              <li className="flex items-center gap-2.5 text-[#E5E5E5]">
                 <Phone className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                 <span className="font-mono text-xs flex flex-wrap items-center gap-1.5">
                   <a
@@ -75,7 +75,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
                   </a>
                 </span>
               </li>
-              <li className="flex items-center gap-2.5 text-slate-200">
+              <li className="flex items-center gap-2.5 text-[#E5E5E5]">
                 <MessageSquare className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>
                   LINE Official:{' '}
@@ -89,13 +89,13 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
                   </a>
                 </span>
               </li>
-              <li className="flex items-center gap-2.5 text-slate-200">
+              <li className="flex items-center gap-2.5 text-[#E5E5E5]">
                 <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                 <a href={`mailto:${BRAND_CONFIG.email}`} className="hover:text-white transition-colors">
                   {BRAND_CONFIG.email}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 text-slate-400">
+              <li className="flex items-start gap-2.5 text-[#B9B9B9]">
                 <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                 <span>{BRAND_CONFIG.location}</span>
               </li>
@@ -104,7 +104,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#878787]">
           <p>
             © {BRAND_CONFIG.copyrightYear} {BRAND_CONFIG.name}. สงวนลิขสิทธิ์ทั้งหมด
           </p>
@@ -112,14 +112,14 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
             <button
               type="button"
               onClick={onOpenPrivacy}
-              className="text-slate-300 hover:text-white underline underline-offset-4 transition-colors"
+              className="text-[#B9B9B9] hover:text-white underline underline-offset-4 transition-colors"
             >
               นโยบายความเป็นส่วนตัว (Privacy Policy)
             </button>
             <button
               type="button"
               onClick={onOpenPortal}
-              className="hover:text-white transition-colors"
+              className="text-[#B9B9B9] hover:text-white transition-colors"
             >
               Client Portal
             </button>

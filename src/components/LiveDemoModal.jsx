@@ -198,7 +198,7 @@ function StockOrderDemo() {
         </div>
       </div>
 
-      <div className="rounded-xl bg-[#090C12] text-slate-200 border border-slate-800 p-4 space-y-2">
+      <div className="rounded-xl bg-[#161616] text-slate-200 border border-[#2E2E2E] p-4 space-y-2">
         <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
           <span className="inline-flex items-center gap-1.5 text-emerald-400">
             <Bell className="w-3 h-3" />
@@ -284,7 +284,7 @@ function KioskNfcDemo() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl bg-[#090C12] text-white p-4 flex items-center justify-between gap-3">
+      <div className="rounded-xl bg-[#161616] text-white p-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 flex items-center justify-center shrink-0">
             <CreditCard className="w-4 h-4" />
@@ -712,7 +712,7 @@ function ClassroomEngineDemo() {
 
       {mode === 'random' ? (
         <div className="space-y-3.5">
-          <div className="rounded-xl bg-[#090C12] text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-xl bg-[#161616] text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-[11px] font-mono text-slate-400">
                 สุ่มแล้ว {pickedIds.length} / {students.length} คน (ไม่สุ่มซ้ำจนกว่าจะครบทุกคน)
@@ -839,10 +839,10 @@ export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-50 text-slate-900 rounded-t-2xl sm:rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[92dvh] flex flex-col"
+        className="bg-[#F5F5F5] text-[#161616] rounded-t-xl sm:rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#EBEBEB] max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#090C12] text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-4 border-b border-slate-800 shrink-0">
+        <div className="bg-[#161616] text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-4 border-b border-white/[0.1] shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
               <Monitor className="w-3 h-3" />

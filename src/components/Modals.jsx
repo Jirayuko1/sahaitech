@@ -37,10 +37,10 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-white text-slate-900 rounded-t-2xl sm:rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[88dvh] flex flex-col"
+        className="bg-white text-[#161616] rounded-t-xl sm:rounded-xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#EBEBEB] max-h-[88dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 sm:px-6 py-4 bg-[#090C12] text-white flex items-center justify-between shrink-0">
+        <div className="px-5 sm:px-6 py-4 bg-[#161616] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-emerald-400" />
             <h3 id="privacy-modal-title" className="font-semibold text-sm sm:text-[15px]">
@@ -133,11 +133,11 @@ export function LineContactModal({ isOpen, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-white text-slate-900 rounded-t-2xl sm:rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[90dvh] flex flex-col"
+        className="bg-white text-[#161616] rounded-t-xl sm:rounded-xl max-w-md w-full overflow-hidden shadow-2xl border border-[#EBEBEB] max-h-[90dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Consistent Executive Dark Header */}
-        <div className="px-5 sm:px-6 py-4 bg-[#090C12] text-white flex items-center justify-between gap-3 shrink-0">
+        <div className="px-5 sm:px-6 py-4 bg-[#161616] text-white flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-lg bg-[#06C755]/20 border border-[#06C755]/40 text-[#06C755] flex items-center justify-center shrink-0">
               <MessageSquare className="w-4 h-4" />

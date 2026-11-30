@@ -132,11 +132,11 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
           aria-label="ปรึกษาทีมวิศวกร SahaiTech"
         >
           {/* Header */}
-          <div className="bg-[#090C12] text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b border-slate-800">
+          <div className="bg-[#161616] text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b border-white/[0.1]">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="relative w-8 h-8 rounded-lg bg-white/[0.08] border border-white/[0.12] text-blue-300 flex items-center justify-center shrink-0">
+              <div className="relative w-8 h-8 rounded-md bg-white/[0.08] border border-white/[0.12] text-blue-400 flex items-center justify-center shrink-0">
                 <Headphones className="w-4 h-4" />
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#090C12]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#161616]" />
               </div>
               <div className="min-w-0">
                 <p className="font-semibold text-[13px] text-white leading-tight truncate">
@@ -324,12 +324,12 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
         aria-label={isOpen ? 'ปิดหน้าต่างปรึกษาทีมวิศวกร' : 'เปิดหน้าต่างปรึกษาทีมวิศวกร'}
         className={`${
           scrolledPastHero && !isOpen ? 'hidden md:flex' : 'flex'
-        } bg-[#090C12] hover:bg-slate-900 text-white border border-slate-700 px-3.5 py-2.5 rounded-full shadow-[0_12px_32px_rgba(15,23,42,0.35)] items-center gap-2.5 transition-all focus-ring`}
+        } bg-[#161616] hover:bg-[#222222] text-white border border-white/[0.16] px-3.5 py-2.5 rounded-md shadow-[0_12px_32px_rgba(22,22,22,0.38)] items-center gap-2.5 transition-all focus-ring`}
       >
-        <div className="relative w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">
+        <div className="relative w-7 h-7 rounded bg-[#2563EB] text-white flex items-center justify-center shrink-0">
           {isOpen ? <X className="w-3.5 h-3.5" /> : <MessageSquare className="w-3.5 h-3.5" />}
           {!isOpen && (
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#090C12]" />
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#161616]" />
           )}
         </div>
         <div className="text-left hidden sm:block pr-1">
