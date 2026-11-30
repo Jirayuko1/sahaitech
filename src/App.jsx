@@ -6,10 +6,12 @@ import { PortfolioSection } from './components/PortfolioSection';
 import { ClientPortalShowcase } from './components/ClientPortalShowcase';
 import { ClientPortal } from './components/ClientPortal';
 import { ProcessAndStackSection } from './components/ProcessAndStackSection';
+import { FaqSection } from './components/FaqSection';
 import { ContactQuoteSection } from './components/ContactQuoteSection';
 import { Footer } from './components/Footer';
 import { LiveDemoModal } from './components/LiveDemoModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
+import { MobileActionBar } from './components/MobileActionBar';
 import { PrivacyPolicyModal, LineContactModal } from './components/Modals';
 
 function isTrackRoute() {
@@ -22,6 +24,7 @@ export default function App() {
   const [activeDemo, setActiveDemo] = useState(null);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [lineModalOpen, setLineModalOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [preselectedPackage, setPreselectedPackage] = useState(null);
 
   useEffect(() => {
@@ -106,7 +109,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#08090A] text-[#F7F8F8]">
+    <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <Navbar onOpenPortal={handleOpenPortal} />
 
       <main className="flex-1">
@@ -115,6 +118,7 @@ export default function App() {
         <PortfolioSection onOpenDemo={(study) => setActiveDemo(study)} />
         <ClientPortalShowcase onOpenPortal={handleOpenPortal} />
         <ProcessAndStackSection />
+        <FaqSection />
         <ContactQuoteSection
           preselectedPackage={preselectedPackage}
           onOpenLineModal={() => setLineModalOpen(true)}
@@ -155,8 +159,17 @@ export default function App() {
         onClose={() => setLineModalOpen(false)}
       />
 
+      {/* Mobile Sticky Bottom Conversion Bar (appears after scrolling past Hero) */}
+      <MobileActionBar
+        chatOpen={chatOpen}
+        onOpenChat={() => setChatOpen(true)}
+      />
+
       {/* Floating On-site Live Chat Widget */}
-      <LiveChatWidget />
+      <LiveChatWidget
+        isOpen={chatOpen}
+        onOpenChange={setChatOpen}
+      />
     </div>
   );
 }

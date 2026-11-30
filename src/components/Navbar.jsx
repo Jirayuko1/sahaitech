@@ -6,9 +6,32 @@ import { BRAND_CONFIG, NAV_LINKS } from '../data/portfolioData';
 export function Navbar({ onOpenPortal }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+      setScrollProgress(pct);
+
+      // Lightweight active section tracking
+      const sectionIds = ['services', 'portfolio', 'process', 'contact'];
+      let current = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 140) current = `#${id}`;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -29,10 +52,10 @@ export function Navbar({ onOpenPortal }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-200 border-b ${
+      className={`sticky top-0 z-40 transition-all duration-200 border-b ${
         scrolled
-          ? 'bg-[#08090A]/90 backdrop-blur-xl border-white/[0.08]'
-          : 'bg-[#08090A]/75 backdrop-blur-md border-white/[0.06]'
+          ? 'bg-[#090C12]/95 backdrop-blur-xl border-white/[0.1] shadow-sm'
+          : 'bg-[#090C12]/90 backdrop-blur-md border-white/[0.07]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,22 +63,29 @@ export function Navbar({ onOpenPortal }) {
           {/* Brand */}
           <a href="#" className="flex items-center gap-2.5 focus-ring rounded-md shrink-0">
             <BrandMark size={28} />
-            <span className="font-semibold text-[15px] sm:text-base tracking-tight text-[#F7F8F8]">
-              SahaiTech
+            <span className="font-semibold text-[15px] sm:text-base tracking-tight text-white">
+              Sahai<span className="text-blue-400">Tech</span>
             </span>
           </a>
 
-          {/* Desktop Anchor Links */}
-          <nav aria-label="เมนูหลัก" className="hidden lg:flex items-center gap-8">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-[13px] font-normal text-[#9DA3AE] hover:text-[#F7F8F8] transition-colors focus-ring rounded"
-              >
-                {link.label}
-              </a>
-            ))}
+          {/* Desktop Anchor Links with Active Indicator */}
+          <nav aria-label="เมนูหลัก" className="hidden lg:flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`px-3.5 py-2 rounded-lg text-[13px] font-medium transition-colors focus-ring ${
+                    isActive
+                      ? 'text-white bg-white/[0.08]'
+                      : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Actions */}
@@ -63,15 +93,15 @@ export function Navbar({ onOpenPortal }) {
             <button
               type="button"
               onClick={handlePortalClick}
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-white/[0.1] hover:border-white/[0.2] bg-transparent hover:bg-white/[0.04] text-[#D0D6E0] hover:text-[#F7F8F8] text-xs font-medium transition-colors focus-ring"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-white/[0.14] hover:border-emerald-400/50 bg-white/[0.03] hover:bg-white/[0.07] text-slate-200 hover:text-white text-xs font-medium transition-colors focus-ring"
             >
-              <Lock className="w-3.5 h-3.5 text-[#8A909B]" />
+              <Lock className="w-3.5 h-3.5 text-emerald-400" />
               <span>ติดตามสถานะงาน</span>
             </button>
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-lg bg-[#F7F8F8] hover:bg-white text-[#08090A] text-xs font-semibold transition-colors focus-ring"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors focus-ring"
             >
               <span>ปรึกษาฟรี</span>
               <ArrowRight className="w-3.5 h-3.5 hidden sm:inline" />
@@ -82,7 +112,7 @@ export function Navbar({ onOpenPortal }) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'ปิดเมนู' : 'เปิดเมนู'}
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-300 hover:text-white hover:bg-white/[0.08] transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -90,37 +120,52 @@ export function Navbar({ onOpenPortal }) {
         </div>
       </div>
 
+      {/* Subtle 2px Reading Progress Hairline */}
+      <div aria-hidden="true" className="h-[2px] w-full bg-transparent overflow-hidden">
+        <div
+          className="h-full bg-blue-500 transition-[width] duration-100 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
       {/* Mobile / Tablet Drawer Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#0A0B0E] border-t border-white/[0.08] px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between px-3.5 min-h-[44px] rounded-lg text-sm font-medium text-[#D0D6E0] hover:text-[#F7F8F8] hover:bg-white/[0.05] transition-colors"
-            >
-              <span>{link.label}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#8A909B]" />
-            </a>
-          ))}
+        <div className="lg:hidden bg-[#0B0F17] border-t border-white/[0.08] px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center justify-between px-3.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-white/[0.08] text-white'
+                    : 'text-slate-200 hover:text-white hover:bg-white/[0.05]'
+                }`}
+              >
+                <span>{link.label}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+              </a>
+            );
+          })}
 
           <div className="pt-3 mt-2 border-t border-white/[0.08] space-y-2">
             <button
               type="button"
               onClick={handlePortalClick}
-              className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-[#F7F8F8] text-sm font-medium transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg border border-white/[0.14] bg-white/[0.04] hover:bg-white/[0.08] text-white text-sm font-medium transition-colors"
             >
-              <Lock className="w-4 h-4 text-[#9DA3AE]" />
+              <Lock className="w-4 h-4 text-emerald-400" />
               <span>ติดตามสถานะงาน (Client Portal)</span>
             </button>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
               <a
                 href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 rounded-lg bg-white/[0.03] border border-white/[0.08] text-[#D0D6E0] text-xs font-medium"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 rounded-lg bg-white/[0.04] border border-white/[0.1] text-slate-200 text-xs font-medium"
               >
-                <Phone className="w-3.5 h-3.5 text-[#8A909B]" />
+                <Phone className="w-3.5 h-3.5 text-slate-400" />
                 <span>โทรปรึกษา</span>
               </a>
               <a
