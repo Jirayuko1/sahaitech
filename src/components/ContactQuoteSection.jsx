@@ -10,6 +10,7 @@ import {
   QrCode,
   X,
   CheckCircle2,
+  Lock,
 } from 'lucide-react';
 import { BRAND_CONFIG, SERVICE_PACKAGES, BUDGET_OPTIONS } from '../data/portfolioData';
 
@@ -102,82 +103,88 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     ? `https://line.me/R/oaMessage/${BRAND_CONFIG.lineId}/?${encodeURIComponent(submittedSummary.rawText)}`
     : BRAND_CONFIG.lineUrl;
 
-  // text-base on mobile prevents iOS Safari auto-zoom on focus
+  // Dark obsidian input field (text-base on mobile prevents iOS Safari auto-zoom)
   const inputClass =
-    'w-full rounded-md border border-[#D4D4D4] bg-white px-4 py-3 text-base sm:text-sm text-[#161616] placeholder:text-[#878787] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none transition-all';
+    'w-full rounded-lg border border-white/[0.15] bg-[#252525] px-4 py-3 text-base sm:text-sm text-white placeholder:text-[#878787] focus:border-white/50 focus:bg-[#2A2A2A] focus:outline-none transition-colors';
 
   return (
     <section
       id="contact"
-      className="py-16 sm:py-22 lg:py-28 bg-[#161616] text-white"
+      className="py-16 sm:py-22 lg:py-26 bg-[#161616] text-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Mobile Header (appears immediately above Form) */}
-        <div className="lg:hidden mb-7">
-          <p className="font-mono text-xs font-medium text-blue-400 tracking-[0.04em] mb-2.5">
-            06 / START A PROJECT
-          </p>
-          <h2 className="text-[26px] sm:text-3xl tracking-[-0.025em] leading-[1.2] text-white">
-            <span className="font-normal text-white/80">ปรึกษาโปรเจกต์และ</span>{' '}
+        {/* Mobile Header */}
+        <div className="lg:hidden mb-7 space-y-3">
+          <div className="inline-flex items-center gap-3 font-mono text-xs text-[#B9B9B9] tracking-[0.06em]">
+            <span>06 / START A PROJECT</span>
+            <span aria-hidden="true" className="w-10 h-px bg-white/25" />
+          </div>
+          <h2 className="font-hero-thai text-[28px] sm:text-3xl tracking-[-0.02em] leading-[1.2] text-white">
+            <span className="font-normal text-white/90">ปรึกษาโปรเจกต์และ</span>{' '}
             <strong className="font-bold text-white">ขอใบเสนอราคาฟรี</strong>
           </h2>
-          <p className="text-[#B9B9B9] text-sm leading-[1.7] mt-2.5">
-            เล่าขั้นตอนการทำงานเดิมหรือปัญหาที่ต้องการแก้ ทีมวิศวกรจะช่วยวิเคราะห์ขอบเขตและประเมินราคาเบื้องต้นให้ฟรีภายใน 24 ชม.
+          <p className="text-[#B9B9B9] text-sm leading-[1.68]">
+            เล่าโจทย์หรือปัญหาหน้างานของคุณ ทีมวิศวกรจะช่วยวิเคราะห์ขอบเขตและประเมินงบเบื้องต้นให้ฟรีโดยไม่มีข้อผูกมัด
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-          {/* Left Sticky Dark CTA Column (Netguru Closing Conversion Band) */}
-          <div className="order-2 lg:order-1 lg:col-span-5 lg:sticky lg:top-24 space-y-7">
-            <div className="hidden lg:block">
-              <p className="font-mono text-xs font-medium text-blue-400 tracking-[0.04em] mb-3">
-                06 / START A PROJECT
-              </p>
-              <h2 className="text-3xl lg:text-[40px] tracking-[-0.025em] leading-[1.18] text-white">
-                <span className="font-normal text-white/80">ปรึกษาโปรเจกต์และ</span>{' '}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left 5-Col Monochrome Info + Direct LINE Card */}
+          <div className="order-2 lg:order-1 lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+            <div className="hidden lg:block space-y-4">
+              <div className="inline-flex items-center gap-3 font-mono text-xs text-[#B9B9B9] tracking-[0.06em]">
+                <span>06 / START A PROJECT</span>
+                <span aria-hidden="true" className="w-12 h-px bg-white/25" />
+              </div>
+              <h2 className="font-hero-thai text-3xl lg:text-[40px] tracking-[-0.02em] leading-[1.18] text-white">
+                <span className="font-normal text-white/90">ปรึกษาโปรเจกต์และ</span>{' '}
                 <strong className="font-bold text-white">ขอใบเสนอราคาฟรี</strong>
               </h2>
-              <p className="text-[#B9B9B9] text-[15px] leading-[1.72] mt-4">
-                เล่าขั้นตอนการทำงานเดิมหรือปัญหาที่ต้องการแก้ให้เราฟัง ทีมวิศวกรจะช่วยวิเคราะห์ขอบเขตระบบ แนะนำเทคโนโลยีที่คุ้มค่า และประเมินงบประมาณเบื้องต้นให้ฟรีโดยไม่มีข้อผูกมัด
+              <p className="text-[#B9B9B9] text-sm sm:text-[15px] leading-[1.7] max-w-md">
+                เล่าโจทย์หรือปัญหาหน้างานของคุณ ทีมวิศวกรจะช่วยวิเคราะห์ขอบเขตและประเมินงบเบื้องต้นให้ฟรีโดยไม่มีข้อผูกมัด
               </p>
             </div>
 
+            {/* 2 Monochrome Guarantee Rows */}
             <div className="space-y-4 pt-1">
-              <div className="flex items-start gap-3.5 text-sm">
-                <div className="w-9 h-9 rounded-md bg-white/[0.06] border border-white/[0.12] text-blue-400 flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-lg bg-[#222222] border border-white/[0.14] text-white flex items-center justify-center shrink-0">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-semibold text-white">{BRAND_CONFIG.responseSla}</p>
-                  <p className="text-xs text-[#B9B9B9] mt-0.5">
+                  <p className="text-sm font-semibold text-white">{BRAND_CONFIG.responseSla}</p>
+                  <p className="text-xs text-[#A3A3A3] mt-0.5">
                     เวลาทำการ {BRAND_CONFIG.workingHours}
                   </p>
                 </div>
               </div>
-              <div className="flex items-start gap-3.5 text-sm">
-                <div className="w-9 h-9 rounded-md bg-white/[0.06] border border-white/[0.12] text-emerald-400 flex items-center justify-center shrink-0">
+
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-lg bg-[#222222] border border-white/[0.14] text-white flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-semibold text-white">รักษาความลับข้อมูลธุรกิจ 100% (NDA Ready)</p>
-                  <p className="text-xs text-[#B9B9B9] mt-0.5">
-                    เอกสารและไอเดียของคุณจะไม่ถูกเปิดเผยต่อบุคคลภายนอก
+                  <p className="text-sm font-semibold text-white">
+                    รักษาความลับข้อมูลธุรกิจ 100% (NDA Ready)
+                  </p>
+                  <p className="text-xs text-[#A3A3A3] mt-0.5">
+                    ข้อมูลและเอกสารทุกโครงการถูกรักษาเป็นความลับ
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Direct LINE OA Card */}
-            <div className="rounded-xl bg-[#222222] border border-white/[0.1] p-5 sm:p-6 space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-md bg-[#06C755]/20 border border-[#06C755]/30 text-[#06C755] flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-5 h-5" />
+            {/* Dark Monochrome LINE Official Card */}
+            <div className="rounded-xl bg-[#1D1D1D] border border-white/[0.12] p-5 space-y-4">
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-lg bg-[#262626] border border-white/[0.12] text-white flex items-center justify-center shrink-0">
+                  <MessageSquare className="w-4 h-4" />
                 </div>
-                <div>
-                  <h3 className="font-semibold text-sm text-white">
-                    ต้องการส่งเอกสารบรีฟหรือปรึกษาด่วนทาง LINE?
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-sm text-white leading-snug">
+                    ต้องการส่งบรีฟหรือปรึกษาด่วนทาง LINE?
                   </h3>
-                  <p className="text-xs text-[#B9B9B9]">
+                  <p className="text-xs text-[#A3A3A3] mt-0.5">
                     LINE Official: <strong className="font-mono text-white">{BRAND_CONFIG.lineId}</strong>
                   </p>
                 </div>
@@ -188,24 +195,24 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   href={BRAND_CONFIG.lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] sm:h-10 px-3.5 rounded-md bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  className="min-h-[44px] sm:h-11 px-3.5 rounded-lg bg-white hover:bg-[#E5E5E5] text-[#161616] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus-ring"
                 >
                   <span>เปิดแชท LINE OA</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
                 <button
                   type="button"
                   onClick={onOpenLineModal}
-                  className="min-h-[44px] sm:h-10 px-3.5 rounded-md bg-transparent hover:bg-white border border-white/30 hover:border-white text-white hover:text-[#161616] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  className="min-h-[44px] sm:h-11 px-3.5 rounded-lg bg-transparent hover:bg-white/[0.08] border border-white/25 hover:border-white/50 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus-ring"
                 >
                   {BRAND_CONFIG.lineQrImage ? (
                     <>
-                      <QrCode className="w-3.5 h-3.5" />
+                      <QrCode className="w-3.5 h-3.5 shrink-0" />
                       <span>ดู QR Code</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5" />
+                      <Copy className="w-3.5 h-3.5 shrink-0" />
                       <span>คัดลอก LINE ID</span>
                     </>
                   )}
@@ -214,23 +221,23 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
             </div>
           </div>
 
-          {/* Right 7-Col High-Contrast Pure White Quote Form Card (FIRST on mobile) */}
+          {/* Right 7-Col Dark Monochrome Quote Form Card */}
           <div className="order-1 lg:order-2 lg:col-span-7">
-            <div className="rounded-xl bg-white text-[#161616] border border-white/10 p-6 sm:p-8 lg:p-9 shadow-[0_28px_72px_rgba(0,0,0,0.4)]">
+            <div className="rounded-2xl bg-[#1D1D1D] text-white border border-white/[0.12] p-5 sm:p-7 lg:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
               {highlightBanner && (
-                <div className="mb-5 px-4 py-3 rounded-md bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="mb-5 px-4 py-3 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-xs sm:text-sm text-emerald-200 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>
-                    เลือกประเภทระบบอัตโนมัติแล้ว: <strong>{highlightBanner}</strong>
+                    เลือกประเภทระบบอัตโนมัติแล้ว: <strong className="text-white">{highlightBanner}</strong>
                   </span>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-name" className="block text-xs sm:text-sm font-semibold text-[#161616] mb-1.5">
-                      ชื่อ-นามสกุล / ชื่อบริษัท <span className="text-rose-600">*</span>
+                    <label htmlFor="quote-name" className="block text-xs font-semibold text-white/90 mb-1.5">
+                      ชื่อ-นามสกุล / ชื่อบริษัท <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="quote-name"
@@ -244,8 +251,8 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   </div>
 
                   <div>
-                    <label htmlFor="quote-contact" className="block text-xs sm:text-sm font-semibold text-[#161616] mb-1.5">
-                      เบอร์โทร หรือ LINE ID <span className="text-rose-600">*</span>
+                    <label htmlFor="quote-contact" className="block text-xs font-semibold text-white/90 mb-1.5">
+                      เบอร์โทร หรือ LINE ID <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="quote-contact"
@@ -261,8 +268,8 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-system" className="block text-xs sm:text-sm font-semibold text-[#161616] mb-1.5">
-                      ประเภทระบบที่สนใจ <span className="text-rose-600">*</span>
+                    <label htmlFor="quote-system" className="block text-xs font-semibold text-white/90 mb-1.5">
+                      ประเภทระบบที่สนใจ <span className="text-rose-400">*</span>
                     </label>
                     <select
                       id="quote-system"
@@ -271,18 +278,18 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                       className={inputClass}
                     >
                       {SERVICE_PACKAGES.map((pkg) => (
-                        <option key={pkg.id} value={pkg.formValue}>
+                        <option key={pkg.id} value={pkg.formValue} className="bg-[#1D1D1D] text-white">
                           {pkg.name} (เริ่มต้น {pkg.startingPrice} บ.)
                         </option>
                       ))}
-                      <option value="ปรึกษาออกแบบระบบตามโจทย์ธุรกิจเฉพาะทาง">
+                      <option value="ปรึกษาออกแบบระบบตามโจทย์ธุรกิจเฉพาะทาง" className="bg-[#1D1D1D] text-white">
                         ปรึกษาออกแบบระบบตามโจทย์ธุรกิจเฉพาะทาง
                       </option>
                     </select>
                   </div>
 
                   <div>
-                    <label htmlFor="quote-budget" className="block text-xs sm:text-sm font-semibold text-[#161616] mb-1.5">
+                    <label htmlFor="quote-budget" className="block text-xs font-semibold text-white/90 mb-1.5">
                       งบประมาณโดยประมาณ
                     </label>
                     <select
@@ -292,7 +299,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                       className={inputClass}
                     >
                       {BUDGET_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
+                        <option key={opt} value={opt} className="bg-[#1D1D1D] text-white">
                           {opt}
                         </option>
                       ))}
@@ -301,7 +308,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 </div>
 
                 <div>
-                  <label htmlFor="quote-details" className="block text-xs sm:text-sm font-semibold text-[#161616] mb-1.5">
+                  <label htmlFor="quote-details" className="block text-xs font-semibold text-white/90 mb-1.5">
                     รายละเอียดโปรเจกต์
                   </label>
                   <textarea
@@ -309,21 +316,22 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                     rows={4}
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
-                    placeholder="เล่าสั้นๆ เช่น ต้องการระบบจัดการสต็อกสำหรับ 3 สาขา เชื่อมแจ้งเตือนออเดอร์เข้ากลุ่ม LINE และออกใบกำกับภาษีได้..."
+                    placeholder="เช่น ต้องการระบบสต็อก 3 สาขา เชื่อมแจ้งเตือน LINE และออกใบกำกับภาษีได้..."
                     className={inputClass}
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full min-h-[50px] sm:h-[52px] px-6 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 transition-colors focus-ring"
+                  className="w-full min-h-[50px] sm:h-[52px] px-6 rounded-lg bg-white hover:bg-[#E5E5E5] text-[#161616] font-semibold text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 transition-colors focus-ring"
                 >
-                  <span>ส่งข้อมูลเพื่อขอใบเสนอราคาฟรี</span>
                   <Send className="w-4 h-4" />
+                  <span>ส่งข้อมูลเพื่อขอใบเสนอราคาฟรี</span>
                 </button>
 
-                <p className="text-[11px] sm:text-xs text-[#878787] text-center">
-                  การส่งแบบฟอร์มนี้เป็นการขอประเมินราคาเบื้องต้น ไม่มีค่าใช้จ่ายใดๆ และข้อมูลของคุณถูกคุ้มครองตามนโยบายความเป็นส่วนตัว
+                <p className="text-[11px] text-[#878787] text-center flex items-center justify-center gap-1.5 leading-relaxed">
+                  <Lock className="w-3 h-3 shrink-0" />
+                  <span>ไม่มีค่าใช้จ่ายในการประเมินราคา และคุ้มครองข้อมูลตามนโยบายความเป็นส่วนตัว</span>
                 </p>
               </form>
             </div>
