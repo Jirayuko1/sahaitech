@@ -1,6 +1,16 @@
 import React from 'react';
-import { CheckCircle2, FileCheck2, ShieldCheck } from 'lucide-react';
+import {
+  CheckCircle2,
+  FileCheck2,
+  ShieldCheck,
+  MessageSquare,
+  LayoutTemplate,
+  Code2,
+  ArrowRight,
+} from 'lucide-react';
 import { WORK_PROCESS_STEPS, FAIR_TERMS, TECH_STACK } from '../data/portfolioData';
+
+const STEP_ICONS = [MessageSquare, LayoutTemplate, Code2, ShieldCheck];
 
 function TechLogo({ name }) {
   switch (name) {
@@ -60,75 +70,102 @@ export function ProcessAndStackSection() {
   return (
     <section
       id="process"
-      className="py-16 sm:py-22 lg:py-28 bg-white text-[#161616] border-b border-[#EBEBEB]"
+      className="relative py-16 sm:py-22 lg:py-28 bg-white text-[#161616] border-b border-[#EBEBEB] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
-        {/* Editorial Netguru Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium text-[#2563EB] tracking-[0.04em] mb-3">
-              04 / PROCESS &amp; STACK
-            </p>
-            <h2 className="text-[26px] sm:text-4xl lg:text-[42px] tracking-[-0.025em] leading-[1.2] text-[#161616]">
-              <span className="font-normal text-[#505050]">ขั้นตอนการทำงาน 4 ขั้นตอน</span>{' '}
-              <strong className="font-bold text-[#161616]">ที่ตรวจสอบได้จริง</strong>
+      {/* Subtle Light Architectural Wave Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[560px] z-0">
+        <img
+          src="/images/process-bg.jpg"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-center opacity-90"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+        {/* Top Corporate Process Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3.5">
+            <div className="inline-flex items-center gap-3 font-mono text-xs font-medium text-[#505050] tracking-[0.06em]">
+              <span aria-hidden="true" className="w-8 h-[1.5px] bg-[#161616]" />
+              <span>04 / OUR PROCESS</span>
+            </div>
+
+            <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[44px] tracking-[-0.025em] leading-[1.18] text-[#161616]">
+              <span className="font-normal">ขั้นตอนการทำงาน 4 ขั้นตอน</span>
+              <br />
+              <strong className="font-bold">ที่ตรวจสอบได้จริง</strong>
             </h2>
+
+            <p className="text-[#505050] text-sm sm:text-[15px] max-w-xl leading-[1.7]">
+              วางแผนและส่งมอบงานเป็นระยะ พร้อมเอกสารและระบบให้ตรวจสอบทุกสัปดาห์ เพื่อให้งานเสร็จตรงตามขอบเขตและเวลา
+            </p>
           </div>
-          <p className="text-[#505050] text-sm sm:text-[15px] max-w-md leading-[1.7]">
-            กำหนดสิ่งส่งมอบชัดเจนในทุกเฟส ลดความเสี่ยงเรื่องงานไม่ตรงสเปกหรือล่าช้าเกินกำหนด
-          </p>
+
+          <div className="shrink-0">
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-[#161616] hover:bg-[#2563EB] text-white text-sm font-semibold transition-colors shadow-[0_10px_24px_rgba(22,22,22,0.14)] focus-ring"
+            >
+              <span>นัดคุยขอบเขตโครงการ</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
 
-        {/* 4-Step Architectural Hairline Grid */}
-        <div className="rounded-xl border border-[#EBEBEB] bg-[#EBEBEB] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden">
-          {WORK_PROCESS_STEPS.map((item, index) => (
-            <div
-              key={item.step}
-              className="bg-white hover:bg-[#FAFAFA] transition-colors p-6 sm:p-7 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4 sm:mb-6">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`w-9 h-9 rounded-md font-mono text-xs font-bold flex items-center justify-center shrink-0 ${
-                        index === 3
-                          ? 'bg-[#2563EB] text-white'
-                          : 'bg-[#161616] text-white'
-                      }`}
-                    >
-                      {item.step}
-                    </span>
-                    <h3 className="sm:hidden text-[15px] font-bold text-[#161616] leading-snug">
+        {/* 4 Connected Black-Circle Process Cards (Reference Upper Design) */}
+        <div className="relative pt-5">
+          {/* Desktop Horizontal Connecting Line Through the 4 Black Circles */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-5 left-[12.5%] right-[12.5%] h-px bg-[#D4D4D4] z-0"
+          />
+
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 lg:gap-6">
+            {WORK_PROCESS_STEPS.map((item, index) => {
+              const Icon = STEP_ICONS[index] || ShieldCheck;
+
+              return (
+                <div
+                  key={item.step}
+                  className="relative bg-white rounded-2xl border border-[#E5E5E5] hover:border-[#C8C8C8] shadow-[0_12px_32px_rgba(22,22,22,0.06)] hover:shadow-[0_18px_42px_rgba(22,22,22,0.09)] transition-all duration-200 pt-10 pb-6 px-5 sm:px-6 text-center flex flex-col justify-between"
+                >
+                  {/* Solid Black Circle Number Perched on Top Edge */}
+                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#161616] text-white font-mono text-sm font-bold flex items-center justify-center shadow-[0_6px_16px_rgba(22,22,22,0.22)] ring-4 ring-white">
+                    {item.step}
+                  </div>
+
+                  <div>
+                    {/* Clean Monochrome Corporate Icon Box */}
+                    <div className="w-12 h-12 rounded-xl bg-[#F5F5F5] border border-[#EBEBEB] text-[#161616] flex items-center justify-center mx-auto mb-5">
+                      <Icon className="w-5 h-5" />
+                    </div>
+
+                    <h3 className="text-[16px] sm:text-[17px] font-bold text-[#161616] leading-snug">
                       {item.title}
                     </h3>
+
+                    <p className="text-[13px] text-[#505050] leading-[1.68] mt-2.5">
+                      {item.description}
+                    </p>
                   </div>
-                  <span className="font-mono text-[10px] font-medium text-[#878787] shrink-0">
-                    PHASE 0{index + 1}
-                  </span>
+
+                  {/* Crisp Dark Deliverable Pill (No fake chevron, uniform icon) */}
+                  <div className="mt-6 pt-1">
+                    <div className="w-full rounded-full bg-[#161616] text-white px-3.5 py-2 text-[11px] font-medium inline-flex items-center justify-center gap-1.5 leading-snug">
+                      <FileCheck2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                      <span className="truncate">ส่งมอบ: {item.deliverable}</span>
+                    </div>
+                  </div>
                 </div>
-
-                <h3 className="hidden sm:block text-[17px] font-bold text-[#161616] leading-snug">
-                  {item.title}
-                </h3>
-                <p className="text-[13px] sm:text-sm text-[#505050] leading-[1.68] mt-1.5 sm:mt-3">
-                  {item.description}
-                </p>
-              </div>
-
-              <div className="mt-5 sm:mt-7 pt-4 border-t border-[#EBEBEB]">
-                <p className="text-[10px] font-mono text-[#878787] uppercase tracking-wider">
-                  สิ่งส่งมอบ
-                </p>
-                <p className="text-xs font-semibold text-[#161616] mt-1.5 flex items-start gap-1.5">
-                  <FileCheck2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" />
-                  <span>{item.deliverable}</span>
-                </p>
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
 
-        {/* Fair Terms (Dimmed Gray Card) + Tech Stack (Obsidian #161616 Logo Wall) */}
+        {/* Lower Section Preserved in Existing Design: Fair Terms (Left) + Tech Stack (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Fair Terms */}
           <div className="lg:col-span-5 rounded-xl bg-[#F5F5F5] border border-[#EBEBEB] p-6 sm:p-8 flex flex-col justify-between">
@@ -138,7 +175,7 @@ export function ProcessAndStackSection() {
                 <span>การรับประกันและเงื่อนไข</span>
               </div>
               <h3 className="text-xl font-bold text-[#161616] tracking-[-0.015em]">
-                เงื่อนไขการทำงานที่โปร่งใสสำหรับเจ้าของธุรกิจ
+                มาตรฐานสัญญาและเงื่อนไขการส่งมอบงาน
               </h3>
 
               <div className="space-y-5 mt-6">
@@ -160,16 +197,11 @@ export function ProcessAndStackSection() {
           {/* Tech Stack Logo Wall */}
           <div className="lg:col-span-7 rounded-xl bg-[#161616] text-white border border-[#2E2E2E] p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
-                <div>
-                  <p className="font-mono text-xs text-blue-400">TECHNOLOGY STACK</p>
-                  <h3 className="text-xl font-bold text-white mt-1 tracking-[-0.015em]">
-                    มาตรฐานสากลที่รองรับการขยายระยะยาว
-                  </h3>
-                </div>
-                <span className="text-[11px] font-mono text-[#878787] hidden sm:inline">
-                  Clean Architecture
-                </span>
+              <div className="mb-6">
+                <p className="font-mono text-xs text-blue-400">TECHNOLOGY STACK</p>
+                <h3 className="text-xl font-bold text-white mt-1 tracking-[-0.015em]">
+                  เทคโนโลยีมาตรฐานสากลสำหรับระบบองค์กร
+                </h3>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
@@ -196,7 +228,7 @@ export function ProcessAndStackSection() {
             </div>
 
             <p className="text-xs text-[#B9B9B9] mt-6 pt-4 border-t border-white/[0.1]">
-              ทุกโปรเจกต์จัดเก็บโค้ดบน Git พร้อมเอกสาร Deployment Docs เพื่อให้ทีมภายในหรือนักพัฒนาในอนาคตรับช่วงต่อได้ทันที
+              ทุกโครงการจัดเก็บโค้ดบน Git พร้อมเอกสารการติดตั้งระบบ เพื่อให้ทีมภายในหรือนักพัฒนาในอนาคตสามารถดูแลและพัฒนาต่อได้ทันที
             </p>
           </div>
         </div>
