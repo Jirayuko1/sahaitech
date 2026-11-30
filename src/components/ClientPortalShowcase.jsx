@@ -224,19 +224,6 @@ export function ClientPortalShowcase({ onOpenPortal }) {
       id="client-portal"
       className="relative py-16 sm:py-22 lg:py-26 bg-white text-[#161616] border-b border-[#EBEBEB] overflow-hidden"
     >
-      {/* Sculptural Monochrome Ribbon Background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <img
-          src="/images/client-portal-bg.jpg"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Soft left readability veil so dark typography stays razor sharp */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/45 to-transparent" />
-      </div>
-
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top 2-Column Editorial Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
