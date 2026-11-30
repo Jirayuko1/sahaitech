@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "DM Sans", "Anuphan", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hero-thai: "IBM Plex Sans Thai", "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   /* Netguru Editorial Monochrome + SahaiTech Cobalt Accent Tokens */
   --color-ng-dark: #161616;

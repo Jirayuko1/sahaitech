@@ -101,8 +101,8 @@ export function HeroSection() {
             <span>{HERO_CONTENT.badge}</span>
           </div>
 
-          {/* Commanding Netguru-Style Weight-Contrast H1 */}
-          <h1 className="text-[32px] sm:text-5xl lg:text-[58px] xl:text-[64px] tracking-[-0.03em] leading-[1.15] text-white">
+          {/* Commanding Netguru-Style Weight-Contrast H1 (IBM Plex Sans Thai) */}
+          <h1 className="font-hero-thai text-[32px] sm:text-5xl lg:text-[58px] xl:text-[64px] tracking-[-0.02em] leading-[1.18] text-white">
             <span className="font-normal text-white/85">{HERO_CONTENT.headlineLead}</span>
             <br />
             <strong className="font-bold text-white">{HERO_CONTENT.headlineHighlight}</strong>
