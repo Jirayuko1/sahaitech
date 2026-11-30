@@ -37,13 +37,13 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่างนโยบายความเป็นส่วนตัว"
-            className="p-1 rounded-md text-[#8A8F98] hover:text-[#F7F8F8] hover:bg-white/[0.06]"
+            className="p-1 rounded-md text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-6 space-y-4 max-h-[68vh] overflow-y-auto thin-scroll text-xs sm:text-[13px] text-[#8A8F98] leading-relaxed">
+        <div className="p-6 space-y-4 max-h-[68vh] overflow-y-auto thin-scroll text-xs sm:text-[13px] text-[#9DA3AE] leading-relaxed">
           {PRIVACY_POLICY_SECTIONS.map((sec) => (
             <div key={sec.heading}>
               <h4 className="font-semibold text-[#F7F8F8] mb-1">{sec.heading}</h4>
@@ -53,7 +53,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
         </div>
 
         <div className="px-6 py-3.5 bg-[#0B0C0E] border-t border-white/[0.08] flex items-center justify-between">
-          <span className="text-[11px] font-mono text-[#62666D]">UPDATED · 2026</span>
+          <span className="text-[11px] font-mono text-[#8C929C]">UPDATED · 2026</span>
           <button
             type="button"
             onClick={onClose}
@@ -125,7 +125,7 @@ export function LineContactModal({ isOpen, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="ปิดหน้าต่าง LINE OA"
-          className="absolute top-4 right-4 p-1.5 rounded-md text-[#8A8F98] hover:text-[#F7F8F8] hover:bg-white/[0.06]"
+          className="absolute top-4 right-4 p-1.5 rounded-md text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06]"
         >
           <X className="w-4 h-4" />
         </button>
@@ -138,7 +138,7 @@ export function LineContactModal({ isOpen, onClose }) {
           <h3 id="line-modal-title" className="text-base font-semibold text-[#F7F8F8]">
             แอด LINE Official Account
           </h3>
-          <p className="text-xs text-[#8A8F98] mt-1">
+          <p className="text-xs text-[#9DA3AE] mt-1">
             สแกน QR Code หรือค้นหาไอดี{' '}
             <strong className="font-mono text-[#F7F8F8]">{BRAND_CONFIG.lineId}</strong>
           </p>

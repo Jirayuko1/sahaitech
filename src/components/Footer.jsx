@@ -5,7 +5,7 @@ import { BRAND_CONFIG, NAV_LINKS } from '../data/portfolioData';
 
 export function Footer({ onOpenPrivacy, onOpenPortal }) {
   return (
-    <footer className="bg-[#08090A] text-[#8A8F98] border-t border-white/[0.08] pt-14 pb-24 sm:pb-12">
+    <footer className="bg-[#08090A] text-[#9DA3AE] border-t border-white/[0.08] pt-14 pb-24 sm:pb-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.07]">
           {/* Brand Summary */}
@@ -14,7 +14,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
               <BrandMark size={26} />
               <span className="font-semibold text-[15px] text-[#F7F8F8]">SahaiTech</span>
             </div>
-            <p className="text-[13px] text-[#8A8F98] leading-relaxed max-w-sm">
+            <p className="text-[13px] text-[#9DA3AE] leading-relaxed max-w-sm">
               ทีมวิศวกรซอฟต์แวร์รับพัฒนาเว็บไซต์ ระบบจัดการหลังบ้าน แอปพลิเคชันมือถือ และระบบเชื่อมต่อฮาร์ดแวร์ตามสั่งสำหรับธุรกิจ SME และองค์กร
             </p>
             <p className="text-[11px] font-mono text-emerald-400">
@@ -24,7 +24,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
 
           {/* Navigation */}
           <div className="md:col-span-3 space-y-3 text-[13px]">
-            <h4 className="font-medium text-[#F7F8F8]">เมนูลัด</h4>
+            <h3 className="font-medium text-[#F7F8F8]">เมนูลัด</h3>
             <ul className="space-y-2">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
@@ -48,12 +48,24 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
 
           {/* Contact */}
           <div className="md:col-span-4 space-y-3 text-[13px]">
-            <h4 className="font-medium text-[#F7F8F8]">ช่องทางติดต่อ</h4>
+            <h3 className="font-medium text-[#F7F8F8]">ช่องทางติดต่อ</h3>
             <ul className="space-y-2.5">
               <li className="flex items-center gap-2.5 text-[#D0D6E0]">
                 <Phone className="w-3.5 h-3.5 text-[#8A94FF] shrink-0" />
-                <span className="font-mono text-xs">
-                  {BRAND_CONFIG.phone} / {BRAND_CONFIG.mobile}
+                <span className="font-mono text-xs flex flex-wrap items-center gap-1.5">
+                  <a
+                    href={`tel:${BRAND_CONFIG.phone.replace(/[^0-9+]/g, '')}`}
+                    className="hover:text-[#F7F8F8] hover:underline"
+                  >
+                    {BRAND_CONFIG.phone}
+                  </a>
+                  <span className="text-white/25">/</span>
+                  <a
+                    href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+                    className="hover:text-[#F7F8F8] hover:underline"
+                  >
+                    {BRAND_CONFIG.mobile}
+                  </a>
                 </span>
               </li>
               <li className="flex items-center gap-2.5 text-[#D0D6E0]">
@@ -76,7 +88,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
                   {BRAND_CONFIG.email}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 text-[#62666D]">
+              <li className="flex items-start gap-2.5 text-[#8C929C]">
                 <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                 <span>{BRAND_CONFIG.location}</span>
               </li>
@@ -85,7 +97,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#62666D]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C929C]">
           <p>
             © {BRAND_CONFIG.copyrightYear} {BRAND_CONFIG.name}. สงวนลิขสิทธิ์ทั้งหมด
           </p>
@@ -93,7 +105,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal }) {
             <button
               type="button"
               onClick={onOpenPrivacy}
-              className="text-[#8A8F98] hover:text-[#F7F8F8] underline underline-offset-4 transition-colors"
+              className="text-[#9DA3AE] hover:text-[#F7F8F8] underline underline-offset-4 transition-colors"
             >
               นโยบายความเป็นส่วนตัว (Privacy Policy)
             </button>

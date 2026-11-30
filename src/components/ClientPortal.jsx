@@ -14,7 +14,7 @@ import {
   Image as ImageIcon,
   RotateCcw,
   ArrowLeft,
-  Sparkles,
+  SlidersHorizontal,
   User,
 } from 'lucide-react';
 import { CLIENT_PORTAL_PROJECTS, CASE_STUDIES } from '../data/portfolioData';
@@ -253,7 +253,7 @@ export function ClientPortal({
                 PRIVATE TRACKING
               </span>
             </div>
-            <p className="text-[11px] text-[#62666D] truncate">
+            <p className="text-[11px] text-[#8C929C] truncate">
               ตรวจสอบความคืบหน้าโปรเจกต์ อัปเดตรายสัปดาห์ และส่งไฟล์บรีฟถึงทีมพัฒนา
             </p>
           </div>
@@ -275,7 +275,7 @@ export function ClientPortal({
                 <button
                   type="button"
                   onClick={onOpenFullPage}
-                  className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-white/[0.1] hover:border-white/[0.2] text-[#8A8F98] hover:text-[#F7F8F8] font-mono text-[11px] transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-white/[0.1] hover:border-white/[0.2] text-[#9DA3AE] hover:text-[#F7F8F8] font-mono text-[11px] transition-colors"
                 >
                   <ExternalLink className="w-3 h-3" />
                   <span>/track</span>
@@ -285,7 +285,7 @@ export function ClientPortal({
                 type="button"
                 onClick={onClose}
                 aria-label="ปิดหน้าต่างระบบติดตามงาน"
-                className="p-1.5 rounded-lg text-[#8A8F98] hover:text-[#F7F8F8] hover:bg-white/[0.06] transition-colors"
+                className="p-1.5 rounded-lg text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -305,7 +305,7 @@ export function ClientPortal({
                   <KeyRound className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-semibold text-[#F7F8F8]">เข้าสู่ระบบติดตามสถานะงาน</h3>
-                <p className="text-xs sm:text-[13px] text-[#8A8F98] leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-[#9DA3AE] leading-relaxed">
                   กรอกรหัสโปรเจกต์และรหัส PIN 4 หลักที่ได้รับจากทีมงาน SahaiTech
                 </p>
               </div>
@@ -314,7 +314,7 @@ export function ClientPortal({
               <div className="rounded-lg bg-[#5E6AD2]/10 border border-[#5E6AD2]/30 p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-medium text-[#D0D6E0] inline-flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#8A94FF]" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#8A94FF]" />
                     โหมดทดลองใช้งาน
                   </span>
                   <span className="font-mono text-[11px] text-[#9FA8FF]">SHT-2026 / 1234</span>
@@ -349,7 +349,7 @@ export function ClientPortal({
                     value={projectIdInput}
                     onChange={(e) => setProjectIdInput(e.target.value)}
                     placeholder="เช่น SHT-2026"
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 font-mono text-sm font-semibold uppercase text-[#F7F8F8] placeholder:text-[#62666D] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 font-mono text-sm font-semibold uppercase text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
                 </div>
 
@@ -366,7 +366,7 @@ export function ClientPortal({
                     value={pinInput}
                     onChange={(e) => setPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
                     placeholder="••••"
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 font-mono text-sm tracking-[0.35em] font-semibold text-[#F7F8F8] placeholder:text-[#62666D] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 font-mono text-sm tracking-[0.35em] font-semibold text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
                 </div>
 
@@ -404,7 +404,7 @@ export function ClientPortal({
                   >
                     {activeProject.statusLabel}
                   </span>
-                  <span className="text-xs text-[#62666D]">
+                  <span className="text-xs text-[#8C929C]">
                     Lead: <strong className="text-[#D0D6E0] font-medium">{activeProject.leadEngineer}</strong>
                   </span>
                 </div>
@@ -412,7 +412,7 @@ export function ClientPortal({
                 <h3 className="text-base sm:text-lg font-semibold text-[#F7F8F8]">
                   {activeProject.projectName}
                 </h3>
-                <p className="text-xs text-[#8A8F98]">
+                <p className="text-xs text-[#9DA3AE]">
                   {activeProject.clientName} ({activeProject.contactPerson}) · เริ่มงาน{' '}
                   {activeProject.startDate} · ส่งมอบ{' '}
                   <strong className="text-[#F7F8F8] font-medium">{activeProject.targetLaunchDate}</strong>
@@ -444,7 +444,7 @@ export function ClientPortal({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h4 className="font-semibold text-sm text-[#F7F8F8]">ความคืบหน้าโครงการทั้ง 4 เฟส</h4>
-                  <p className="text-[11px] font-mono text-[#62666D] mt-0.5">
+                  <p className="text-[11px] font-mono text-[#8C929C] mt-0.5">
                     Staging: <span className="text-[#8A94FF]">{activeProject.stagingUrlLabel}</span>
                   </p>
                 </div>
@@ -484,7 +484,7 @@ export function ClientPortal({
                               ? 'text-emerald-400'
                               : isInProgress
                               ? 'text-[#9FA8FF]'
-                              : 'text-[#62666D]'
+                              : 'text-[#8C929C]'
                           }
                         >
                           PHASE 0{phase.step}
@@ -495,7 +495,7 @@ export function ClientPortal({
                               ? 'text-emerald-400'
                               : isInProgress
                               ? 'text-[#9FA8FF]'
-                              : 'text-[#62666D]'
+                              : 'text-[#8C929C]'
                           }
                         >
                           {phase.progress}%
@@ -515,13 +515,13 @@ export function ClientPortal({
                         />
                       </div>
 
-                      <p className="text-[11px] text-[#8A8F98] flex items-start gap-1.5">
+                      <p className="text-[11px] text-[#9DA3AE] flex items-start gap-1.5">
                         {isDone ? (
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                         ) : isInProgress ? (
                           <CircleDot className="w-3.5 h-3.5 text-[#8A94FF] shrink-0 mt-0.5" />
                         ) : (
-                          <Circle className="w-3.5 h-3.5 text-[#62666D] shrink-0 mt-0.5" />
+                          <Circle className="w-3.5 h-3.5 text-[#8C929C] shrink-0 mt-0.5" />
                         )}
                         <span>{phase.note}</span>
                       </p>
@@ -543,7 +543,7 @@ export function ClientPortal({
                     <button
                       type="button"
                       onClick={handleResetDemoTimeline}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#62666D] hover:text-[#D0D6E0]"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#8C929C] hover:text-[#D0D6E0]"
                     >
                       <RotateCcw className="w-3 h-3" />
                       รีเซ็ตตัวอย่าง
@@ -577,7 +577,7 @@ export function ClientPortal({
                           >
                             {entry.weekLabel}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[#62666D]">
+                          <span className="inline-flex items-center gap-1 text-[#8C929C]">
                             <User className="w-3 h-3" />
                             {entry.author}
                           </span>
@@ -586,7 +586,7 @@ export function ClientPortal({
                         <h5 className="font-semibold text-[13px] text-[#F7F8F8] mt-1.5">
                           {entry.title}
                         </h5>
-                        <p className="text-xs text-[#8A8F98] leading-relaxed mt-1 whitespace-pre-wrap">
+                        <p className="text-xs text-[#9DA3AE] leading-relaxed mt-1 whitespace-pre-wrap">
                           {entry.description}
                         </p>
 
@@ -617,7 +617,7 @@ export function ClientPortal({
                                   {entry.attachment.name}
                                 </span>
                               </div>
-                              <span className="font-mono text-[10px] text-[#62666D] shrink-0">
+                              <span className="font-mono text-[10px] text-[#8C929C] shrink-0">
                                 {formatBytes(entry.attachment.size)}
                               </span>
                             </div>
@@ -642,19 +642,22 @@ export function ClientPortal({
                   <h4 className="font-semibold text-sm text-[#F7F8F8]">
                     ฝากคอมเมนต์ หรืออัปโหลดไฟล์บรีฟเพิ่มเติม
                   </h4>
-                  <p className="text-xs text-[#8A8F98] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#9DA3AE] mt-1 leading-relaxed">
                     ข้อความและไฟล์แนบ (รูปภาพ, PDF, DOCX) จะขึ้นบนไทม์ไลน์โครงการทันที
                   </p>
                 </div>
 
                 <form onSubmit={handlePostComment} className="space-y-3">
+                  <label htmlFor="portal-comment" className="sr-only">
+                    คอมเมนต์หรือรายละเอียดเพิ่มเติมถึงทีมพัฒนา
+                  </label>
                   <textarea
                     id="portal-comment"
                     rows={4}
                     value={commentText}
                     onChange={(e) => setCommentText(e.target.value)}
                     placeholder="เช่น ขอเพิ่มช่องกรอกเลขผู้เสียภาษีในใบเสร็จ หรือแนบไฟล์โลโก้ใหม่..."
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] p-3 text-xs text-[#F7F8F8] placeholder:text-[#62666D] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] p-3 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
 
                   <div>
@@ -685,7 +688,7 @@ export function ClientPortal({
                           )}
                           <div className="min-w-0">
                             <p className="font-medium text-[#F7F8F8] truncate">{selectedFile.name}</p>
-                            <p className="font-mono text-[10px] text-[#8A8F98]">
+                            <p className="font-mono text-[10px] text-[#9DA3AE]">
                               {formatBytes(selectedFile.size)}
                             </p>
                           </div>
@@ -693,7 +696,7 @@ export function ClientPortal({
                         <button
                           type="button"
                           onClick={handleRemoveSelectedFile}
-                          className="p-1 text-[#8A8F98] hover:text-rose-400"
+                          className="p-1 text-[#9DA3AE] hover:text-rose-400"
                           aria-label="ลบไฟล์ที่เลือก"
                         >
                           <X className="w-3.5 h-3.5" />
@@ -707,7 +710,7 @@ export function ClientPortal({
                   <button
                     type="submit"
                     disabled={!commentText.trim() && !selectedFile}
-                    className="w-full h-10 px-4 rounded-lg bg-[#5E6AD2] hover:bg-[#6E7BF2] disabled:bg-white/[0.06] disabled:text-[#62666D] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                    className="w-full h-10 px-4 rounded-lg bg-[#5E6AD2] hover:bg-[#6E7BF2] disabled:bg-white/[0.06] disabled:text-[#8C929C] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>ส่งขึ้นไทม์ไลน์โปรเจกต์</span>

@@ -44,6 +44,15 @@ export function LiveChatWidget() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
+
   const enterChatRoom = (visitorLabel) => {
     setActiveVisitorLabel(visitorLabel);
     setLeadSubmitted(true);
@@ -136,7 +145,7 @@ export function LiveChatWidget() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="ปิดหน้าต่างแชท"
-                className="p-1.5 rounded-md text-[#8A8F98] hover:text-[#F7F8F8] hover:bg-white/[0.06] transition-colors"
+                className="p-1.5 rounded-md text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -146,7 +155,7 @@ export function LiveChatWidget() {
           {/* Step 1: Pre-chat Lead Capture Form */}
           {!leadSubmitted ? (
             <div className="p-5 bg-[#08090A] space-y-4">
-              <div className="rounded-lg bg-[#0E1013] border border-white/[0.08] p-3 text-xs text-[#8A8F98] leading-relaxed">
+              <div className="rounded-lg bg-[#0E1013] border border-white/[0.08] p-3 text-xs text-[#9DA3AE] leading-relaxed">
                 กรอกชื่อและช่องทางติดต่อสั้นๆ เพื่อเริ่มแชทกับทีมพัฒนา หากคุณปิดหน้าเว็บก่อน ทีมงานจะส่งข้อมูลประเมินราคากลับให้ได้ต่อเนื่อง
               </div>
 
@@ -162,7 +171,7 @@ export function LiveChatWidget() {
                     value={leadName}
                     onChange={(e) => setLeadName(e.target.value)}
                     placeholder="เช่น คุณธนพล / บจก. สหพัฒน์"
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#0E1013] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#62666D] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0E1013] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
                 </div>
 
@@ -177,7 +186,7 @@ export function LiveChatWidget() {
                     value={leadContact}
                     onChange={(e) => setLeadContact(e.target.value)}
                     placeholder="เช่น 089-xxx-xxxx หรือ @lineid"
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#0E1013] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#62666D] focus:border-[#5E6AD2] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0E1013] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                   />
                 </div>
 
@@ -193,7 +202,7 @@ export function LiveChatWidget() {
                 <button
                   type="button"
                   onClick={handleSkipDemo}
-                  className="text-[11px] text-[#62666D] hover:text-[#D0D6E0] underline underline-offset-2"
+                  className="text-[11px] text-[#8C929C] hover:text-[#D0D6E0] underline underline-offset-2"
                 >
                   ข้ามเพื่อทดลองแชท (โหมดสาธิต)
                 </button>
@@ -204,7 +213,7 @@ export function LiveChatWidget() {
             <div className="flex flex-col h-[390px] max-h-[68vh] bg-[#08090A]">
               {/* Visitor Info Strip + LINE Handoff */}
               <div className="px-3.5 py-2 bg-[#0E1013] border-b border-white/[0.07] flex items-center justify-between gap-2 text-[11px]">
-                <span className="text-[#8A8F98] truncate">
+                <span className="text-[#9DA3AE] truncate">
                   ผู้ติดต่อ: <strong className="text-[#F7F8F8] font-medium">{activeVisitorLabel}</strong>
                 </span>
                 <a
@@ -236,7 +245,7 @@ export function LiveChatWidget() {
                       >
                         {msg.text}
                       </div>
-                      <span className="text-[10px] font-mono text-[#62666D] mt-1 px-1">
+                      <span className="text-[10px] font-mono text-[#8C929C] mt-1 px-1">
                         {msg.time}
                       </span>
                     </div>
@@ -245,7 +254,7 @@ export function LiveChatWidget() {
 
                 {isTyping && (
                   <div className="flex items-start">
-                    <div className="px-3.5 py-2 rounded-xl rounded-bl-sm bg-[#0E1013] border border-white/[0.08] text-xs text-[#8A8F98]">
+                    <div className="px-3.5 py-2 rounded-xl rounded-bl-sm bg-[#0E1013] border border-white/[0.08] text-xs text-[#9DA3AE]">
                       กำลังพิมพ์คำตอบ...
                     </div>
                   </div>
@@ -277,13 +286,13 @@ export function LiveChatWidget() {
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder="พิมพ์คำถามที่ต้องการสอบถาม..."
-                  className="flex-1 rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#62666D] focus:border-[#5E6AD2] focus:outline-none"
+                  className="flex-1 rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={!draft.trim()}
                   aria-label="ส่งข้อความ"
-                  className="w-8 h-8 rounded-lg bg-[#5E6AD2] hover:bg-[#6E7BF2] disabled:bg-white/[0.06] disabled:text-[#62666D] text-white flex items-center justify-center shrink-0 transition-colors"
+                  className="w-8 h-8 rounded-lg bg-[#5E6AD2] hover:bg-[#6E7BF2] disabled:bg-white/[0.06] disabled:text-[#8C929C] text-white flex items-center justify-center shrink-0 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>

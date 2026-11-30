@@ -40,6 +40,20 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     return () => clearTimeout(timer);
   }, [preselectedPackage]);
 
+  useEffect(() => {
+    if (!submittedSummary) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSubmittedSummary(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [submittedSummary]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const summaryText = [
@@ -89,7 +103,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     : BRAND_CONFIG.lineUrl;
 
   const inputClass =
-    'w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 text-sm text-[#F7F8F8] placeholder:text-[#62666D] focus:border-[#5E6AD2] focus:outline-none transition-colors';
+    'w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3.5 py-2.5 text-sm text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none transition-colors';
 
   return (
     <section
@@ -101,14 +115,11 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
           {/* Left Consultation Context & LINE OA Card */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8A94FF] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#5E6AD2]" />
-                <span>GET A FREE QUOTE</span>
-              </div>
+              <p className="font-mono text-xs text-[#8C929C] mb-2.5">05 / ปรึกษาและขอใบเสนอราคา</p>
               <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#F7F8F8] tracking-[-0.02em] leading-[1.25]">
                 ปรึกษาโปรเจกต์และขอใบเสนอราคาฟรี
               </h2>
-              <p className="text-[#8A8F98] text-sm sm:text-[15px] leading-relaxed mt-3">
+              <p className="text-[#9DA3AE] text-sm sm:text-[15px] leading-relaxed mt-3">
                 เล่าขั้นตอนการทำงานเดิมหรือปัญหาที่ต้องการแก้ให้เราฟัง ทีมวิศวกรจะช่วยวิเคราะห์ขอบเขตระบบ แนะนำเทคโนโลยีที่คุ้มค่า และประเมินงบประมาณเบื้องต้นให้ฟรีโดยไม่มีข้อผูกมัด
               </p>
             </div>
@@ -118,14 +129,14 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 <Clock className="w-4 h-4 text-[#8A94FF] shrink-0 mt-1" />
                 <div>
                   <p className="font-medium text-[#F7F8F8]">{BRAND_CONFIG.responseSla}</p>
-                  <p className="text-xs text-[#62666D]">เวลาทำการ {BRAND_CONFIG.workingHours}</p>
+                  <p className="text-xs text-[#8C929C]">เวลาทำการ {BRAND_CONFIG.workingHours}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 text-sm">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
                 <div>
                   <p className="font-medium text-[#F7F8F8]">รักษาความลับข้อมูลธุรกิจ 100% (NDA Ready)</p>
-                  <p className="text-xs text-[#62666D]">เอกสารและไอเดียของคุณจะไม่ถูกเปิดเผยต่อบุคคลภายนอก</p>
+                  <p className="text-xs text-[#8C929C]">เอกสารและไอเดียของคุณจะไม่ถูกเปิดเผยต่อบุคคลภายนอก</p>
                 </div>
               </div>
             </div>
@@ -140,7 +151,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   <h3 className="font-semibold text-sm text-[#F7F8F8]">
                     ต้องการส่งรูปตัวอย่างหรือคุยด่วนทาง LINE?
                   </h3>
-                  <p className="text-xs text-[#8A8F98]">
+                  <p className="text-xs text-[#9DA3AE]">
                     LINE Official: <strong className="font-mono text-[#F7F8F8]">{BRAND_CONFIG.lineId}</strong>
                   </p>
                 </div>
@@ -279,7 +290,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   <Send className="w-4 h-4" />
                 </button>
 
-                <p className="text-[11px] text-[#62666D] text-center">
+                <p className="text-[11px] text-[#8C929C] text-center">
                   การส่งแบบฟอร์มนี้เป็นการขอประเมินราคาเบื้องต้น ไม่มีค่าใช้จ่ายใดๆ และข้อมูลของคุณถูกคุ้มครองตามนโยบายความเป็นส่วนตัว
                 </p>
               </form>
@@ -312,14 +323,14 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 type="button"
                 onClick={() => setSubmittedSummary(null)}
                 aria-label="ปิดหน้าต่างสรุป"
-                className="p-1 rounded-md text-[#8A8F98] hover:text-[#F7F8F8] hover:bg-white/[0.06]"
+                className="p-1 rounded-md text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-5 sm:p-6 space-y-4">
-              <p className="text-xs sm:text-[13px] text-[#8A8F98] leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-[#9DA3AE] leading-relaxed">
                 คุณสามารถกด <strong className="text-[#F7F8F8]">คัดลอกข้อความ</strong> ด้านล่าง หรือกดปุ่ม{' '}
                 <strong className="text-[#F7F8F8]">เปิดลิงก์ LINE OA ({BRAND_CONFIG.lineId})</strong>{' '}
                 เพื่อส่งข้อความสรุปให้ทีมวิศวกรประเมินราคาต่อได้ทันที

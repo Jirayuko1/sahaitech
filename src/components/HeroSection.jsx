@@ -17,8 +17,6 @@ import {
 } from 'lucide-react';
 import { HERO_CONTENT } from '../data/portfolioData';
 
-const REVENUE_BARS = [38, 52, 46, 70, 62, 84, 96];
-
 const MOCK_ORDERS = [
   { id: 'ORD-4092', client: 'บจก. สหพัฒน์ การค้า', status: 'ตัดสต็อกแล้ว', done: true },
   { id: 'ORD-4091', client: 'หจก. เจริญกิจ', status: 'ออกใบกำกับ', done: false },
@@ -44,7 +42,7 @@ export function HeroSection() {
               <span className="text-[#8A94FF]">{HERO_CONTENT.headlineHighlight}</span>
             </h1>
 
-            <p className="text-[#8A8F98] text-[15px] sm:text-base leading-[1.7] max-w-lg">
+            <p className="text-[#9DA3AE] text-[15px] sm:text-base leading-[1.7] max-w-lg">
               {HERO_CONTENT.subheadline}
             </p>
 
@@ -62,19 +60,19 @@ export function HeroSection() {
                 className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-[#D0D6E0] hover:text-[#F7F8F8] font-medium text-sm transition-colors focus-ring"
               >
                 <span>{HERO_CONTENT.secondaryCta}</span>
-                <ChevronRight className="w-4 h-4 text-[#62666D]" />
+                <ChevronRight className="w-4 h-4 text-[#8C929C]" />
               </a>
             </div>
 
             {/* Subtle Linear Metadata Line */}
-            <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#62666D]">
+            <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#8C929C]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-1 h-1 rounded-full bg-emerald-400" />
                 ประเมินราคาและวางโครงสร้างเบื้องต้นฟรี
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-1 h-1 rounded-full bg-[#5E6AD2]" />
-                แบ่งชำระตามงวดงาน • ออกใบเสนอราคาในนามบริษัทได้
+                แบ่งชำระตามงวดงาน · ออกใบเสนอราคาในนามบริษัทได้
               </span>
             </div>
           </div>
@@ -87,7 +85,7 @@ export function HeroSection() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#5E6AD2]" />
                 {HERO_CONTENT.mockupCaption}
               </span>
-              <span className="text-[11px] font-mono text-[#62666D] hidden sm:inline">
+              <span className="text-[11px] font-mono text-[#8C929C] hidden sm:inline">
                 Web Backoffice + Mobile App
               </span>
             </div>
@@ -100,12 +98,12 @@ export function HeroSection() {
                 <div className="px-3.5 py-2.5 bg-[#0B0C0E] border-b border-white/[0.07] flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/[0.12]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/[0.12]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/[0.12]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/[0.14]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/[0.14]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/[0.14]" />
                     </div>
-                    <span className="ml-1.5 text-[11px] font-mono text-[#62666D] truncate">
-                      SahaiTech OMS <span className="mx-1 text-white/20">/</span> ภาพรวมวันนี้
+                    <span className="ml-1.5 text-[11px] font-mono text-[#8C929C] truncate">
+                      SahaiTech OMS <span className="mx-1 text-white/25">/</span> ภาพรวมวันนี้
                     </span>
                   </div>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] text-[#D0D6E0] text-[10px] font-mono shrink-0">
@@ -117,8 +115,8 @@ export function HeroSection() {
                 {/* Inner Shell: Mini Sidebar + Workspace Content */}
                 <div className="flex">
                   {/* Miniature Linear Sidebar Rail */}
-                  <div className="hidden sm:flex flex-col items-center gap-3 py-4 px-2.5 border-r border-white/[0.06] bg-[#0B0C0E]/70 text-[#62666D]">
-                    <div className="p-1.5 rounded-md bg-white/[0.07] text-[#F7F8F8]">
+                  <div className="hidden sm:flex flex-col items-center gap-3 py-4 px-2.5 border-r border-white/[0.06] bg-[#0B0C0E]/70 text-[#8C929C]">
+                    <div className="p-1.5 rounded-md bg-white/[0.08] text-[#F7F8F8]">
                       <LayoutGrid className="w-3.5 h-3.5" />
                     </div>
                     <Package className="w-3.5 h-3.5" />
@@ -130,7 +128,7 @@ export function HeroSection() {
                   <div className="flex-1 p-3.5 sm:p-4 space-y-3.5 min-w-0">
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <p className="text-[11px] text-[#62666D]">คลังสินค้าและออเดอร์ 3 สาขา</p>
+                        <p className="text-[11px] text-[#8C929C]">คลังสินค้าและออเดอร์ 3 สาขา</p>
                         <p className="text-sm font-semibold text-[#F7F8F8]">รายงานระบบอัตโนมัติวันนี้</p>
                       </div>
                       <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400 shrink-0">
@@ -142,7 +140,7 @@ export function HeroSection() {
                     {/* 3 Tabular KPI Cells */}
                     <div className="grid grid-cols-3 gap-2">
                       <div className="p-2.5 rounded-lg bg-[#08090A] border border-white/[0.07]">
-                        <p className="text-[10px] text-[#62666D] truncate">ยอดขายวันนี้</p>
+                        <p className="text-[10px] text-[#8C929C] truncate">ยอดขายวันนี้</p>
                         <p className="font-mono text-xs sm:text-[15px] font-semibold text-[#F7F8F8] mt-1">
                           ฿184,250
                         </p>
@@ -150,26 +148,26 @@ export function HeroSection() {
                       </div>
 
                       <div className="p-2.5 rounded-lg bg-[#08090A] border border-white/[0.07]">
-                        <p className="text-[10px] text-[#62666D] truncate">ออเดอร์รวม</p>
+                        <p className="text-[10px] text-[#8C929C] truncate">ออเดอร์รวม</p>
                         <p className="font-mono text-xs sm:text-[15px] font-semibold text-[#F7F8F8] mt-1">
                           68 บิล
                         </p>
-                        <p className="text-[10px] text-[#8A8F98] mt-0.5 truncate">ตัดสต็อกครบ</p>
+                        <p className="text-[10px] text-[#9DA3AE] mt-0.5 truncate">ตัดสต็อกครบ</p>
                       </div>
 
                       <div className="p-2.5 rounded-lg bg-[#08090A] border border-white/[0.07]">
-                        <p className="text-[10px] text-[#62666D] truncate">สถานะคลัง</p>
+                        <p className="text-[10px] text-[#8C929C] truncate">สถานะคลัง</p>
                         <p className="font-mono text-xs sm:text-[15px] font-semibold text-emerald-400 mt-1">
                           98.4%
                         </p>
-                        <p className="text-[10px] text-[#8A8F98] mt-0.5 truncate">พร้อมส่ง</p>
+                        <p className="text-[10px] text-[#9DA3AE] mt-0.5 truncate">พร้อมส่ง</p>
                       </div>
                     </div>
 
-                    {/* Orders Table (Linear List Row Style) + 7-Day Mini Bars */}
-                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-start pb-0 sm:pb-5">
+                    {/* Orders Table (left 7 cols — right 5 cols intentionally open for crisp Mobile App dock) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-start pb-0 sm:pb-6">
                       <div className="sm:col-span-7 rounded-lg bg-[#08090A] border border-white/[0.07] divide-y divide-white/[0.06]">
-                        <div className="px-3 py-1.5 flex items-center justify-between text-[10px] font-mono text-[#62666D]">
+                        <div className="px-3 py-1.5 flex items-center justify-between text-[10px] font-mono text-[#8C929C]">
                           <span>RECENT ORDERS</span>
                           <span>STATUS</span>
                         </div>
@@ -184,7 +182,7 @@ export function HeroSection() {
                               ) : (
                                 <CircleDot className="w-3 h-3 text-[#8A94FF] shrink-0" />
                               )}
-                              <span className="font-mono text-[#62666D] text-[10px]">{row.id}</span>
+                              <span className="font-mono text-[#8C929C] text-[10px]">{row.id}</span>
                               <span className="text-[#D0D6E0] truncate">{row.client}</span>
                             </div>
                             <span
@@ -198,22 +196,10 @@ export function HeroSection() {
                         ))}
                       </div>
 
-                      {/* Subtle 7-day volume bars */}
-                      <div className="hidden sm:flex sm:col-span-5 flex-col justify-between rounded-lg bg-[#08090A]/80 border border-white/[0.06] p-3 h-[112px]">
-                        <span className="text-[10px] font-mono text-[#62666D]">7D VOLUME</span>
-                        <div className="flex items-end gap-1.5 h-14 pt-1">
-                          {REVENUE_BARS.map((height, idx) => (
-                            <div
-                              key={idx}
-                              className={`flex-1 rounded-[2px] ${
-                                idx === REVENUE_BARS.length - 1
-                                  ? 'bg-[#5E6AD2]'
-                                  : 'bg-white/[0.12]'
-                              }`}
-                              style={{ height: `${height}%` }}
-                            />
-                          ))}
-                        </div>
+                      {/* Subtle top-right sync indicator above the Mobile App frame */}
+                      <div className="hidden sm:flex sm:col-span-5 flex-col gap-1.5 rounded-lg bg-[#08090A]/60 border border-white/[0.05] px-3 py-2.5">
+                        <span className="text-[10px] font-mono text-[#8C929C]">MOBILE COMPANION</span>
+                        <span className="text-[11px] text-[#D0D6E0]">เชื่อมต่อข้อมูลเรียลไทม์</span>
                       </div>
                     </div>
                   </div>
@@ -227,7 +213,7 @@ export function HeroSection() {
                     <Smartphone className="w-2.5 h-2.5" />
                     Mobile App
                   </span>
-                  <div className="w-7 h-1 rounded-full bg-white/[0.12]" />
+                  <div className="w-7 h-1 rounded-full bg-white/[0.14]" />
                 </div>
 
                 <div className="rounded-xl bg-[#111317] border border-white/[0.07] p-2.5 space-y-2">
@@ -239,19 +225,19 @@ export function HeroSection() {
                       <p className="text-[11px] font-semibold text-[#F7F8F8] truncate">
                         สแกนรับสินค้า / คิว
                       </p>
-                      <p className="text-[10px] font-mono text-[#62666D]">iOS · Android</p>
+                      <p className="text-[10px] font-mono text-[#8C929C]">iOS · Android</p>
                     </div>
                   </div>
 
                   <div className="rounded-lg bg-[#08090A] border border-white/[0.06] p-2 space-y-1.5">
                     <div className="flex items-center justify-between text-[10px]">
-                      <span className="text-[#62666D]">อัปเดตล่าสุด</span>
+                      <span className="text-[#8C929C]">อัปเดตล่าสุด</span>
                       <span className="font-mono text-emerald-400">#ORD-4092</span>
                     </div>
                     <div className="w-full h-1 rounded-full bg-white/[0.08] overflow-hidden">
                       <div className="w-4/5 h-full rounded-full bg-emerald-400" />
                     </div>
-                    <p className="text-[10px] text-[#8A8F98]">ซิงก์หลังบ้านและแจ้ง LINE แล้ว</p>
+                    <p className="text-[10px] text-[#9DA3AE]">ซิงก์หลังบ้านและแจ้ง LINE แล้ว</p>
                   </div>
                 </div>
               </div>

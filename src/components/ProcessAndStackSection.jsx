@@ -65,22 +65,19 @@ export function ProcessAndStackSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8A94FF] mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#5E6AD2]" />
-            <span>WORK PROCESS &amp; ARCHITECTURE</span>
-          </div>
+          <p className="font-mono text-xs text-[#8C929C] mb-2.5">04 / ขั้นตอนการทำงานและเทคโนโลยี</p>
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#F7F8F8] tracking-[-0.02em] leading-[1.25]">
             ขั้นตอนการทำงาน 4 ขั้นตอนที่ตรวจสอบได้จริง
           </h2>
-          <p className="text-[#8A8F98] text-sm sm:text-base leading-relaxed mt-3">
+          <p className="text-[#9DA3AE] text-sm sm:text-base leading-relaxed mt-3">
             กำหนดสิ่งส่งมอบชัดเจนในทุกเฟส ลดความเสี่ยงเรื่องงานไม่ตรงสเปกหรือล่าช้าเกินกำหนด
           </p>
         </div>
 
-        {/* 4-Step Unified Linear Hairline Grid */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#0E1013] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07] overflow-hidden">
+        {/* 4-Step Unified Linear Hairline Grid (gap-px prevents tablet 2x2 double borders) */}
+        <div className="rounded-xl border border-white/[0.08] bg-white/[0.08] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden">
           {WORK_PROCESS_STEPS.map((item, index) => (
-            <div key={item.step} className="p-6 flex flex-col justify-between">
+            <div key={item.step} className="bg-[#0E1013] p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <span
@@ -92,19 +89,19 @@ export function ProcessAndStackSection() {
                   >
                     {item.step}
                   </span>
-                  <span className="font-mono text-[10px] text-[#62666D]">PHASE 0{index + 1}</span>
+                  <span className="font-mono text-[10px] text-[#8C929C]">PHASE 0{index + 1}</span>
                 </div>
 
                 <h3 className="text-base font-semibold text-[#F7F8F8] leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-[13px] text-[#8A8F98] leading-relaxed mt-2.5">
+                <p className="text-[13px] text-[#9DA3AE] leading-relaxed mt-2.5">
                   {item.description}
                 </p>
               </div>
 
               <div className="mt-6 pt-4 border-t border-white/[0.06]">
-                <p className="text-[10px] font-mono text-[#62666D] uppercase">DELIVERABLE</p>
+                <p className="text-[10px] font-mono text-[#8C929C] uppercase">DELIVERABLE</p>
                 <p className="text-xs font-medium text-[#D0D6E0] mt-1 flex items-start gap-1.5">
                   <FileCheck2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                   <span>{item.deliverable}</span>
@@ -133,7 +130,7 @@ export function ProcessAndStackSection() {
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div>
                       <p className="text-sm font-medium text-[#F7F8F8]">{term.title}</p>
-                      <p className="text-xs text-[#8A8F98] leading-relaxed mt-0.5">
+                      <p className="text-xs text-[#9DA3AE] leading-relaxed mt-0.5">
                         {term.description}
                       </p>
                     </div>
@@ -155,7 +152,7 @@ export function ProcessAndStackSection() {
                     เทคโนโลยีมาตรฐานสากลที่รองรับการขยายระยะยาว
                   </h3>
                 </div>
-                <span className="text-[11px] font-mono text-[#62666D]">Clean Architecture</span>
+                <span className="text-[11px] font-mono text-[#8C929C]">Clean Architecture</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -172,16 +169,16 @@ export function ProcessAndStackSection() {
                         <p className="font-medium text-[13px] text-[#F7F8F8] leading-tight">
                           {tech.name}
                         </p>
-                        <p className="font-mono text-[10px] text-[#62666D]">{tech.role}</p>
+                        <p className="font-mono text-[10px] text-[#8C929C]">{tech.role}</p>
                       </div>
                     </div>
-                    <p className="text-[11px] text-[#8A8F98] leading-relaxed">{tech.benefit}</p>
+                    <p className="text-[11px] text-[#9DA3AE] leading-relaxed">{tech.benefit}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <p className="text-xs text-[#62666D] mt-5 pt-4 border-t border-white/[0.06]">
+            <p className="text-xs text-[#8C929C] mt-5 pt-4 border-t border-white/[0.06]">
               ทุกโปรเจกต์จัดเก็บโค้ดบน Git พร้อมเอกสาร Deployment Docs เพื่อให้ทีมภายในหรือนักพัฒนาในอนาคตรับช่วงต่อได้ทันที
             </p>
           </div>

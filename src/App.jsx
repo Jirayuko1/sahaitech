@@ -32,6 +32,18 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  useEffect(() => {
+    const anyModalOpen =
+      (!routeIsTrack && portalModalOpen) ||
+      Boolean(activeDemo) ||
+      privacyOpen ||
+      lineModalOpen;
+    document.body.style.overflow = anyModalOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [routeIsTrack, portalModalOpen, activeDemo, privacyOpen, lineModalOpen]);
+
   const handleOpenPortal = useCallback(() => {
     setPortalModalOpen(true);
   }, []);
@@ -62,7 +74,7 @@ export default function App() {
   const handleRequestQuoteFromDemo = useCallback((demoTitle) => {
     setPreselectedPackage({
       formValue: 'ระบบจัดการหลังบ้าน / Web Application',
-      recommendedBudget: '35,000 – 80,000 บาท',
+      recommendedBudget: '35,000 – 50,000 บาท',
       prefillNote: `สนใจพัฒนาระบบลักษณะเดียวกับตัวอย่าง: ${demoTitle}`,
       bannerLabel: `อ้างอิงจาก Live Demo: ${demoTitle}`,
       ts: Date.now(),

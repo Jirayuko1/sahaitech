@@ -42,7 +42,7 @@ export function Navbar({ onOpenPortal }) {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-[13px] font-medium text-[#8A8F98] hover:text-[#F7F8F8] transition-colors focus-ring rounded"
+                className="text-[13px] font-medium text-[#9DA3AE] hover:text-[#F7F8F8] transition-colors focus-ring rounded"
               >
                 {link.label}
               </a>
@@ -73,7 +73,7 @@ export function Navbar({ onOpenPortal }) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'ปิดเมนู' : 'เปิดเมนู'}
               aria-expanded={mobileOpen}
-              className="md:hidden p-1.5 rounded-lg text-[#8A8F98] hover:text-[#F7F8F8] hover:bg-white/[0.06] transition-colors"
+              className="md:hidden p-1.5 rounded-lg text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06] transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -89,7 +89,7 @@ export function Navbar({ onOpenPortal }) {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#8A8F98] hover:text-[#F7F8F8] hover:bg-white/[0.04] transition-colors"
+              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.04] transition-colors"
             >
               {link.label}
             </a>

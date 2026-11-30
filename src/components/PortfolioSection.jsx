@@ -10,21 +10,21 @@ function CaseSchematicPreview({ demoType }) {
     return (
       <div className="bg-[#0B0C0E] border-b border-white/[0.07] px-5 pt-5 pb-4">
         <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3 space-y-2.5 linear-preview-fade">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#62666D]">
+          <div className="flex items-center justify-between text-[10px] font-mono text-[#8C929C]">
             <span>STOCK-OMS · REALTIME</span>
             <span className="text-emerald-400">AUTO-DEDUCT</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-md bg-[#0E1013] border border-white/[0.06] px-2.5 py-2">
-              <div className="text-[10px] text-[#62666D]">SKU ปกติ</div>
+              <div className="text-[10px] text-[#8C929C]">SKU ปกติ</div>
               <div className="font-mono text-xs font-medium text-[#F7F8F8] mt-0.5">142 รายการ</div>
             </div>
             <div className="rounded-md bg-[#0E1013] border border-white/[0.06] px-2.5 py-2">
-              <div className="text-[10px] text-[#62666D]">ใกล้หมด</div>
+              <div className="text-[10px] text-[#8C929C]">ใกล้หมด</div>
               <div className="font-mono text-xs font-medium text-amber-400 mt-0.5">3 รายการ</div>
             </div>
             <div className="rounded-md bg-[#0E1013] border border-white/[0.06] px-2.5 py-2">
-              <div className="text-[10px] text-[#62666D]">แจ้ง LINE</div>
+              <div className="text-[10px] text-[#8C929C]">แจ้ง LINE</div>
               <div className="font-mono text-xs font-medium text-emerald-400 mt-0.5">ซิงก์แล้ว</div>
             </div>
           </div>
@@ -38,7 +38,7 @@ function CaseSchematicPreview({ demoType }) {
       <div className="bg-[#0B0C0E] border-b border-white/[0.07] px-5 pt-5 pb-4">
         <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3 flex items-center justify-between gap-3 linear-preview-fade">
           <div className="space-y-1.5 flex-1">
-            <div className="text-[10px] font-mono text-[#62666D]">KIOSK TERMINAL #04</div>
+            <div className="text-[10px] font-mono text-[#8C929C]">KIOSK TERMINAL #04</div>
             <div className="flex flex-wrap gap-1.5">
               <span className="px-2 py-1 rounded bg-[#0E1013] border border-white/[0.07] text-[10px] text-[#D0D6E0]">
                 อเมริกาโน่ ฿65
@@ -61,7 +61,7 @@ function CaseSchematicPreview({ demoType }) {
     return (
       <div className="bg-[#0B0C0E] border-b border-white/[0.07] px-5 pt-5 pb-4">
         <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3 space-y-2 linear-preview-fade">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#62666D]">
+          <div className="flex items-center justify-between text-[10px] font-mono text-[#8C929C]">
             <span>LINE LIFF · CLINIC QUEUE</span>
             <span className="text-[#8A94FF]">REMINDER -24H</span>
           </div>
@@ -75,8 +75,8 @@ function CaseSchematicPreview({ demoType }) {
               <div className="text-[#F7F8F8] mt-0.5 truncate">คิวถัดไป</div>
             </div>
             <div className="rounded-md bg-[#0E1013] border border-white/[0.06] px-2.5 py-2">
-              <div className="font-mono text-[#62666D]">11:00</div>
-              <div className="text-[#62666D] mt-0.5 truncate">ว่างจองได้</div>
+              <div className="font-mono text-[#8C929C]">11:00</div>
+              <div className="text-[#8C929C] mt-0.5 truncate">ว่างจองได้</div>
             </div>
           </div>
         </div>
@@ -87,7 +87,7 @@ function CaseSchematicPreview({ demoType }) {
   return (
     <div className="bg-[#0B0C0E] border-b border-white/[0.07] px-5 pt-5 pb-4">
       <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3 space-y-2 linear-preview-fade">
-        <div className="flex items-center justify-between text-[10px] font-mono text-[#62666D]">
+        <div className="flex items-center justify-between text-[10px] font-mono text-[#8C929C]">
           <span>CLASSROOM ENGINE · WS</span>
           <span className="text-emerald-400">32 ONLINE</span>
         </div>
@@ -110,15 +110,12 @@ export function PortfolioSection({ onOpenDemo }) {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12 lg:mb-14">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>SELECTED CASE STUDIES</span>
-            </div>
+            <p className="font-mono text-xs text-[#8C929C] mb-2.5">02 / ตัวอย่างผลงานจริง</p>
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#F7F8F8] tracking-[-0.02em] leading-[1.25]">
               ตัวอย่างผลงานจริงที่ออกแบบจากปัญหาหน้างานธุรกิจ
             </h2>
           </div>
-          <p className="text-[13px] sm:text-sm text-[#8A8F98] max-w-md leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-[#9DA3AE] max-w-md leading-relaxed">
             ทุกโปรเจกต์ระบุปัญหาเดิม สิ่งที่พัฒนา และผลลัพธ์วัดผลได้ชัดเจน กด{' '}
             <span className="text-[#F7F8F8] font-medium">“ทดลองเล่น Live Demo”</span>{' '}
             เพื่อลองโต้ตอบกับหน้าจอระบบจำลองได้ทันที
@@ -143,7 +140,7 @@ export function PortfolioSection({ onOpenDemo }) {
                       <span className="text-white/20">/</span>
                       <span>{study.category}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#62666D]">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#8C929C]">
                       <Clock className="w-3 h-3" />
                       {study.deliveryTime}
                     </span>
@@ -156,28 +153,22 @@ export function PortfolioSection({ onOpenDemo }) {
 
                   {/* Consulting Dossier: Pain Point -> Solution -> Result */}
                   <div className="space-y-3.5 pt-0.5">
-                    <div className="pl-3.5 border-l border-white/[0.15]">
-                      <p className="text-[10px] font-mono uppercase tracking-wider text-[#62666D]">
-                        ปัญหาเดิมของลูกค้า · PAIN POINT
-                      </p>
-                      <p className="text-[13px] text-[#8A8F98] leading-relaxed mt-1">
+                    <div className="pl-3.5 border-l border-white/[0.18]">
+                      <p className="text-[11px] font-medium text-[#8C929C]">ปัญหาเดิมของลูกค้า</p>
+                      <p className="text-[13px] text-[#9DA3AE] leading-relaxed mt-1">
                         {study.painPoint}
                       </p>
                     </div>
 
                     <div className="pl-3.5 border-l border-[#5E6AD2]">
-                      <p className="text-[10px] font-mono uppercase tracking-wider text-[#8A94FF]">
-                        สิ่งที่พัฒนาให้ · SOLUTION
-                      </p>
+                      <p className="text-[11px] font-medium text-[#9FA8FF]">สิ่งที่พัฒนาให้</p>
                       <p className="text-[13px] text-[#D0D6E0] leading-relaxed mt-1">
                         {study.solution}
                       </p>
                     </div>
 
                     <div className="rounded-lg bg-[#08090A] border border-emerald-500/20 p-4">
-                      <p className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
-                        ผลลัพธ์ที่ได้ · BUSINESS RESULT
-                      </p>
+                      <p className="text-[11px] font-medium text-emerald-400">ผลลัพธ์ที่ได้</p>
                       <p className="text-[13px] font-medium text-[#F7F8F8] leading-relaxed mt-1">
                         {study.result}
                       </p>
@@ -187,7 +178,7 @@ export function PortfolioSection({ onOpenDemo }) {
                             <div className="font-mono text-base font-semibold text-emerald-400">
                               {m.value}
                             </div>
-                            <div className="text-[11px] text-[#62666D]">{m.label}</div>
+                            <div className="text-[11px] text-[#8C929C]">{m.label}</div>
                           </div>
                         ))}
                       </div>

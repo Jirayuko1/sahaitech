@@ -12,9 +12,12 @@ export function ClientPortalShowcase({ onOpenPortal }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center p-6 sm:p-10">
             {/* Left Copy */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-medium">
-                <Lock className="w-3 h-3" />
-                <span>Exclusive Client Portal · ติดตามงานเรียลไทม์ 24 ชม.</span>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-mono text-xs text-[#8C929C]">03 / ระบบติดตามงานลูกค้า</span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-medium">
+                  <Lock className="w-3 h-3" />
+                  <span>24 ชม. เรียลไทม์</span>
+                </span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-semibold tracking-[-0.02em] leading-[1.25] text-[#F7F8F8]">
@@ -22,7 +25,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 <span className="text-emerald-400">ห้องติดตามงานส่วนตัว</span>
               </h2>
 
-              <p className="text-[#8A8F98] text-sm sm:text-[15px] leading-[1.7]">
+              <p className="text-[#9DA3AE] text-sm sm:text-[15px] leading-[1.7]">
                 ลูกค้าทุกโปรเจกต์จะได้รับลิงก์ส่วนตัว (
                 <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.1] text-[#D0D6E0]">
                   /track
@@ -35,17 +38,17 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 <div className="p-3.5">
                   <Clock className="w-4 h-4 text-emerald-400 mb-2" />
                   <p className="text-xs font-semibold text-[#F7F8F8]">อัปเดตรายสัปดาห์</p>
-                  <p className="text-[11px] text-[#62666D] mt-0.5">ไทม์ไลน์ส่งมอบชัดเจน</p>
+                  <p className="text-[11px] text-[#8C929C] mt-0.5">ไทม์ไลน์ส่งมอบชัดเจน</p>
                 </div>
                 <div className="p-3.5">
                   <ExternalLink className="w-4 h-4 text-[#8A94FF] mb-2" />
                   <p className="text-xs font-semibold text-[#F7F8F8]">Staging Link จริง</p>
-                  <p className="text-[11px] text-[#62666D] mt-0.5">ลองคลิกตรวจงานได้ก่อนส่ง</p>
+                  <p className="text-[11px] text-[#8C929C] mt-0.5">ลองคลิกตรวจงานได้ก่อนส่ง</p>
                 </div>
                 <div className="p-3.5">
                   <FileUp className="w-4 h-4 text-emerald-400 mb-2" />
                   <p className="text-xs font-semibold text-[#F7F8F8]">คอมเมนต์ &amp; แนบไฟล์</p>
-                  <p className="text-[11px] text-[#62666D] mt-0.5">ส่งบรีฟรวมไว้ในที่เดียว</p>
+                  <p className="text-[11px] text-[#8C929C] mt-0.5">ส่งบรีฟรวมไว้ในที่เดียว</p>
                 </div>
               </div>
 
@@ -58,7 +61,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                   <span>ทดลองเข้าดูระบบติดตามงาน (Demo)</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                <span className="text-xs font-mono text-[#62666D]">
+                <span className="text-xs font-mono text-[#8C929C]">
                   Demo: <strong className="text-[#D0D6E0]">SHT-2026</strong> / PIN{' '}
                   <strong className="text-[#D0D6E0]">1234</strong>
                 </span>
@@ -70,7 +73,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
               <div className="rounded-xl bg-[#08090A] border border-white/[0.1] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
                 {/* Preview Topbar */}
                 <div className="px-4 py-2.5 bg-[#0B0C0E] border-b border-white/[0.07] flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2 font-mono text-[#62666D]">
+                  <div className="flex items-center gap-2 font-mono text-[#8C929C]">
                     <Lock className="w-3 h-3 text-emerald-400" />
                     <span>sahaitech.co.th/track</span>
                   </div>
@@ -83,7 +86,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 <div className="p-5 space-y-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-[11px] font-mono text-[#62666D]">
+                      <p className="text-[11px] font-mono text-[#8C929C]">
                         บจก. สหพัฒน์ คอมเมิร์ซ แอนด์ ซัพพลาย
                       </p>
                       <h3 className="text-sm sm:text-[15px] font-semibold text-[#F7F8F8] mt-0.5">
@@ -92,7 +95,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                     </div>
                     <div className="text-right shrink-0">
                       <span className="font-mono text-lg font-semibold text-emerald-400">75%</span>
-                      <p className="text-[10px] font-mono text-[#62666D]">CYCLE 3/4</p>
+                      <p className="text-[10px] font-mono text-[#8C929C]">CYCLE 3/4</p>
                     </div>
                   </div>
 
@@ -111,7 +114,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                           ) : phase.state === 'active' ? (
                             <CircleDot className="w-3.5 h-3.5 text-[#8A94FF] shrink-0" />
                           ) : (
-                            <Circle className="w-3.5 h-3.5 text-[#62666D] shrink-0" />
+                            <Circle className="w-3.5 h-3.5 text-[#8C929C] shrink-0" />
                           )}
                           <span
                             className={`truncate ${
@@ -119,7 +122,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                                 ? 'text-[#F7F8F8] font-medium'
                                 : phase.state === 'done'
                                 ? 'text-[#D0D6E0]'
-                                : 'text-[#62666D]'
+                                : 'text-[#8C929C]'
                             }`}
                           >
                             {phase.label}
@@ -131,7 +134,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                               ? 'text-emerald-400'
                               : phase.state === 'active'
                               ? 'text-[#8A94FF]'
-                              : 'text-[#62666D]'
+                              : 'text-[#8C929C]'
                           }`}
                         >
                           {phase.pct}%
@@ -146,7 +149,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                       <p className="text-xs font-medium text-[#F7F8F8] truncate">
                         Staging Build v0.8.4-rc พร้อมทดสอบ
                       </p>
-                      <p className="text-[11px] font-mono text-[#62666D] truncate mt-0.5">
+                      <p className="text-[11px] font-mono text-[#8C929C] truncate mt-0.5">
                         staging-oms.sahaitech-preview.app
                       </p>
                     </div>

@@ -17,14 +17,11 @@ export function ServicesSection({ onSelectPackage }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl mb-12 lg:mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#8A94FF] mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#5E6AD2]" />
-            <span>SERVICES &amp; PRICING</span>
-          </div>
+          <p className="font-mono text-xs text-[#8C929C] mb-2.5">01 / บริการและราคาเริ่มต้น</p>
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#F7F8F8] tracking-[-0.02em] leading-[1.25]">
             บริการพัฒนาและราคาเริ่มต้นที่ชัดเจน
           </h2>
-          <p className="text-[#8A8F98] text-sm sm:text-base leading-relaxed mt-3">
+          <p className="text-[#9DA3AE] text-sm sm:text-base leading-relaxed mt-3">
             กำหนดงบประมาณตามขอบเขตงานจริง ไม่มีค่าแอบแฝงรายเดือน เลือกแพ็กเกจที่ใกล้เคียงโจทย์ธุรกิจของคุณเพื่อประเมินราคาเบื้องต้น
           </p>
         </div>
@@ -63,7 +60,7 @@ export function ServicesSection({ onSelectPackage }) {
                           {pkg.popularLabel}
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#62666D]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#8C929C]">
                         <Clock className="w-3 h-3" />
                         {pkg.duration.replace('ระยะเวลา ', '')}
                       </span>
@@ -74,20 +71,20 @@ export function ServicesSection({ onSelectPackage }) {
                   <h3 className="text-lg font-semibold text-[#F7F8F8] leading-snug">
                     {pkg.name}
                   </h3>
-                  <p className="text-[13px] text-[#8A8F98] leading-relaxed mt-2">
+                  <p className="text-[13px] text-[#9DA3AE] leading-relaxed mt-2">
                     {pkg.subtitle}
                   </p>
 
                   {/* Starting Price */}
                   <div className="my-6 py-5 border-y border-white/[0.07]">
-                    <span className="text-[11px] font-mono text-[#62666D] uppercase">
+                    <span className="text-[11px] font-mono text-[#8C929C] uppercase">
                       เริ่มต้นที่
                     </span>
                     <div className="flex items-baseline gap-1.5 mt-1">
                       <span className="font-mono text-3xl sm:text-[32px] font-semibold tracking-tight text-[#F7F8F8]">
                         ฿{pkg.startingPrice}
                       </span>
-                      <span className="text-xs text-[#8A8F98]">{pkg.unit}</span>
+                      <span className="text-xs text-[#9DA3AE]">{pkg.unit}</span>
                     </div>
                   </div>
 
@@ -124,7 +121,7 @@ export function ServicesSection({ onSelectPackage }) {
 
         {/* Bottom Enterprise Hairline Bar */}
         <div className="mt-6 px-5 py-3.5 rounded-xl bg-[#0E1013] border border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-[13px]">
-          <p className="text-[#8A8F98]">
+          <p className="text-[#9DA3AE]">
             <strong className="text-[#F7F8F8] font-medium">
               ต้องการเชื่อมระบบ ERP เดิม หรือพัฒนาระดับองค์กร?
             </strong>{' '}

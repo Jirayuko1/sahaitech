@@ -14,7 +14,7 @@ import {
   Shuffle,
   Users,
   ArrowRight,
-  Sparkles,
+  Terminal,
 } from 'lucide-react';
 
 /* ============================================================================
@@ -109,19 +109,19 @@ function StockOrderDemo() {
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-2.5">
         <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3">
-          <div className="text-[11px] text-[#62666D]">ยอดขายวันนี้</div>
+          <div className="text-[11px] text-[#8C929C]">ยอดขายวันนี้</div>
           <div className="font-mono text-base sm:text-lg font-semibold text-[#F7F8F8] mt-0.5">
             ฿{revenue.toLocaleString()}
           </div>
         </div>
         <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3">
-          <div className="text-[11px] text-[#62666D]">ออเดอร์ตัดสต็อก</div>
+          <div className="text-[11px] text-[#8C929C]">ออเดอร์ตัดสต็อก</div>
           <div className="font-mono text-base sm:text-lg font-semibold text-[#8A94FF] mt-0.5">
             {orderCount} บิล
           </div>
         </div>
         <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3">
-          <div className="text-[11px] text-[#62666D]">SKU ใกล้หมด</div>
+          <div className="text-[11px] text-[#8C929C]">SKU ใกล้หมด</div>
           <div className="font-mono text-base sm:text-lg font-semibold text-amber-400 mt-0.5">
             {items.filter((i) => i.stock <= i.minThreshold).length} รายการ
           </div>
@@ -134,7 +134,7 @@ function StockOrderDemo() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-[11px] text-[#8A8F98] hover:text-[#F7F8F8]"
+            className="inline-flex items-center gap-1 text-[11px] text-[#9DA3AE] hover:text-[#F7F8F8]"
           >
             <RotateCcw className="w-3 h-3" />
             รีเซ็ต
@@ -152,7 +152,7 @@ function StockOrderDemo() {
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] text-[#62666D]">{item.sku}</span>
+                    <span className="font-mono text-[11px] text-[#8C929C]">{item.sku}</span>
                     {isLow && (
                       <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-medium">
                         <AlertTriangle className="w-2.5 h-2.5" />
@@ -161,7 +161,7 @@ function StockOrderDemo() {
                     )}
                   </div>
                   <p className="text-[13px] font-medium text-[#F7F8F8] truncate mt-0.5">{item.name}</p>
-                  <p className="text-[11px] text-[#62666D] font-mono">฿{item.price.toLocaleString()} / ชิ้น</p>
+                  <p className="text-[11px] text-[#8C929C] font-mono">฿{item.price.toLocaleString()} / ชิ้น</p>
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
@@ -173,14 +173,14 @@ function StockOrderDemo() {
                     >
                       {item.stock} ชิ้น
                     </div>
-                    <div className="text-[10px] text-[#62666D]">ขั้นต่ำ {item.minThreshold}</div>
+                    <div className="text-[10px] text-[#8C929C]">ขั้นต่ำ {item.minThreshold}</div>
                   </div>
 
                   <button
                     type="button"
                     disabled={isOut}
                     onClick={() => handleCreateOrder(item.sku)}
-                    className="h-8 px-3 rounded-md bg-[#5E6AD2] hover:bg-[#6E7BF2] disabled:bg-white/[0.06] disabled:text-[#62666D] text-white text-xs font-medium transition-colors"
+                    className="h-8 px-3 rounded-md bg-[#5E6AD2] hover:bg-[#6E7BF2] disabled:bg-white/[0.06] disabled:text-[#8C929C] text-white text-xs font-medium transition-colors"
                   >
                     + รับออเดอร์
                   </button>
@@ -199,7 +199,7 @@ function StockOrderDemo() {
       </div>
 
       <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-3.5 space-y-2">
-        <div className="flex items-center justify-between text-[10px] font-mono text-[#62666D]">
+        <div className="flex items-center justify-between text-[10px] font-mono text-[#8C929C]">
           <span className="inline-flex items-center gap-1.5 text-emerald-400">
             <Bell className="w-3 h-3" />
             LINE OA EVENT LOG
@@ -215,10 +215,10 @@ function StockOrderDemo() {
                   ? 'text-amber-300'
                   : entry.type === 'success'
                   ? 'text-emerald-400'
-                  : 'text-[#8A8F98]'
+                  : 'text-[#9DA3AE]'
               }`}
             >
-              <span className="text-[#62666D] mr-2">[{entry.time}]</span>
+              <span className="text-[#8C929C] mr-2">[{entry.time}]</span>
               {entry.message}
             </div>
           ))}
@@ -291,7 +291,7 @@ function KioskNfcDemo() {
           </div>
           <div>
             <p className="text-xs font-semibold text-[#F7F8F8]">บัตรพนักงาน NFC #EMP-2041 (คุณกมลวรรณ)</p>
-            <p className="text-[11px] text-[#62666D]">วงเงินสวัสดิการคงเหลือพร้อมแตะจ่าย</p>
+            <p className="text-[11px] text-[#8C929C]">วงเงินสวัสดิการคงเหลือพร้อมแตะจ่าย</p>
           </div>
         </div>
         <div className="text-right">
@@ -319,7 +319,7 @@ function KioskNfcDemo() {
             className={`h-8 px-3.5 rounded-lg text-xs font-medium transition-colors ${
               category === cat
                 ? 'bg-[#F7F8F8] text-[#08090A]'
-                : 'bg-white/[0.04] border border-white/[0.08] text-[#8A8F98] hover:text-[#F7F8F8]'
+                : 'bg-white/[0.04] border border-white/[0.08] text-[#9DA3AE] hover:text-[#F7F8F8]'
             }`}
           >
             {cat}
@@ -338,7 +338,7 @@ function KioskNfcDemo() {
             <p className="text-[13px] font-medium text-[#F7F8F8]">{product.name}</p>
             <div className="flex items-center justify-between mt-2">
               <span className="font-mono text-xs font-semibold text-[#8A94FF]">฿{product.price}</span>
-              <span className="text-[10px] text-[#62666D]">รอ ~{product.prep}</span>
+              <span className="text-[10px] text-[#8C929C]">รอ ~{product.prep}</span>
             </div>
           </button>
         ))}
@@ -381,7 +381,7 @@ function KioskNfcDemo() {
 
             <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-[#62666D]">ยอดชำระสุทธิ</p>
+                <p className="text-[11px] text-[#8C929C]">ยอดชำระสุทธิ</p>
                 <p className="font-mono text-lg font-semibold text-[#F7F8F8]">฿{total.toLocaleString()}</p>
               </div>
               <button
@@ -396,7 +396,7 @@ function KioskNfcDemo() {
             </div>
           </>
         ) : (
-          <p className="text-xs text-[#62666D] text-center py-1">
+          <p className="text-xs text-[#8C929C] text-center py-1">
             เลือกเมนูอาหารหรือเครื่องดื่มด้านบนเพื่อจำลองการสั่งซื้อที่ตู้ Kiosk
           </p>
         )}
@@ -413,11 +413,11 @@ function KioskNfcDemo() {
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
               <div className="text-xs">
                 <p className="font-semibold text-emerald-300">ชำระเงินผ่าน NFC สำเร็จและส่งเข้าครัวแล้ว</p>
-                <p className="text-[#8A8F98]">บันทึกยอดบัญชีอัตโนมัติใน 0.5 วินาที</p>
+                <p className="text-[#9DA3AE]">บันทึกยอดบัญชีอัตโนมัติใน 0.5 วินาที</p>
               </div>
             </div>
             <div className="px-3 py-1.5 rounded-lg bg-[#0E1013] border border-emerald-500/30 text-center shrink-0">
-              <div className="text-[10px] text-[#62666D] flex items-center gap-1">
+              <div className="text-[10px] text-[#8C929C] flex items-center gap-1">
                 <Receipt className="w-3 h-3" /> บัตรคิว
               </div>
               <div className="font-mono text-sm font-semibold text-[#F7F8F8]">#K-0{queueNumber}</div>
@@ -484,7 +484,7 @@ function ClinicQueueDemo() {
           type="button"
           onClick={() => setTab('booking')}
           className={`flex-1 py-2 px-3 rounded-md text-xs font-medium transition-colors ${
-            tab === 'booking' ? 'bg-white/[0.1] text-[#F7F8F8]' : 'text-[#8A8F98] hover:text-[#F7F8F8]'
+            tab === 'booking' ? 'bg-white/[0.1] text-[#F7F8F8]' : 'text-[#9DA3AE] hover:text-[#F7F8F8]'
           }`}
         >
           ฝั่งคนไข้ (LINE LIFF จองคิว)
@@ -493,7 +493,7 @@ function ClinicQueueDemo() {
           type="button"
           onClick={() => setTab('desk')}
           className={`flex-1 py-2 px-3 rounded-md text-xs font-medium transition-colors ${
-            tab === 'desk' ? 'bg-white/[0.1] text-[#F7F8F8]' : 'text-[#8A8F98] hover:text-[#F7F8F8]'
+            tab === 'desk' ? 'bg-white/[0.1] text-[#F7F8F8]' : 'text-[#9DA3AE] hover:text-[#F7F8F8]'
           }`}
         >
           ฝั่งเคาน์เตอร์คลินิก ({queue.length} คิว)
@@ -518,7 +518,7 @@ function ClinicQueueDemo() {
                     onClick={() => setSelectedSlot(slot)}
                     className={`py-2 rounded-lg font-mono text-xs font-semibold border transition-colors ${
                       taken
-                        ? 'bg-white/[0.02] border-white/[0.05] text-[#62666D] line-through'
+                        ? 'bg-white/[0.02] border-white/[0.05] text-[#8C929C] line-through'
                         : active
                         ? 'bg-[#5E6AD2] border-[#5E6AD2] text-white'
                         : 'bg-[#08090A] border-white/[0.1] text-[#D0D6E0] hover:border-[#5E6AD2]'
@@ -533,18 +533,24 @@ function ClinicQueueDemo() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#D0D6E0] mb-1">ชื่อผู้รับบริการ</label>
+              <label htmlFor="demo-clinic-patient" className="block text-xs font-medium text-[#D0D6E0] mb-1">
+                ชื่อผู้รับบริการ
+              </label>
               <input
+                id="demo-clinic-patient"
                 type="text"
                 value={patientName}
                 onChange={(e) => setPatientName(e.target.value)}
                 placeholder="เช่น คุณสุภัทรา"
-                className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#62666D] focus:border-[#5E6AD2] focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-xs text-[#F7F8F8] placeholder:text-[#8C929C] focus:border-[#5E6AD2] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#D0D6E0] mb-1">รายการหัตถการ</label>
+              <label htmlFor="demo-clinic-treatment" className="block text-xs font-medium text-[#D0D6E0] mb-1">
+                รายการหัตถการ
+              </label>
               <select
+                id="demo-clinic-treatment"
                 value={treatment}
                 onChange={(e) => setTreatment(e.target.value)}
                 className="w-full rounded-lg border border-white/[0.1] bg-[#08090A] px-3 py-2 text-xs text-[#F7F8F8] focus:border-[#5E6AD2] focus:outline-none"
@@ -559,7 +565,7 @@ function ClinicQueueDemo() {
           <button
             type="submit"
             disabled={allBooked}
-            className="w-full h-10 rounded-lg bg-[#5E6AD2] hover:bg-[#6E7BF2] disabled:bg-white/[0.06] disabled:text-[#62666D] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full h-10 rounded-lg bg-[#5E6AD2] hover:bg-[#6E7BF2] disabled:bg-white/[0.06] disabled:text-[#8C929C] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
           >
             <Calendar className="w-3.5 h-3.5" />
             <span>
@@ -595,7 +601,7 @@ function ClinicQueueDemo() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[#F7F8F8] truncate">{q.patient}</p>
-                  <p className="text-[11px] text-[#62666D] truncate">{q.treatment}</p>
+                  <p className="text-[11px] text-[#8C929C] truncate">{q.treatment}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -686,7 +692,7 @@ function ClassroomEngineDemo() {
           type="button"
           onClick={() => setMode('random')}
           className={`flex-1 py-2 px-3 rounded-md text-xs font-medium inline-flex items-center justify-center gap-1.5 ${
-            mode === 'random' ? 'bg-white/[0.1] text-[#F7F8F8]' : 'text-[#8A8F98] hover:text-[#F7F8F8]'
+            mode === 'random' ? 'bg-white/[0.1] text-[#F7F8F8]' : 'text-[#9DA3AE] hover:text-[#F7F8F8]'
           }`}
         >
           <Shuffle className="w-3.5 h-3.5" />
@@ -696,7 +702,7 @@ function ClassroomEngineDemo() {
           type="button"
           onClick={() => setMode('groups')}
           className={`flex-1 py-2 px-3 rounded-md text-xs font-medium inline-flex items-center justify-center gap-1.5 ${
-            mode === 'groups' ? 'bg-white/[0.1] text-[#F7F8F8]' : 'text-[#8A8F98] hover:text-[#F7F8F8]'
+            mode === 'groups' ? 'bg-white/[0.1] text-[#F7F8F8]' : 'text-[#9DA3AE] hover:text-[#F7F8F8]'
           }`}
         >
           <Users className="w-3.5 h-3.5" />
@@ -708,7 +714,7 @@ function ClassroomEngineDemo() {
         <div className="space-y-3.5">
           <div className="rounded-lg bg-[#08090A] border border-white/[0.08] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] font-mono text-[#62666D]">
+              <p className="text-[11px] font-mono text-[#8C929C]">
                 สุ่มแล้ว {pickedIds.length} / {students.length} คน (ไม่สุ่มซ้ำจนกว่าจะครบ)
               </p>
               <p className="text-base font-semibold mt-1 text-[#F7F8F8]">
@@ -747,12 +753,12 @@ function ClassroomEngineDemo() {
                     isCurrent
                       ? 'bg-[#5E6AD2]/15 border-[#5E6AD2]/50 text-[#F7F8F8] font-medium'
                       : isPicked
-                      ? 'bg-white/[0.02] border-white/[0.05] text-[#62666D]'
+                      ? 'bg-white/[0.02] border-white/[0.05] text-[#8C929C]'
                       : 'bg-[#08090A] border-white/[0.08] text-[#D0D6E0]'
                   }`}
                 >
                   <span className="truncate">
-                    <span className="font-mono text-[10px] mr-1.5 text-[#62666D]">{s.id}</span>
+                    <span className="font-mono text-[10px] mr-1.5 text-[#8C929C]">{s.id}</span>
                     {s.name}
                   </span>
                   <span className="font-mono text-[11px] text-emerald-400 shrink-0 ml-1">
@@ -776,7 +782,7 @@ function ClassroomEngineDemo() {
                   className={`px-3 py-1 rounded-md text-xs font-medium border ${
                     groupCount === n
                       ? 'bg-[#5E6AD2] border-[#5E6AD2] text-white'
-                      : 'bg-[#08090A] border-white/[0.1] text-[#8A8F98] hover:text-[#F7F8F8]'
+                      : 'bg-[#08090A] border-white/[0.1] text-[#9DA3AE] hover:text-[#F7F8F8]'
                   }`}
                 >
                   {n} กลุ่ม
@@ -839,7 +845,7 @@ export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
         <div className="bg-[#0B0C0E] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 border-b border-white/[0.08]">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
-              <Sparkles className="w-3 h-3" />
+              <Terminal className="w-3 h-3" />
               <span>INTERACTIVE LIVE DEMO</span>
             </div>
             <h3 id="live-demo-modal-title" className="font-semibold text-sm sm:text-[15px] truncate mt-0.5 text-[#F7F8F8]">
@@ -850,7 +856,7 @@ export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่างตัวอย่าง"
-            className="p-1.5 rounded-lg text-[#8A8F98] hover:text-[#F7F8F8] hover:bg-white/[0.06] transition-colors shrink-0"
+            className="p-1.5 rounded-lg text-[#9DA3AE] hover:text-[#F7F8F8] hover:bg-white/[0.06] transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -864,7 +870,7 @@ export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
         </div>
 
         <div className="px-5 sm:px-6 py-3.5 bg-[#0B0C0E] border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p className="text-xs text-[#8A8F98]">
+          <p className="text-xs text-[#9DA3AE]">
             ต้องการพัฒนาระบบลักษณะนี้ให้เข้ากับขั้นตอนงานของบริษัทคุณ?
           </p>
           <button
