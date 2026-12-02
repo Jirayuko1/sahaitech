@@ -648,33 +648,6 @@ export const WORK_PROCESS_STEPS = [
   },
 ];
 
-export const INDUSTRY_SPECIALTIES = [
-  {
-    key: 'stock',
-    label: 'ค้าส่ง & คลังสินค้า',
-    hint: 'ระบบสต็อก / OMS / LINE OA',
-    iconName: 'Package',
-  },
-  {
-    key: 'kiosk',
-    label: 'ร้านอาหาร & ศูนย์อาหาร',
-    hint: 'ตู้ Kiosk / บัตร NFC / POS',
-    iconName: 'Store',
-  },
-  {
-    key: 'clinic',
-    label: 'คลินิก & ความงาม',
-    hint: 'จองคิวแพทย์ / LINE LIFF',
-    iconName: 'Stethoscope',
-  },
-  {
-    key: 'classroom',
-    label: 'ฝึกอบรม & EdTech',
-    hint: 'ห้องเรียนเรียลไทม์ / Workshop',
-    iconName: 'GraduationCap',
-  },
-];
-
 export const ESTIMATOR_SYSTEM_TYPES = [
   {
     id: 'landing-web',
