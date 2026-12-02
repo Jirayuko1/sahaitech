@@ -102,19 +102,11 @@ export function PortfolioSection({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Netguru Section Header */}
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-12">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium text-blue-400 tracking-[0.04em] mb-3">
-                02 / SELECTED WORK
-              </p>
-              <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[42px] tracking-[-0.02em] leading-[1.2] text-white">
-                <span className="font-normal text-white/75">ตัวอย่างผลงานจริงที่ออกแบบจาก</span>{' '}
-                <strong className="font-bold text-white">ปัญหาหน้างานธุรกิจ</strong>
-              </h2>
-            </div>
-            <p className="text-sm sm:text-[15px] text-[#B9B9B9] max-w-md leading-[1.7]">
-              คลิกที่โปรเจกต์เพื่อดูรายละเอียดการออกแบบ ขั้นตอนการทำงาน และทดลองใช้งานระบบตัวอย่างแบบเต็มหน้าจอ
-            </p>
+          <div className="max-w-2xl mb-8 sm:mb-10">
+            <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[42px] tracking-[-0.02em] leading-[1.2] text-white">
+              <span className="font-normal text-white/75">ตัวอย่างผลงานจริงที่ออกแบบจาก</span>{' '}
+              <strong className="font-bold text-white">ปัญหาหน้างานธุรกิจ</strong>
+            </h2>
           </div>
         </Reveal>
 

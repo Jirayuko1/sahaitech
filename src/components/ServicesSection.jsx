@@ -25,24 +25,14 @@ export function ServicesSection({ onSelectPackage, onApplyEstimate }) {
       className="py-16 sm:py-22 lg:py-28 bg-white text-[#161616] border-b border-[#EBEBEB]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Editorial Header matching Reference Structure */}
+        {/* Centered Editorial Header */}
         <Reveal>
-          <div className="max-w-2xl mx-auto text-center space-y-3.5 mb-10 sm:mb-14 lg:mb-16">
-            <div className="inline-flex items-center justify-center gap-3 text-[11px] sm:text-xs font-mono font-medium tracking-[0.14em] text-[#878787] uppercase">
-              <span aria-hidden="true" className="w-8 sm:w-12 h-px bg-[#D4D4D4]" />
-              <span>01 / PACKAGE &amp; PRICING</span>
-              <span aria-hidden="true" className="w-8 sm:w-12 h-px bg-[#D4D4D4]" />
-            </div>
-
+          <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14 lg:mb-16">
             <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[44px] font-bold tracking-[-0.02em] leading-[1.2] text-[#161616]">
               บริการพัฒนาและ
               <br />
               ราคาเริ่มต้นที่<span className="text-[#2563EB]">ชัดเจน</span>
             </h2>
-
-            <p className="text-[#505050] text-sm sm:text-[15px] leading-[1.7] max-w-xl mx-auto">
-              กำหนดงบประมาณตามขอบเขตงานจริง ไม่มีค่าแอบแฝงรายเดือน เลือกแพ็กเกจที่ตรงกับขนาดธุรกิจเพื่อประเมินราคาเบื้องต้นได้ทันที
-            </p>
           </div>
         </Reveal>
 

@@ -20,18 +20,11 @@ export function FaqSection() {
           {/* Left Editorial Heading (Unified IBM Plex Sans Thai) */}
           <Reveal className="lg:col-span-4">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-3 font-mono text-xs font-medium text-[#505050] tracking-[0.06em]">
-                <span aria-hidden="true" className="w-8 h-[1.5px] bg-[#161616]" />
-                <span>05 / FAQ</span>
-              </div>
               <h2 className="font-hero-thai text-[28px] sm:text-3xl lg:text-[38px] tracking-[-0.02em] leading-[1.2] text-[#161616]">
                 <span className="font-normal text-[#505050]">เรื่องที่เจ้าของธุรกิจ</span>{' '}
                 <strong className="font-bold text-[#161616]">มักถามก่อนเริ่มพัฒนา</strong>
               </h2>
-              <p className="text-sm text-[#505050] leading-[1.7]">
-                สรุปเงื่อนไขสำคัญแบบตรงไปตรงมา หากมีคำถามเฉพาะเจาะจงเกี่ยวกับระบบของบริษัทคุณ สามารถทักปรึกษาทีมวิศวกรได้ฟรี
-              </p>
-              <div className="pt-2">
+              <div className="pt-1">
                 <a
                   href="#contact"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#161616] hover:text-[#2563EB] transition-colors"

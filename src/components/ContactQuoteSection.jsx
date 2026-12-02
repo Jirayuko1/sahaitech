@@ -156,36 +156,22 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Mobile Header */}
-        <div className="lg:hidden mb-7 space-y-3">
-          <div className="inline-flex items-center gap-3 font-mono text-xs text-[#B9B9B9] tracking-[0.06em]">
-            <span>06 / START A PROJECT</span>
-            <span aria-hidden="true" className="w-10 h-px bg-white/25" />
-          </div>
+        <div className="lg:hidden mb-7">
           <h2 className="font-hero-thai text-[28px] sm:text-3xl tracking-[-0.02em] leading-[1.2] text-white">
             <span className="font-normal text-white/90">ปรึกษาโปรเจกต์และ</span>{' '}
             <strong className="font-bold text-white">ขอใบเสนอราคาฟรี</strong>
           </h2>
-          <p className="text-[#B9B9B9] text-sm leading-[1.68]">
-            เล่าโจทย์หรือปัญหาหน้างานของคุณ ทีมวิศวกรจะช่วยวิเคราะห์ขอบเขตและประเมินงบเบื้องต้นให้ฟรีโดยไม่มีข้อผูกมัด
-          </p>
         </div>
 
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left 5-Col Monochrome Info + Direct LINE Card */}
           <div className="order-2 lg:order-1 lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-            <div className="hidden lg:block space-y-4">
-              <div className="inline-flex items-center gap-3 font-mono text-xs text-[#B9B9B9] tracking-[0.06em]">
-                <span>06 / START A PROJECT</span>
-                <span aria-hidden="true" className="w-12 h-px bg-white/25" />
-              </div>
+            <div className="hidden lg:block">
               <h2 className="font-hero-thai text-3xl lg:text-[40px] tracking-[-0.02em] leading-[1.18] text-white">
                 <span className="font-normal text-white/90">ปรึกษาโปรเจกต์และ</span>{' '}
                 <strong className="font-bold text-white">ขอใบเสนอราคาฟรี</strong>
               </h2>
-              <p className="text-[#B9B9B9] text-sm sm:text-[15px] leading-[1.7] max-w-md">
-                เล่าโจทย์หรือปัญหาหน้างานของคุณ ทีมวิศวกรจะช่วยวิเคราะห์ขอบเขตและประเมินงบเบื้องต้นให้ฟรีโดยไม่มีข้อผูกมัด
-              </p>
             </div>
 
             {/* 2 Monochrome Guarantee Rows */}

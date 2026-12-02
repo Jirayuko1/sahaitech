@@ -131,24 +131,12 @@ export function ProcessAndStackSection() {
           {/* Row 1: Editorial Header Left + Sleek Laptop Visual Right */}
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.15] font-mono text-[11px] font-medium text-[#D4D4D4] tracking-[0.06em]">
-                  <span>OUR PROCESS</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                </span>
-                <span aria-hidden="true" className="w-16 sm:w-24 h-px bg-white/25" />
-              </div>
-
+            <div className="lg:col-span-6">
               <h2 className="font-hero-thai text-[30px] sm:text-4xl lg:text-[48px] tracking-[-0.025em] leading-[1.16] text-white">
                 <span className="font-normal text-white/85">ขั้นตอนการทำงาน 4 ขั้นตอน</span>
                 <br />
                 <strong className="font-bold text-white">ที่ตรวจสอบได้จริง</strong>
               </h2>
-
-              <p className="text-[#B9B9B9] text-sm sm:text-[15px] max-w-lg leading-[1.72]">
-                วางแผนและส่งมอบงานเป็นระยะ พร้อมอัปเดตความคืบหน้าอย่างต่อเนื่อง มั่นใจได้ว่างานของคุณจะเสร็จตรงตามขอบเขตและเวลา
-              </p>
             </div>
 
             <div className="lg:col-span-6">
@@ -211,11 +199,8 @@ export function ProcessAndStackSection() {
       <div className="bg-[#161616] border-t border-white/[0.1] py-10 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center">
-            {/* Col 1: WHY CHOOSE US */}
+            {/* Col 1: Title */}
             <div className="lg:col-span-3 lg:pr-7 space-y-2">
-              <p className="font-mono text-[11px] font-medium text-[#878787] tracking-[0.08em] uppercase">
-                WHY CHOOSE US
-              </p>
               <h3 className="font-hero-thai text-2xl sm:text-[26px] font-bold text-white tracking-[-0.02em] leading-tight">
                 ทำไมต้องเลือกเรา?
               </h3>

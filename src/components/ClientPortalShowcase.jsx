@@ -229,13 +229,8 @@ export function ClientPortalShowcase({ onOpenPortal }) {
         {/* Top 2-Column Editorial Split */}
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left 5 Columns: Crisp Concise Copy + Pill CTAs */}
-          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
-            <div className="inline-flex items-center gap-3 font-mono text-xs font-medium text-[#505050]">
-              <span aria-hidden="true" className="w-8 h-[1.5px] bg-[#161616]" />
-              <span>03 / Client Portal</span>
-            </div>
-
+          {/* Left 5 Columns: Crisp Headline + Pill CTAs */}
+          <div className="lg:col-span-5 space-y-6">
             <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[42px] tracking-[-0.025em] leading-[1.2] text-[#161616]">
               <span className="font-normal">เช็ก</span>
               <strong className="font-bold">ความคืบหน้าโปรเจกต์</strong>
@@ -244,10 +239,6 @@ export function ClientPortalShowcase({ onOpenPortal }) {
               <span className="font-normal">ตลอด 24 ชม.</span>{' '}
               <strong className="font-bold">ผ่านห้องติดตามงานส่วนตัว</strong>
             </h2>
-
-            <p className="text-[#505050] text-sm sm:text-[15px] leading-[1.7] max-w-md">
-              รับลิงก์ส่วนตัวพร้อมรหัส PIN 4 หลัก เพื่อดูเปอร์เซ็นต์งานจริง ทดสอบระบบบน Staging และส่งไฟล์ถึงทีมวิศวกรได้ในที่เดียว
-            </p>
 
             {/* Dual Pill CTA Buttons (Reference Design) */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
