@@ -51,7 +51,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่างนโยบายความเป็นส่วนตัว"
-            className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.08]"
+            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-slate-300 hover:text-white hover:bg-white/[0.1]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -66,7 +66,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
           ))}
         </div>
 
-        <div className="px-5 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+        <div className="px-5 sm:px-6 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
           <span className="text-[11px] font-mono text-slate-500">UPDATED · 2026</span>
           <button
             type="button"
@@ -156,14 +156,14 @@ export function LineContactModal({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่าง LINE Official Account"
-            className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.08] shrink-0"
+            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-slate-300 hover:text-white hover:bg-white/[0.1] shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-5 sm:p-6 space-y-5 overflow-y-auto thin-scroll">
+        <div className="p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-5 overflow-y-auto thin-scroll">
           {hasQrImage ? (
             <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col items-center gap-3 text-center">
               <div className="p-2.5 bg-white rounded-xl border border-slate-200 shadow-2xs">

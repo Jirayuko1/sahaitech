@@ -302,17 +302,18 @@ export function ClientPortal({
                 <button
                   type="button"
                   onClick={onOpenFullPage}
-                  className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-white/[0.14] hover:border-white/[0.28] text-slate-300 hover:text-white font-mono text-[11px] transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 rounded-lg border border-white/[0.14] hover:border-white/[0.28] text-slate-300 hover:text-white font-mono text-[11px] transition-colors"
                 >
                   <ExternalLink className="w-3 h-3" />
-                  <span>เปิดหน้าเต็ม /track</span>
+                  <span className="hidden sm:inline">เปิดหน้าเต็ม /track</span>
+                  <span className="sm:hidden">/track</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="ปิดหน้าต่างระบบติดตามโครงการ"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
+                className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-white/[0.1] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -322,7 +323,7 @@ export function ClientPortal({
       </div>
 
       {/* Main Light Workspace Body */}
-      <div className={`flex-1 overflow-y-auto thin-scroll bg-slate-50 ${mode === 'page' ? 'py-8 sm:py-10' : ''}`}>
+      <div className={`flex-1 overflow-y-auto thin-scroll bg-slate-50 pb-[max(1rem,env(safe-area-inset-bottom))] ${mode === 'page' ? 'py-8 sm:py-10' : ''}`}>
         {!activeProject ? (
           /* ===================== LOGIN VIEW ===================== */
           <div className="max-w-md mx-auto px-4 sm:px-5 py-8 sm:py-12">

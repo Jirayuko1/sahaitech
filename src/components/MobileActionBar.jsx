@@ -18,7 +18,7 @@ export function MobileActionBar({ chatOpen, onOpenChat }) {
 
   return (
     <div
-      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#161616]/96 backdrop-blur-md border-t border-white/[0.12] px-3 py-2.5 shadow-[0_-8px_30px_rgba(0,0,0,0.35)]"
+      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#161616]/96 backdrop-blur-md border-t border-white/[0.12] px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.35)]"
       role="region"
       aria-label="แถบติดต่อด่วน"
     >

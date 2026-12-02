@@ -61,11 +61,21 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
 
   useEffect(() => {
     if (!isOpen) return;
+    const isMobileViewport = window.innerWidth < 768;
+    const prevOverflow = document.body.style.overflow;
+    if (isMobileViewport) {
+      document.body.style.overflow = 'hidden';
+    }
     const onKey = (e) => {
       if (e.key === 'Escape') setIsOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      if (isMobileViewport) {
+        document.body.style.overflow = prevOverflow;
+      }
+      window.removeEventListener('keydown', onKey);
+    };
   }, [isOpen]);
 
   const enterChatRoom = (visitorLabel) => {
@@ -123,11 +133,20 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
   };
 
   return (
-    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end">
+    <div className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end">
+      {/* Mobile-Only Dismissible Backdrop when Chat is Open */}
+      {isOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+          className="md:hidden fixed inset-0 bg-black/55 backdrop-blur-[1px] z-[-1]"
+        />
+      )}
+
       {/* Chat Window */}
       {isOpen && (
         <div
-          className="mb-3 w-[calc(100vw-1.5rem)] sm:w-[380px] max-w-[390px] bg-white rounded-2xl shadow-[0_24px_60px_rgba(15,23,42,0.28)] border border-slate-200 overflow-hidden flex flex-col"
+          className="mb-0 md:mb-3 w-[calc(100vw-1.5rem)] sm:w-[380px] max-w-[390px] max-h-[82dvh] bg-white rounded-2xl shadow-[0_24px_60px_rgba(15,23,42,0.28)] border border-slate-200 overflow-hidden flex flex-col"
           role="dialog"
           aria-label="ปรึกษาทีมวิศวกร SahaiTech"
         >
@@ -160,7 +179,7 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="ปิดหน้าต่างแชท"
-                className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
+                className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-slate-300 hover:text-white hover:bg-white/[0.1] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -317,13 +336,13 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
         </div>
       )}
 
-      {/* Floating Trigger Button (hidden on mobile while MobileActionBar is active to prevent overlap) */}
+      {/* Floating Trigger Button (hidden on mobile when MobileActionBar is active OR when chat window is open) */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? 'ปิดหน้าต่างปรึกษาทีมวิศวกร' : 'เปิดหน้าต่างปรึกษาทีมวิศวกร'}
         className={`${
-          scrolledPastHero && !isOpen ? 'hidden md:flex' : 'flex'
+          scrolledPastHero || isOpen ? 'hidden md:flex' : 'flex'
         } bg-[#161616] hover:bg-[#222222] text-white border border-white/[0.16] px-3.5 py-2.5 rounded-md shadow-[0_12px_32px_rgba(22,22,22,0.38)] items-center gap-2.5 transition-all focus-ring`}
       >
         <div className="relative w-7 h-7 rounded bg-[#2563EB] text-white flex items-center justify-center shrink-0">

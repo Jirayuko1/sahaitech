@@ -107,34 +107,34 @@ function StockOrderDemo() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-2.5">
-        <div className="rounded-xl bg-white border border-slate-200 p-3.5">
-          <div className="text-[11px] text-slate-500">ยอดขายประจำวัน</div>
-          <div className="font-mono text-base sm:text-lg font-bold text-slate-950 mt-0.5">
+      <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+        <div className="rounded-xl bg-white border border-slate-200 p-2.5 sm:p-3.5">
+          <div className="text-[10px] sm:text-[11px] text-slate-500">ยอดขายวันนี้</div>
+          <div className="font-mono text-sm sm:text-lg font-bold text-slate-950 mt-0.5 truncate">
             ฿{revenue.toLocaleString()}
           </div>
         </div>
-        <div className="rounded-xl bg-white border border-slate-200 p-3.5">
-          <div className="text-[11px] text-slate-500">รายการสั่งซื้อ</div>
-          <div className="font-mono text-base sm:text-lg font-bold text-blue-600 mt-0.5">
+        <div className="rounded-xl bg-white border border-slate-200 p-2.5 sm:p-3.5">
+          <div className="text-[10px] sm:text-[11px] text-slate-500">รายการขาย</div>
+          <div className="font-mono text-sm sm:text-lg font-bold text-blue-600 mt-0.5 truncate">
             {orderCount} รายการ
           </div>
         </div>
-        <div className="rounded-xl bg-white border border-slate-200 p-3.5">
-          <div className="text-[11px] text-slate-500">ต่ำกว่าจุดสั่งซื้อ</div>
-          <div className="font-mono text-base sm:text-lg font-bold text-amber-600 mt-0.5">
+        <div className="rounded-xl bg-white border border-slate-200 p-2.5 sm:p-3.5">
+          <div className="text-[10px] sm:text-[11px] text-slate-500">ใกล้หมดสต็อก</div>
+          <div className="font-mono text-sm sm:text-lg font-bold text-amber-600 mt-0.5 truncate">
             {items.filter((i) => i.stock <= i.minThreshold).length} SKU
           </div>
         </div>
       </div>
 
       <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
-        <div className="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-700">
-          <span>รายการสินค้าคงคลัง (คลิกบันทึกรายการขายเพื่อดูการตัดสต็อกอัตโนมัติ)</span>
+        <div className="px-3.5 sm:px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-700">
+          <span>รายการสินค้าคงคลัง (คลิกบันทึกรายการขายเพื่อดูการตัดสต็อก)</span>
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-slate-900 shrink-0"
+            className="inline-flex items-center gap-1 min-h-[32px] px-2 rounded-md text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 shrink-0"
           >
             <RotateCcw className="w-3 h-3" />
             คืนค่าเริ่มต้น
@@ -349,27 +349,27 @@ function KioskNfcDemo() {
           <>
             <div className="space-y-2">
               {cart.map((item) => (
-                <div key={item.id} className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-800">{item.name}</span>
-                  <div className="flex items-center gap-2">
+                <div key={item.id} className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-slate-800 truncate">{item.name}</span>
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => updateQty(item.id, -1)}
-                      className="w-6 h-6 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-200"
+                      className="w-8 h-8 sm:w-7 sm:h-7 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-200"
                       aria-label="ลดจำนวน"
                     >
-                      <Minus className="w-3 h-3" />
+                      <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="font-mono font-semibold w-4 text-center text-slate-950">
+                    <span className="font-mono font-semibold w-5 text-center text-slate-950">
                       {item.qty}
                     </span>
                     <button
                       type="button"
                       onClick={() => updateQty(item.id, 1)}
-                      className="w-6 h-6 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-200"
+                      className="w-8 h-8 sm:w-7 sm:h-7 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-200"
                       aria-label="เพิ่มจำนวน"
                     >
-                      <Plus className="w-3 h-3" />
+                      <Plus className="w-3.5 h-3.5" />
                     </button>
                     <span className="font-mono font-semibold text-slate-950 w-12 text-right">
                       ฿{item.price * item.qty}
@@ -379,8 +379,8 @@ function KioskNfcDemo() {
               ))}
             </div>
 
-            <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
-              <div>
+            <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-baseline justify-between sm:block">
                 <p className="text-[11px] text-slate-500">ยอดชำระสุทธิ</p>
                 <p className="font-mono text-lg font-bold text-slate-950">฿{total.toLocaleString()}</p>
               </div>
@@ -388,7 +388,7 @@ function KioskNfcDemo() {
                 type="button"
                 onClick={handleTapNfc}
                 disabled={payState === 'scanning'}
-                className="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors"
+                className="w-full sm:w-auto min-h-[44px] sm:h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <CreditCard className="w-4 h-4" />
                 <span>{payState === 'scanning' ? 'กำลังอ่านข้อมูลบัตร NFC...' : 'แตะบัตร NFC เพื่อชำระเงิน'}</span>
@@ -867,7 +867,7 @@ export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่างตัวอย่างระบบ"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors shrink-0"
+            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-white/[0.1] transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -880,7 +880,7 @@ export function LiveDemoModal({ demoItem, onClose, onRequestQuote }) {
           {demoItem.demoType === 'classroom' && <ClassroomEngineDemo />}
         </div>
 
-        <div className="px-4 sm:px-6 py-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <div className="px-4 sm:px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-white border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
           <p className="text-xs text-slate-600">
             ต้องการพัฒนาระบบลักษณะนี้ให้สอดคล้องกับขั้นตอนการทำงานขององค์กรคุณ?
           </p>

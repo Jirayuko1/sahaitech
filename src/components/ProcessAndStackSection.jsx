@@ -99,16 +99,16 @@ function ProcessLaptopVisual() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-1.5 rounded-b-md bg-[#9CA3AF]/75" />
         </div>
 
-        {/* Floating White Status Pill */}
-        <div className="absolute left-0 sm:-left-6 top-1/2 -translate-y-1/2 z-20 rounded-xl bg-white/95 backdrop-blur-md border border-white shadow-[0_18px_40px_rgba(0,0,0,0.38)] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
-          <span className="w-8 h-8 rounded-full bg-[#161616] text-white flex items-center justify-center shrink-0">
-            <Check className="w-4 h-4 stroke-[2.5]" />
+        {/* Floating White Status Pill (Bottom-Left on Mobile so Laptop Screen Stays Clear) */}
+        <div className="absolute left-2 bottom-4 sm:bottom-auto sm:-left-6 sm:top-1/2 sm:-translate-y-1/2 z-20 rounded-xl bg-white/95 backdrop-blur-md border border-white shadow-[0_18px_40px_rgba(0,0,0,0.38)] px-3 py-2 sm:px-4 sm:py-3 flex items-center gap-2.5 sm:gap-3">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#161616] text-white flex items-center justify-center shrink-0">
+            <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
           </span>
           <div className="text-left leading-tight">
-            <p className="text-xs sm:text-[13px] font-bold text-[#161616]">
+            <p className="text-[11px] sm:text-[13px] font-bold text-[#161616]">
               อัปเดตความคืบหน้า
             </p>
-            <p className="text-[11px] sm:text-xs font-medium text-[#505050] mt-0.5">
+            <p className="text-[10px] sm:text-xs font-medium text-[#505050] mt-0.5">
               ทุกสัปดาห์
             </p>
           </div>

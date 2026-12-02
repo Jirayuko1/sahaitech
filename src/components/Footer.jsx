@@ -11,7 +11,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
   };
 
   return (
-    <footer className="bg-[#161616] text-[#A3A3A3] border-t border-white/[0.1] pt-12 sm:pt-14 pb-24 md:pb-10">
+    <footer className="bg-[#161616] text-[#A3A3A3] border-t border-white/[0.1] pt-12 sm:pt-14 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 border-b border-white/[0.1]">
           {/* Brand Summary */}

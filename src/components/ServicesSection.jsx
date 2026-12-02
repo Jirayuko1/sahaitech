@@ -64,7 +64,7 @@ export function ServicesSection({ onSelectPackage }) {
         </div>
 
         {/* 3 Dark Obsidian Pricing Cards on Crisp White Background */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-6 items-stretch pt-3">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-6 items-stretch pt-4">
           {SERVICE_PACKAGES.map((pkg) => {
             const Icon = ICON_MAP[pkg.iconName] || Layers;
             const isPopular = pkg.popular;

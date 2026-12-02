@@ -32,7 +32,7 @@ function RelatedProjectCard({ rel, onSelectStudy }) {
         previewVideo={rel.previewVideo}
         isHovered={hovered}
       />
-      <div className="flex items-center justify-between gap-3 mt-4 mb-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mt-4 mb-2">
         <span className="font-mono text-[11px] text-[#B9B9B9]">
           {rel.code} · {rel.clientLabel}
         </span>

@@ -25,8 +25,8 @@ function ProjectCard({ study, onOpenCaseStudy }) {
           isHovered={hovered}
         />
 
-        {/* Single Crisp Meta Row (Left: Code / Industry · Right: Category Tag) */}
-        <div className="flex items-center justify-between gap-4 mt-5 mb-3">
+        {/* Single Crisp Meta Row (Wraps Cleanly on Small 360px Screens) */}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mt-4 sm:mt-5 mb-2.5 sm:mb-3">
           <span className="font-mono text-[11px] sm:text-xs font-medium text-white tracking-[0.04em]">
             {study.code}
             <span className="text-white/30 mx-2">·</span>

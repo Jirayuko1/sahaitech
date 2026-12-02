@@ -87,6 +87,7 @@ export function HeroSection() {
             muted
             playsInline
             preload="auto"
+            poster={HERO_CONTENT.heroPoster}
             disablePictureInPicture
             controlsList="nodownload noplaybackrate nofullscreen"
             className="w-full h-full object-contain md:object-cover object-center opacity-100"

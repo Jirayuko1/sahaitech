@@ -363,13 +363,13 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 type="button"
                 onClick={() => setSubmittedSummary(null)}
                 aria-label="ปิดหน้าต่างสรุป"
-                className="p-1.5 rounded-md text-[#B9B9B9] hover:text-white hover:bg-white/[0.08]"
+                className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-[#B9B9B9] hover:text-white hover:bg-white/[0.1]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5 sm:p-6 space-y-4 overflow-y-auto thin-scroll">
+            <div className="p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4 overflow-y-auto thin-scroll">
               <p className="text-xs sm:text-sm text-[#505050] leading-relaxed">
                 คุณสามารถกด <strong className="text-[#161616]">คัดลอกข้อความ</strong> ด้านล่าง หรือกดปุ่ม{' '}
                 <strong className="text-[#161616]">เปิดลิงก์ LINE OA ({BRAND_CONFIG.lineId})</strong>{' '}
