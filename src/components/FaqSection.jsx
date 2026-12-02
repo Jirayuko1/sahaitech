@@ -47,22 +47,31 @@ export function FaqSection() {
                       type="button"
                       onClick={() => toggleIndex(idx)}
                       aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${idx}`}
                       className="w-full px-5 sm:px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-[#FAFAFA] transition-colors focus-ring"
                     >
                       <span className="text-sm sm:text-[16px] font-semibold text-[#161616] leading-snug">
                         {item.question}
                       </span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#878787] shrink-0 transition-transform duration-200 ${
+                        className={`w-4 h-4 text-[#878787] shrink-0 transition-transform duration-300 ease-out ${
                           isOpen ? 'rotate-180 text-[#2563EB]' : ''
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="px-5 sm:px-6 pb-6 text-[13px] sm:text-[15px] text-[#505050] leading-[1.75] border-t border-[#EBEBEB] pt-4 bg-[#FAFAFA]/60">
-                        {item.answer}
+                    <div
+                      id={`faq-panel-${idx}`}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-5 sm:px-6 pb-6 text-[13px] sm:text-[15px] text-[#505050] leading-[1.75] border-t border-[#EBEBEB] pt-4 bg-[#FAFAFA]/60">
+                          {item.answer}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

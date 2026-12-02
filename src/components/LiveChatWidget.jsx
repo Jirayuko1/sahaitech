@@ -1,5 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, ExternalLink, Headphones } from 'lucide-react';
+import {
+  MessageSquare,
+  X,
+  Send,
+  ExternalLink,
+  Headphones,
+  FileText,
+} from 'lucide-react';
 import { BRAND_CONFIG, CHAT_QUICK_TOPICS } from '../data/portfolioData';
 
 function generateAutoReply(input) {
@@ -9,7 +16,7 @@ function generateAutoReply(input) {
     return 'เว็บไซต์ธุรกิจ / Sales Landing Page เริ่มต้นที่ 15,000 บาทครับ ใช้เวลาพัฒนาประมาณ 2–3 สัปดาห์ รองรับมือถือ 100% พร้อมติดตั้ง Pixel ยิงแอดได้ทันที ไม่ทราบว่าธุรกิจของคุณเป็นประเภทไหนครับ?';
   }
   if (msg.includes('หลังบ้าน') || msg.includes('สต็อก') || msg.includes('pos') || msg.includes('crm') || msg.includes('คิว')) {
-    return 'ระบบจัดการหลังบ้าน / Web Application เฉพาะทาง เริ่มต้นที่ 35,000 บาทครับ ออกแบบฐานข้อมูลตามขั้นตอนงานจริงของธุรกิจ เชื่อมแจ้งเตือน LINE OA และแบ่งสิทธิ์พนักงานได้ ท่านสามารถกด “ทดลองใช้งานระบบตัวอย่าง” ในส่วนผลงานบนหน้าเว็บเพื่อตรวจสอบรูปแบบการทำงานจริงได้เลยครับ';
+    return 'ระบบจัดการหลังบ้าน / Web Application เฉพาะทาง เริ่มต้นที่ 35,000 บาทครับ ออกแบบฐานข้อมูลตามขั้นตอนงานจริงของธุรกิจ เชื่อมแจ้งเตือน LINE OA และแบ่งสิทธิ์พนักงานได้ ท่านสามารถกด “ดูรายละเอียด” ในส่วนผลงานบนหน้าเว็บเพื่อทดลองใช้งานระบบตัวอย่างได้เลยครับ';
   }
   if (msg.includes('แอป') || msg.includes('มือถือ') || msg.includes('kiosk') || msg.includes('nfc') || msg.includes('ios') || msg.includes('android')) {
     return 'บริการพัฒนาแอปพลิเคชันมือถือ (Flutter รองรับทั้ง iOS/Android) รวมถึงระบบตู้ Kiosk และเชื่อมต่ออุปกรณ์ฮาร์ดแวร์/NFC เริ่มต้นที่ 50,000 บาทครับ ต้องการให้เชื่อมต่อกับอุปกรณ์หรือระบบหลังบ้านเดิมด้วยไหมครับ?';
@@ -24,7 +31,11 @@ function generateAutoReply(input) {
     return 'เรามีราคาเริ่มต้นชัดเจน 3 ระดับครับ: เว็บไซต์ธุรกิจ 15,000 บ. / ระบบหลังบ้าน Web App 35,000 บ. / แอปมือถือและเชื่อมต่อฮาร์ดแวร์ 50,000 บ. เล่าฟีเจอร์คร่าวๆ ให้ทีมช่วยประเมินงบจริงให้ฟรีได้เลยครับ';
   }
 
-  return `ได้รับข้อความเรียบร้อยครับ ทีมวิศวกร SahaiTech จะตรวจสอบรายละเอียดและติดต่อกลับตามช่องทางที่คุณระบุไว้โดยเร็วที่สุด หากต้องการส่งไฟล์บรีฟหรือรูปตัวอย่างเพิ่มเติม สามารถกดปุ่ม “คุยต่อใน LINE OA (${BRAND_CONFIG.lineId})” ด้านบนได้เลยครับ`;
+  return `ได้รับข้อความเรียบร้อยครับ ทีมวิศวกร SahaiTech ยินดีช่วยวางโครงสร้างและประเมินราคาให้ฟรี หากต้องการส่งไฟล์บรีฟหรือรูปตัวอย่างเพิ่มเติม สามารถกด “คุยต่อใน LINE OA (${BRAND_CONFIG.lineId})” หรือไปที่ฟอร์มขอใบเสนอราคาด้านบนได้เลยครับ`;
+}
+
+function getCurrentTimeLabel() {
+  return new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
 }
 
 export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
@@ -37,12 +48,14 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
   };
 
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
-  const [leadSubmitted, setLeadSubmitted] = useState(false);
-  const [leadName, setLeadName] = useState('');
-  const [leadContact, setLeadContact] = useState('');
-  const [activeVisitorLabel, setActiveVisitorLabel] = useState('');
-
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(() => [
+    {
+      id: 'welcome-1',
+      sender: 'team',
+      text: 'สวัสดีครับ ทีมวิศวกร SahaiTech ยินดีให้คำปรึกษาครับ สามารถเลือกหัวข้อด่วนด้านล่าง หรือพิมพ์รายละเอียดโปรเจกต์ที่ต้องการสอบถามได้เลยครับ',
+      time: getCurrentTimeLabel(),
+    },
+  ]);
   const [draft, setDraft] = useState('');
   const [isTyping, setIsTyping] = useState(false);
 
@@ -56,8 +69,10 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
   }, []);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isTyping]);
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, isTyping, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -78,42 +93,17 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
     };
   }, [isOpen]);
 
-  const enterChatRoom = (visitorLabel) => {
-    setActiveVisitorLabel(visitorLabel);
-    setLeadSubmitted(true);
-    if (messages.length === 0) {
-      setMessages([
-        {
-          id: 'welcome-1',
-          sender: 'team',
-          text: 'สวัสดีครับ ทีมวิศวกร SahaiTech ยินดีให้คำปรึกษาครับ สามารถเลือกหัวข้อด่วนด้านล่าง หรือพิมพ์รายละเอียดโปรเจกต์ที่ต้องการสอบถามได้เลยครับ',
-          time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }),
-        },
-      ]);
-    }
-  };
-
-  const handlePreChatSubmit = (e) => {
-    e.preventDefault();
-    if (!leadName.trim() || !leadContact.trim()) return;
-    enterChatRoom(`${leadName.trim()} (${leadContact.trim()})`);
-  };
-
-  const handleStartQuickChat = () => {
-    enterChatRoom('ผู้ติดต่อทั่วไป');
-  };
-
   const sendMessage = (text) => {
     const clean = text.trim();
     if (!clean) return;
 
-    const time = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+    const time = getCurrentTimeLabel();
     setMessages((prev) => [...prev, { id: `u-${Date.now()}`, sender: 'user', text: clean, time }]);
     setDraft('');
     setIsTyping(true);
 
     setTimeout(() => {
-      const replyTime = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+      const replyTime = getCurrentTimeLabel();
       setMessages((prev) => [
         ...prev,
         {
@@ -124,12 +114,24 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
         },
       ]);
       setIsTyping(false);
-    }, 450);
+    }, 420);
   };
 
   const handleSendForm = (e) => {
     e.preventDefault();
     sendMessage(draft);
+  };
+
+  const handleJumpToQuote = () => {
+    setIsOpen(false);
+    setTimeout(() => {
+      const contactEl = document.getElementById('contact');
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      }
+    }, 80);
   };
 
   return (
@@ -147,17 +149,17 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
         />
       )}
 
-      {/* Chat Window */}
+      {/* Direct Monochrome Chat Window (No Pre-Chat Form Gate) */}
       {isOpen && (
         <div
-          className="mb-0 md:mb-3 w-[calc(100vw-1.5rem)] sm:w-[380px] max-w-[390px] max-h-[82dvh] bg-white rounded-2xl shadow-[0_24px_60px_rgba(15,23,42,0.28)] border border-slate-200 overflow-hidden flex flex-col"
+          className="mb-0 md:mb-3 w-[calc(100vw-1.5rem)] sm:w-[380px] max-w-[390px] max-h-[82dvh] bg-white rounded-2xl shadow-[0_24px_60px_rgba(22,22,22,0.32)] border border-[#E5E5E5] overflow-hidden flex flex-col"
           role="dialog"
           aria-label="ปรึกษาทีมวิศวกร SahaiTech"
         >
           {/* Header */}
-          <div className="bg-[#161616] text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b border-white/[0.1]">
+          <div className="bg-[#161616] text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b border-white/[0.1] shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="relative w-8 h-8 rounded-md bg-white/[0.08] border border-white/[0.12] text-blue-400 flex items-center justify-center shrink-0">
+              <div className="relative w-8 h-8 rounded-md bg-white/[0.08] border border-white/[0.14] text-blue-400 flex items-center justify-center shrink-0">
                 <Headphones className="w-4 h-4" />
                 <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#161616]" />
               </div>
@@ -165,178 +167,116 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
                 <p className="font-semibold text-[13px] text-white leading-tight truncate">
                   ทีมวิศวกร SahaiTech
                 </p>
-                <p className="text-[11px] text-emerald-400 truncate">ออนไลน์ · ตอบกลับเบื้องต้นทันที</p>
+                <p className="text-[11px] text-emerald-400 truncate">
+                  ออนไลน์ · ตอบกลับเบื้องต้นทันที
+                </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              <a
-                href={BRAND_CONFIG.lineUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-7 px-2.5 rounded-md bg-[#06C755] hover:bg-[#05b34c] text-white text-[11px] font-semibold inline-flex items-center gap-1 transition-colors"
-              >
-                <span>LINE OA</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="ปิดหน้าต่างแชท"
-                className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-slate-300 hover:text-white hover:bg-white/[0.1] transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label="ปิดหน้าต่างแชท"
+              className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-[#B9B9B9] hover:text-white hover:bg-white/[0.1] transition-colors shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
 
-          {/* Step 1: Pre-chat Lead Capture Form */}
-          {!leadSubmitted ? (
-            <div className="p-5 bg-slate-50 space-y-4">
-              <div className="rounded-xl bg-white border border-slate-200 p-3.5 text-xs text-slate-600 leading-relaxed">
-                กรอกชื่อและช่องทางติดต่อเบื้องต้นเพื่อเริ่มสนทนากับทีมวิศวกร เพื่อให้ทีมงานสามารถจัดส่งสรุปขอบเขตและประเมินราคาให้ท่านได้อย่างต่อเนื่อง
-              </div>
+          {/* Direct Action Shortcut Strip: Quote Form + LINE OA */}
+          <div className="px-3.5 py-2 bg-white border-b border-[#EBEBEB] flex items-center justify-between gap-2 text-[11px] shrink-0">
+            <button
+              type="button"
+              onClick={handleJumpToQuote}
+              className="inline-flex items-center gap-1.5 text-[#161616] hover:text-[#2563EB] font-semibold transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#505050]" />
+              <span>ขอใบเสนอราคาฟรี</span>
+            </button>
+            <a
+              href={BRAND_CONFIG.lineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1 rounded-md bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold shrink-0 inline-flex items-center gap-1 transition-colors"
+            >
+              <span>คุยต่อใน LINE OA</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
 
-              <form onSubmit={handlePreChatSubmit} className="space-y-3">
-                <div>
-                  <label htmlFor="chat-lead-name" className="block text-xs font-semibold text-slate-800 mb-1">
-                    ชื่อ / ชื่อบริษัท <span className="text-rose-600">*</span>
-                  </label>
-                  <input
-                    id="chat-lead-name"
-                    type="text"
-                    required
-                    value={leadName}
-                    onChange={(e) => setLeadName(e.target.value)}
-                    placeholder="เช่น คุณธนพล / บจก. สหพัฒน์"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-xs text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="chat-lead-contact" className="block text-xs font-semibold text-slate-800 mb-1">
-                    เบอร์โทร หรือ LINE ID <span className="text-rose-600">*</span>
-                  </label>
-                  <input
-                    id="chat-lead-contact"
-                    type="text"
-                    required
-                    value={leadContact}
-                    onChange={(e) => setLeadContact(e.target.value)}
-                    placeholder="เช่น 089-xxx-xxxx หรือ @lineid"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-xs text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full min-h-[42px] sm:h-9 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
-                >
-                  เริ่มสนทนากับทีมวิศวกร
-                </button>
-              </form>
-
-              <div className="text-center pt-0.5">
-                <button
-                  type="button"
-                  onClick={handleStartQuickChat}
-                  className="text-[11px] text-slate-500 hover:text-blue-600 underline underline-offset-2"
-                >
-                  เริ่มสนทนาเบื้องต้นโดยยังไม่ระบุเบอร์โทร
-                </button>
-              </div>
-            </div>
-          ) : (
-            /* Step 2: Active Live Chat Room */
-            <div className="flex flex-col h-[390px] max-h-[68dvh] bg-slate-50">
-              {/* Visitor Info Strip + LINE Handoff */}
-              <div className="px-3.5 py-2 bg-white border-b border-slate-200 flex items-center justify-between gap-2 text-[11px]">
-                <span className="text-slate-600 truncate">
-                  ผู้ติดต่อ: <strong className="text-slate-950 font-semibold">{activeVisitorLabel}</strong>
-                </span>
-                <a
-                  href={BRAND_CONFIG.lineUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-700 hover:text-emerald-800 font-semibold shrink-0 inline-flex items-center gap-1"
-                >
-                  <span>คุยต่อใน LINE OA</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-
-              {/* Message Feed */}
-              <div className="flex-1 p-4 overflow-y-auto thin-scroll space-y-3 bg-slate-50">
-                {messages.map((msg) => {
-                  const isUser = msg.sender === 'user';
-                  return (
-                    <div
-                      key={msg.id}
-                      className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
-                    >
-                      <div
-                        className={`max-w-[84%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
-                          isUser
-                            ? 'bg-blue-600 text-white rounded-br-sm'
-                            : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-2xs'
-                        }`}
-                      >
-                        {msg.text}
-                      </div>
-                      <span className="text-[10px] font-mono text-slate-400 mt-1 px-1">
-                        {msg.time}
-                      </span>
-                    </div>
-                  );
-                })}
-
-                {isTyping && (
-                  <div className="flex items-start">
-                    <div className="px-3.5 py-2 rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-xs text-slate-500">
-                      กำลังพิมพ์คำตอบ...
-                    </div>
-                  </div>
-                )}
-                <div ref={messagesEndRef} />
-              </div>
-
-              {/* Quick Topic Chips */}
-              <div className="px-3 py-2 bg-white border-t border-slate-200 flex gap-1.5 overflow-x-auto thin-scroll">
-                {CHAT_QUICK_TOPICS.map((topic) => (
-                  <button
-                    key={topic}
-                    type="button"
-                    onClick={() => sendMessage(topic)}
-                    className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-200 text-[11px] font-medium transition-colors"
+          {/* Active Live Chat Body */}
+          <div className="flex flex-col h-[390px] max-h-[64dvh] bg-[#F5F5F5]">
+            {/* Message Feed */}
+            <div className="flex-1 p-4 overflow-y-auto thin-scroll space-y-3">
+              {messages.map((msg) => {
+                const isUser = msg.sender === 'user';
+                return (
+                  <div
+                    key={msg.id}
+                    className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                   >
-                    {topic}
-                  </button>
-                ))}
-              </div>
+                    <div
+                      className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
+                        isUser
+                          ? 'bg-[#161616] text-white rounded-br-sm'
+                          : 'bg-white border border-[#E5E5E5] text-[#161616] rounded-bl-sm shadow-[0_2px_8px_rgba(22,22,22,0.04)]'
+                      }`}
+                    >
+                      {msg.text}
+                    </div>
+                    <span className="text-[10px] font-mono text-[#878787] mt-1 px-1">
+                      {msg.time}
+                    </span>
+                  </div>
+                );
+              })}
 
-              {/* Input Form */}
-              <form
-                onSubmit={handleSendForm}
-                className="p-3 bg-white border-t border-slate-200 flex items-center gap-2"
-              >
-                <input
-                  type="text"
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  placeholder="พิมพ์คำถามที่ต้องการสอบถาม..."
-                  className="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-base sm:text-xs text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  disabled={!draft.trim()}
-                  aria-label="ส่งข้อความ"
-                  className="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center shrink-0 transition-colors"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                </button>
-              </form>
+              {isTyping && (
+                <div className="flex items-start">
+                  <div className="px-3.5 py-2 rounded-2xl rounded-bl-sm bg-white border border-[#E5E5E5] text-xs text-[#505050]">
+                    กำลังพิมพ์คำตอบ...
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
             </div>
-          )}
+
+            {/* Quick Topic Chips */}
+            <div className="px-3 py-2 bg-white border-t border-[#EBEBEB] flex gap-1.5 overflow-x-auto thin-scroll shrink-0">
+              {CHAT_QUICK_TOPICS.map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  onClick={() => sendMessage(topic)}
+                  className="shrink-0 px-2.5 py-1.5 rounded-md bg-[#F5F5F5] hover:bg-[#161616] text-[#161616] hover:text-white border border-[#E2E2E2] hover:border-[#161616] text-[11px] font-medium transition-colors"
+                >
+                  {topic}
+                </button>
+              ))}
+            </div>
+
+            {/* Input Form */}
+            <form
+              onSubmit={handleSendForm}
+              className="p-3 bg-white border-t border-[#EBEBEB] flex items-center gap-2 shrink-0"
+            >
+              <input
+                type="text"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                placeholder="พิมพ์คำถามที่ต้องการสอบถาม..."
+                className="flex-1 rounded-lg border border-[#D4D4D4] bg-[#F5F5F5] focus:bg-white px-3.5 py-2 text-base sm:text-xs text-[#161616] placeholder:text-[#878787] focus:border-[#161616] focus:outline-none transition-colors"
+              />
+              <button
+                type="submit"
+                disabled={!draft.trim()}
+                aria-label="ส่งข้อความ"
+                className="w-9 h-9 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-[#EBEBEB] disabled:text-[#878787] text-white flex items-center justify-center shrink-0 transition-colors"
+              >
+                <Send className="w-3.5 h-3.5" />
+              </button>
+            </form>
+          </div>
         </div>
       )}
 

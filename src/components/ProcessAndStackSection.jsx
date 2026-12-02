@@ -7,9 +7,11 @@ import {
   Code2,
   ArrowRight,
   Check,
+  Circle,
   FileCode2,
   Headphones,
   Calendar,
+  ArrowUpRight,
 } from 'lucide-react';
 import { WORK_PROCESS_STEPS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
@@ -37,9 +39,15 @@ const WHY_CHOOSE_ITEMS = [
   },
 ];
 
+const SPRINT_UPDATES = [
+  { num: '01', task: 'Database & Core API', status: 'done', tag: 'เสร็จแล้ว' },
+  { num: '02', task: 'Dashboard & LINE Alert', status: 'active', tag: 'พร้อมตรวจรับ' },
+  { num: '03', task: 'UAT & Go-Live Checklist', status: 'pending', tag: 'รอบถัดไป' },
+];
+
 function ProcessLaptopVisual() {
   return (
-    <div className="relative mx-auto max-w-[440px] lg:max-w-none lg:ml-auto lg:w-[92%] pt-2">
+    <div className="relative mx-auto max-w-[460px] lg:max-w-none lg:ml-auto lg:w-[92%] pt-2">
       <div className="relative">
         {/* Top Lid / Screen */}
         <div className="relative mx-auto w-[92%] rounded-t-[16px] sm:rounded-t-[18px] bg-[#0B0C0E] p-2 border-[2px] border-[#4A4A52] shadow-[0_28px_64px_rgba(0,0,0,0.55)]">
@@ -51,44 +59,93 @@ function ProcessLaptopVisual() {
             <span className="w-1 h-1 rounded-full bg-[#27272A]" />
           </div>
 
-          {/* Abstract Monochrome Sculptural Wallpaper Screen */}
-          <div className="relative aspect-[16/10] rounded-[9px] bg-[#141518] overflow-hidden">
-            <svg
-              viewBox="0 0 640 400"
-              className="w-full h-full object-cover"
-              preserveAspectRatio="xMidYMid slice"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="screenBg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#2A2B30" />
-                  <stop offset="55%" stopColor="#141518" />
-                  <stop offset="100%" stopColor="#090A0C" />
-                </linearGradient>
-                <linearGradient id="screenCurve1" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#F5F5F5" stopOpacity="0.9" />
-                  <stop offset="60%" stopColor="#A1A1AA" stopOpacity="0.38" />
-                  <stop offset="100%" stopColor="#18181B" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id="screenCurve2" x1="1" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#E4E4E7" stopOpacity="0.65" />
-                  <stop offset="100%" stopColor="#27272A" stopOpacity="0.1" />
-                </linearGradient>
-              </defs>
-              <rect width="640" height="400" fill="url(#screenBg)" />
-              <path
-                d="M-40 310 C120 120, 320 40, 680 120 L680 420 L-40 420 Z"
-                fill="#1D1E22"
-              />
-              <path
-                d="M120 -30 C230 140, 380 200, 660 80 L660 240 C420 320, 210 260, 40 420 L-30 420 Z"
-                fill="url(#screenCurve1)"
-              />
-              <path
-                d="M280 420 C340 240, 490 170, 660 210 L660 420 Z"
-                fill="url(#screenCurve2)"
-              />
-            </svg>
+          {/* Crisp Dark-Mode Weekly Sprint Update UI */}
+          <div className="relative rounded-[9px] bg-[#141518] overflow-hidden border border-white/[0.06] text-white">
+            {/* Screen Top Bar */}
+            <div className="px-3 sm:px-4 py-2 bg-[#1A1B1F] border-b border-white/[0.07] flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded bg-white/[0.1] border border-white/[0.14] inline-flex items-center justify-center font-mono text-[8px] sm:text-[9px] font-bold text-white shrink-0">
+                  ST
+                </span>
+                <span className="font-mono text-[10px] sm:text-[11px] font-semibold text-white truncate">
+                  Weekly Sprint #03
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/25 font-mono text-[9px] sm:text-[10px] font-medium text-emerald-300 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                Staging Ready
+              </span>
+            </div>
+
+            {/* Sprint Progress Body */}
+            <div className="p-3 sm:p-4 sm:pl-7 space-y-2.5 sm:space-y-3 pb-12 sm:pb-4">
+              {/* Progress Bar Header */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
+                  <span className="text-[#B9B9B9] font-medium">อัปเดตงานรอบสัปดาห์ที่ 3</span>
+                  <span className="font-mono font-bold text-white">75%</span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-white/[0.1] overflow-hidden">
+                  <div className="h-full w-3/4 rounded-full bg-white" />
+                </div>
+              </div>
+
+              {/* 3 Sprint Deliverable Rows */}
+              <div className="space-y-1.5">
+                {SPRINT_UPDATES.map((item) => {
+                  const isDone = item.status === 'done';
+                  const isActive = item.status === 'active';
+                  return (
+                    <div
+                      key={item.num}
+                      className={`px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg flex items-center justify-between gap-2 text-[10px] sm:text-[11px] border ${
+                        isActive
+                          ? 'bg-white/[0.1] border-white/[0.18] text-white'
+                          : isDone
+                          ? 'bg-white/[0.04] border-white/[0.06] text-[#E5E5E5]'
+                          : 'bg-white/[0.02] border-white/[0.04] text-[#737373]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        {isDone ? (
+                          <Check className="w-3 h-3 text-emerald-400 shrink-0" />
+                        ) : isActive ? (
+                          <Circle className="w-3 h-3 text-blue-400 fill-blue-400/30 shrink-0" />
+                        ) : (
+                          <Circle className="w-3 h-3 text-white/25 shrink-0" />
+                        )}
+                        <span className="font-mono text-[9px] sm:text-[10px] text-white/45 shrink-0">
+                          {item.num}
+                        </span>
+                        <span className="truncate font-medium">{item.task}</span>
+                      </div>
+                      <span
+                        className={`text-[9px] sm:text-[10px] font-medium shrink-0 ${
+                          isDone
+                            ? 'text-emerald-400'
+                            : isActive
+                            ? 'text-blue-300'
+                            : 'text-[#666666]'
+                        }`}
+                      >
+                        {item.tag}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Staging Preview Strip */}
+              <div className="pt-1 flex items-center justify-end sm:justify-between gap-2 border-t border-white/[0.07] text-[9px] sm:text-[10px]">
+                <span className="hidden sm:inline font-mono text-[#878787] truncate">
+                  staging.sahaitech.com/sprint-03
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/[0.08] border border-white/[0.12] text-white font-medium shrink-0">
+                  <span>ลิงก์ตรวจงานจริง</span>
+                  <ArrowUpRight className="w-2.5 h-2.5 text-blue-400" />
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -100,7 +157,7 @@ function ProcessLaptopVisual() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-1.5 rounded-b-md bg-[#9CA3AF]/75" />
         </div>
 
-        {/* Floating White Status Pill (Bottom-Left on Mobile so Laptop Screen Stays Clear) */}
+        {/* Floating White Status Pill (Bottom-Left on Mobile, Mid-Left Overlap on Desktop) */}
         <div className="absolute left-2 bottom-4 sm:bottom-auto sm:-left-6 sm:top-1/2 sm:-translate-y-1/2 z-20 rounded-xl bg-white/95 backdrop-blur-md border border-white shadow-[0_18px_40px_rgba(0,0,0,0.38)] px-3 py-2 sm:px-4 sm:py-3 flex items-center gap-2.5 sm:gap-3">
           <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#161616] text-white flex items-center justify-center shrink-0">
             <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
