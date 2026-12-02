@@ -7,7 +7,6 @@ import {
   Clock,
   ArrowRight,
   Star,
-  Send,
 } from 'lucide-react';
 import { SERVICE_PACKAGES } from '../data/portfolioData';
 import { Reveal } from './Reveal';
@@ -178,33 +177,6 @@ export function ServicesSection({ onSelectPackage, onApplyEstimate }) {
             <ProjectEstimator onApplyEstimate={onApplyEstimate} />
           </Reveal>
         )}
-
-        {/* Bottom Full-Width Dark Enterprise Callout Bar */}
-        <Reveal delay={120}>
-          <div className="mt-8 sm:mt-10 px-6 sm:px-8 py-5 sm:py-6 rounded-2xl bg-[#161616] border border-white/[0.12] shadow-[0_16px_40px_rgba(22,22,22,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#3B82F6] flex items-center justify-center shrink-0">
-              <Send className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
-                ต้องการเชื่อมระบบ ERP เดิม หรือพัฒนาระดับองค์กร?
-              </h3>
-              <p className="text-xs sm:text-sm text-[#B9B9B9] mt-0.5 leading-relaxed">
-                เราสามารถวางสถาปัตยกรรมและแบ่งเฟสพัฒนาแยกตามโมดูลเพื่อให้คุ้มงบที่สุด
-              </p>
-            </div>
-          </div>
-
-          <a
-            href="#contact"
-            className="w-full sm:w-auto min-h-[46px] sm:h-11 px-6 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs sm:text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors shrink-0 focus-ring"
-          >
-            <span>คุยกับทีมวิศวกร</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

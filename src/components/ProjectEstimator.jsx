@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Calculator, Check, ArrowRight, RotateCcw, Clock } from 'lucide-react';
+import { Calculator, Check, ArrowRight, RotateCcw, Clock, ChevronDown } from 'lucide-react';
 import { ESTIMATOR_SYSTEM_TYPES, ESTIMATOR_ADDONS } from '../data/portfolioData';
 
 function mapEstimatedBudgetOption(minPrice, maxPrice) {
@@ -13,6 +13,7 @@ function mapEstimatedBudgetOption(minPrice, maxPrice) {
 export function ProjectEstimator({ onApplyEstimate }) {
   const [selectedTypeId, setSelectedTypeId] = useState(ESTIMATOR_SYSTEM_TYPES[1].id);
   const [selectedAddons, setSelectedAddons] = useState(['line-oa']);
+  const [mobileExpanded, setMobileExpanded] = useState(false);
 
   const toggleAddon = (addonId) => {
     setSelectedAddons((prev) =>
@@ -70,43 +71,88 @@ export function ProjectEstimator({ onApplyEstimate }) {
 
   return (
     <div className="mt-10 sm:mt-12 rounded-2xl bg-[#161616] text-white border border-white/[0.12] shadow-[0_20px_50px_rgba(22,22,22,0.14)] overflow-hidden">
-      {/* Header Bar */}
-      <div className="px-5 sm:px-8 py-4 sm:py-5 border-b border-white/[0.1] flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#2563EB]/20 border border-[#3B82F6]/35 text-blue-400 flex items-center justify-center shrink-0">
+      {/* Header Bar (Collapsible Trigger on Mobile/Tablet, Always Open on Desktop lg+) */}
+      <div
+        className={`px-5 sm:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3 ${
+          mobileExpanded ? 'border-b border-white/[0.1]' : 'lg:border-b lg:border-white/[0.1]'
+        }`}
+      >
+        <div className="flex items-center gap-3 min-w-0 flex-1">
+          <div className="w-10 h-10 rounded-lg bg-[#2563EB]/20 border border-[#3B82F6]/35 text-blue-400 flex items-center justify-center shrink-0">
             <Calculator className="w-4 h-4" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
               คำนวณงบประมาณและระยะเวลาเบื้องต้นใน 15 วินาที
             </h3>
-            <p className="text-xs text-[#A3A3A3]">
-              เลือกประเภทระบบและฟีเจอร์ที่ต้องการ เพื่อดูช่วงงบประมาณและส่งต่อเข้าฟอร์มขอราคาได้ทันที
+            <p className="text-xs text-[#A3A3A3] mt-0.5">
+              <span className="hidden lg:inline">
+                เลือกประเภทระบบและฟีเจอร์ที่ต้องการ เพื่อดูช่วงงบประมาณและส่งต่อเข้าฟอร์มขอราคาได้ทันที
+              </span>
+              <span className="lg:hidden">
+                ช่วงงบเบื้องต้น:{' '}
+                <strong className="font-mono text-white">
+                  ฿{estimate.minPrice.toLocaleString()}–฿{estimate.maxPrice.toLocaleString()}
+                </strong>{' '}
+                · {estimate.minWeeks}–{estimate.maxWeeks} สัปดาห์
+              </span>
             </p>
           </div>
         </div>
 
-        {selectedAddons.length > 0 && (
+        <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+          {selectedAddons.length > 0 && (
+            <button
+              type="button"
+              onClick={handleReset}
+              className="hidden lg:inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] hover:text-white transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>ล้างตัวเลือกเสริม</span>
+            </button>
+          )}
+
           <button
             type="button"
-            onClick={handleReset}
-            className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] hover:text-white transition-colors"
+            onClick={() => setMobileExpanded((prev) => !prev)}
+            aria-expanded={mobileExpanded}
+            className="lg:hidden w-full sm:w-auto min-h-[42px] px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus-ring"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>ล้างตัวเลือกเสริม</span>
+            <span>{mobileExpanded ? 'ซ่อนเครื่องคำนวณ' : 'เปิดคำนวณงบประมาณ'}</span>
+            <ChevronDown
+              className={`w-4 h-4 transition-transform duration-200 ${
+                mobileExpanded ? 'rotate-180' : ''
+              }`}
+            />
           </button>
-        )}
+        </div>
       </div>
 
-      {/* Main 12-Col Split: Selectors Left (7) + Instant Result Right (5) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.1]">
+      {/* Main 12-Col Split: Always Visible on lg+, Expandable on Mobile/Tablet */}
+      <div
+        className={`${
+          mobileExpanded ? 'grid' : 'hidden lg:grid'
+        } grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.1]`}
+      >
         {/* Left Controls */}
         <div className="lg:col-span-7 p-5 sm:p-8 space-y-6">
           {/* Step 1: System Type */}
           <div className="space-y-3">
-            <p className="font-mono text-[11px] font-medium text-blue-400 tracking-[0.04em]">
-              STEP 01 · เลือกประเภทระบบหลัก
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-mono text-[11px] font-medium text-blue-400 tracking-[0.04em]">
+                STEP 01 · เลือกประเภทระบบหลัก
+              </p>
+              {selectedAddons.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="lg:hidden inline-flex items-center gap-1 text-[11px] text-[#A3A3A3] hover:text-white"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>ล้างตัวเลือกเสริม</span>
+                </button>
+              )}
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {ESTIMATOR_SYSTEM_TYPES.map((type) => {
                 const active = type.id === selectedTypeId;

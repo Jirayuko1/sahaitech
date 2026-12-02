@@ -8,8 +8,9 @@ export const BRAND_CONFIG = {
   tagline: 'Custom Software & Automation Studio',
   domain: 'sahaitech.com',
   email: 'contact@sahaitech.com',
-  phone: '02-096-4418',
-  mobile: '089-412-8890',
+  // เบอร์โทรศัพท์จำลอง — เปลี่ยนเป็นเบอร์จริงของบริษัทได้ที่นี่
+  phone: '02-000-0000',
+  mobile: '080-000-0000',
   lineId: '@sahaitech',
   lineUrl: 'https://line.me/R/ti/p/@sahaitech',
   // หากมีรูป QR Code ของ LINE OA จริง ให้วางไฟล์ที่ public/images/line-qr.png แล้วใส่ '/images/line-qr.png'

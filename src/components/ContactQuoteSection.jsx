@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Lock,
   Mail,
+  Phone,
 } from 'lucide-react';
 import { BRAND_CONFIG, SERVICE_PACKAGES, BUDGET_OPTIONS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
@@ -260,6 +261,41 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   )}
                 </button>
               </div>
+            </div>
+
+            {/* Direct Phone Consultation Strip */}
+            <div className="rounded-xl bg-[#1D1D1D] border border-white/[0.12] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-[#262626] border border-white/[0.12] text-white flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-white">โทรปรึกษาทีมงานโดยตรง</p>
+                  <p className="font-mono text-xs text-[#B9B9B9] mt-0.5 flex flex-wrap items-center gap-1.5">
+                    <a
+                      href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+                      className="text-white hover:underline"
+                    >
+                      {BRAND_CONFIG.mobile}
+                    </a>
+                    <span className="text-white/25">/</span>
+                    <a
+                      href={`tel:${BRAND_CONFIG.phone.replace(/[^0-9+]/g, '')}`}
+                      className="hover:text-white hover:underline"
+                    >
+                      {BRAND_CONFIG.phone}
+                    </a>
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+                className="min-h-[40px] px-4 rounded-lg bg-transparent hover:bg-white border border-white/25 hover:border-white text-white hover:text-[#161616] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors shrink-0 focus-ring"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                <span>โทรออกทันที</span>
+              </a>
             </div>
           </div>
 
