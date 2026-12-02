@@ -16,6 +16,7 @@ import {
   X,
   Lock,
 } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 const PORTAL_HIGHLIGHTS = [
   {
@@ -226,7 +227,8 @@ export function ClientPortalShowcase({ onOpenPortal }) {
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top 2-Column Editorial Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left 5 Columns: Crisp Concise Copy + Pill CTAs */}
           <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             <div className="inline-flex items-center gap-3 font-mono text-xs font-medium text-[#505050]">
@@ -278,29 +280,29 @@ export function ClientPortalShowcase({ onOpenPortal }) {
           <div className="lg:col-span-7">
             <PortalLaptopMockup onOpenPortal={onOpenPortal} />
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         {/* Bottom Row: 3 Crisp White Feature Cards */}
         <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          {PORTAL_HIGHLIGHTS.map((item) => {
+          {PORTAL_HIGHLIGHTS.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div
-                key={item.title}
-                className="rounded-2xl bg-white/95 backdrop-blur-sm border border-[#E5E5E5] px-5 py-5 flex items-center gap-4 shadow-[0_8px_24px_rgba(22,22,22,0.06)]"
-              >
-                <div className="w-11 h-11 rounded-xl bg-[#F5F5F5] border border-[#EBEBEB] text-[#161616] flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5" />
+              <Reveal key={item.title} delay={idx * 80}>
+                <div className="h-full rounded-2xl bg-white/95 backdrop-blur-sm border border-[#E5E5E5] px-5 py-5 flex items-center gap-4 shadow-[0_8px_24px_rgba(22,22,22,0.06)]">
+                  <div className="w-11 h-11 rounded-xl bg-[#F5F5F5] border border-[#EBEBEB] text-[#161616] flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-[15px] font-bold text-[#161616] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#666666] leading-relaxed mt-0.5">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm sm:text-[15px] font-bold text-[#161616] leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-[#666666] leading-relaxed mt-0.5">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>

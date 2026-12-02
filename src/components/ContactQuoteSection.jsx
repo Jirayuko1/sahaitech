@@ -11,8 +11,37 @@ import {
   X,
   CheckCircle2,
   Lock,
+  Mail,
 } from 'lucide-react';
 import { BRAND_CONFIG, SERVICE_PACKAGES, BUDGET_OPTIONS } from '../data/portfolioData';
+import { Reveal } from './Reveal';
+
+const QUICK_BRIEF_TEMPLATES = [
+  {
+    label: 'ระบบสต็อก / POS',
+    systemType: 'ระบบจัดการหลังบ้าน / Web Application',
+    budget: '35,000 – 50,000 บาท',
+    text: 'ต้องการพัฒนาระบบจัดการสต็อกสินค้าและรับออเดอร์ เชื่อมแจ้งเตือนผ่าน LINE OA และสรุปรายงานยอดขาย',
+  },
+  {
+    label: 'ระบบจองคิวเชื่อม LINE',
+    systemType: 'ระบบจัดการหลังบ้าน / Web Application',
+    budget: '35,000 – 50,000 บาท',
+    text: 'ต้องการระบบจองคิวนัดหมายออนไลน์ผ่าน LINE พร้อมแจ้งเตือนลูกค้าอัตโนมัติก่อนถึงเวลานัด',
+  },
+  {
+    label: 'แอปมือถือ / ตู้ Kiosk',
+    systemType: 'แอปพลิเคชันมือถือ & ระบบเชื่อมต่อฮาร์ดแวร์',
+    budget: '50,000 – 150,000 บาท',
+    text: 'ต้องการพัฒนาแอปพลิเคชันมือถือ (iOS/Android) หรือระบบหน้าจอ Kiosk เชื่อมต่ออุปกรณ์หน้างาน',
+  },
+  {
+    label: 'เว็บไซต์บริษัท / ยิงแอด',
+    systemType: 'เว็บไซต์ธุรกิจ / Landing Page',
+    budget: '15,000 – 35,000 บาท',
+    text: 'ต้องการพัฒนาเว็บไซต์ธุรกิจ / Landing Page โหลดไว รองรับมือถือ และพร้อมติดตั้งเครื่องมือวัดผลโฆษณา',
+  },
+];
 
 export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
   const [fullName, setFullName] = useState('');
@@ -103,6 +132,18 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     ? `https://line.me/R/oaMessage/${BRAND_CONFIG.lineId}/?${encodeURIComponent(submittedSummary.rawText)}`
     : BRAND_CONFIG.lineUrl;
 
+  const emailShareUrl = submittedSummary
+    ? `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(
+        `ขอใบเสนอราคาโปรเจกต์ — ${submittedSummary.fullName}`
+      )}&body=${encodeURIComponent(submittedSummary.rawText)}`
+    : `mailto:${BRAND_CONFIG.email}`;
+
+  const handleApplyQuickBrief = (tpl) => {
+    setSystemType(tpl.systemType);
+    setBudget(tpl.budget);
+    setDetails(tpl.text);
+  };
+
   // Dark obsidian input field (text-base on mobile prevents iOS Safari auto-zoom)
   const inputClass =
     'w-full rounded-lg border border-white/[0.15] bg-[#252525] px-4 py-3 text-base sm:text-sm text-white placeholder:text-[#878787] focus:border-white/50 focus:bg-[#2A2A2A] focus:outline-none transition-colors';
@@ -128,7 +169,8 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left 5-Col Monochrome Info + Direct LINE Card */}
           <div className="order-2 lg:order-1 lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <div className="hidden lg:block space-y-4">
@@ -308,9 +350,34 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 </div>
 
                 <div>
-                  <label htmlFor="quote-details" className="block text-xs font-semibold text-white/90 mb-1.5">
-                    รายละเอียดโปรเจกต์
-                  </label>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <label htmlFor="quote-details" className="block text-xs font-semibold text-white/90">
+                      รายละเอียดโปรเจกต์
+                    </label>
+                    <span className="text-[11px] text-[#878787]">เลือกโจทย์ด่วนได้ทันที</span>
+                  </div>
+
+                  {/* Mobile-Friendly Quick-Fill Project Chips */}
+                  <div className="flex flex-wrap gap-1.5 mb-2.5">
+                    {QUICK_BRIEF_TEMPLATES.map((tpl) => {
+                      const active = details === tpl.text;
+                      return (
+                        <button
+                          key={tpl.label}
+                          type="button"
+                          onClick={() => handleApplyQuickBrief(tpl)}
+                          className={`px-2.5 py-1.5 rounded-md text-[11px] font-medium border transition-colors ${
+                            active
+                              ? 'bg-white border-white text-[#161616]'
+                              : 'bg-[#252525] border-white/[0.12] text-[#D4D4D4] hover:border-white/40 hover:text-white'
+                          }`}
+                        >
+                          + {tpl.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
                   <textarea
                     id="quote-details"
                     rows={4}
@@ -336,7 +403,8 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
               </form>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
 
       {/* Submission Summary Modal */}
@@ -409,6 +477,14 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
+
+              <a
+                href={emailShareUrl}
+                className="w-full min-h-[42px] px-4 rounded-md bg-[#F5F5F5] hover:bg-[#EBEBEB] border border-[#E2E2E2] text-[#161616] text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#505050]" />
+                <span>หรือส่งข้อมูลทางอีเมล ({BRAND_CONFIG.email})</span>
+              </a>
             </div>
           </div>
         </div>

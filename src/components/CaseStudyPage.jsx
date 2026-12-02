@@ -46,10 +46,20 @@ function RelatedProjectCard({ rel, onSelectStudy }) {
       <p className="text-xs sm:text-sm text-[#B9B9B9] mt-2 line-clamp-2">
         {rel.shortSummary}
       </p>
-      <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-white">
-        <span>ดูรายละเอียดโปรเจกต์</span>
-        <ArrowUpRight className="w-3.5 h-3.5" />
-      </span>
+      <div className="mt-3.5 pt-3 border-t border-white/[0.1] flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {rel.metrics?.map((m) => (
+            <span key={m.label} className="inline-flex items-baseline gap-1.5">
+              <strong className="font-mono text-xs sm:text-sm font-bold text-white">{m.value}</strong>
+              <span className="text-[11px] text-[#878787]">{m.label}</span>
+            </span>
+          ))}
+        </div>
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-blue-400">
+          <span>ดูรายละเอียด</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </span>
+      </div>
     </button>
   );
 }

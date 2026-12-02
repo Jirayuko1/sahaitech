@@ -47,6 +47,23 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  // Update browser tab title dynamically per route
+  useEffect(() => {
+    if (routeIsTrack) {
+      document.title = 'Client Portal — ระบบติดตามความคืบหน้าโครงการ | SahaiTech';
+      return;
+    }
+    if (activeWorkSlug) {
+      const matched = CASE_STUDIES.find((c) => c.id === activeWorkSlug);
+      if (matched) {
+        document.title = `${matched.title} — ผลงาน SahaiTech`;
+        return;
+      }
+    }
+    document.title =
+      'SahaiTech — รับพัฒนาเว็บไซต์ แอปพลิเคชัน และระบบซอฟต์แวร์ตามสั่งสำหรับธุรกิจ';
+  }, [routeIsTrack, activeWorkSlug]);
+
   useEffect(() => {
     const hasModal =
       (!routeIsTrack && portalModalOpen) ||

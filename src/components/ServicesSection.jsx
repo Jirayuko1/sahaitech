@@ -10,6 +10,7 @@ import {
   Send,
 } from 'lucide-react';
 import { SERVICE_PACKAGES } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 const ICON_MAP = {
   Globe,
@@ -25,23 +26,25 @@ export function ServicesSection({ onSelectPackage }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Editorial Header matching Reference Structure */}
-        <div className="max-w-2xl mx-auto text-center space-y-3.5 mb-10 sm:mb-14 lg:mb-16">
-          <div className="inline-flex items-center justify-center gap-3 text-[11px] sm:text-xs font-mono font-medium tracking-[0.14em] text-[#878787] uppercase">
-            <span aria-hidden="true" className="w-8 sm:w-12 h-px bg-[#D4D4D4]" />
-            <span>01 / PACKAGE &amp; PRICING</span>
-            <span aria-hidden="true" className="w-8 sm:w-12 h-px bg-[#D4D4D4]" />
+        <Reveal>
+          <div className="max-w-2xl mx-auto text-center space-y-3.5 mb-10 sm:mb-14 lg:mb-16">
+            <div className="inline-flex items-center justify-center gap-3 text-[11px] sm:text-xs font-mono font-medium tracking-[0.14em] text-[#878787] uppercase">
+              <span aria-hidden="true" className="w-8 sm:w-12 h-px bg-[#D4D4D4]" />
+              <span>01 / PACKAGE &amp; PRICING</span>
+              <span aria-hidden="true" className="w-8 sm:w-12 h-px bg-[#D4D4D4]" />
+            </div>
+
+            <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[44px] font-bold tracking-[-0.02em] leading-[1.2] text-[#161616]">
+              บริการพัฒนาและ
+              <br />
+              ราคาเริ่มต้นที่<span className="text-[#2563EB]">ชัดเจน</span>
+            </h2>
+
+            <p className="text-[#505050] text-sm sm:text-[15px] leading-[1.7] max-w-xl mx-auto">
+              กำหนดงบประมาณตามขอบเขตงานจริง ไม่มีค่าแอบแฝงรายเดือน เลือกแพ็กเกจที่ตรงกับขนาดธุรกิจเพื่อประเมินราคาเบื้องต้นได้ทันที
+            </p>
           </div>
-
-          <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[44px] font-bold tracking-[-0.02em] leading-[1.2] text-[#161616]">
-            บริการพัฒนาและ
-            <br />
-            ราคาเริ่มต้นที่<span className="text-[#2563EB]">ชัดเจน</span>
-          </h2>
-
-          <p className="text-[#505050] text-sm sm:text-[15px] leading-[1.7] max-w-xl mx-auto">
-            กำหนดงบประมาณตามขอบเขตงานจริง ไม่มีค่าแอบแฝงรายเดือน เลือกแพ็กเกจที่ตรงกับขนาดธุรกิจเพื่อประเมินราคาเบื้องต้นได้ทันที
-          </p>
-        </div>
+        </Reveal>
 
         {/* Mobile Quick Price Jump Strip */}
         <div className="flex lg:hidden gap-2 overflow-x-auto thin-scroll pb-6 -mx-4 px-4">
@@ -65,20 +68,20 @@ export function ServicesSection({ onSelectPackage }) {
 
         {/* 3 Dark Obsidian Pricing Cards on Crisp White Background */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-6 items-stretch pt-4">
-          {SERVICE_PACKAGES.map((pkg) => {
+          {SERVICE_PACKAGES.map((pkg, idx) => {
             const Icon = ICON_MAP[pkg.iconName] || Layers;
             const isPopular = pkg.popular;
 
             return (
-              <div
-                id={`pkg-${pkg.id}`}
-                key={pkg.id}
-                className={`relative rounded-2xl p-6 sm:p-8 flex flex-col justify-between scroll-mt-24 bg-[#161616] text-white transition-all duration-200 ${
-                  isPopular
-                    ? 'border-2 border-[#2563EB] shadow-[0_24px_60px_rgba(37,99,235,0.22)] lg:-translate-y-2'
-                    : 'border border-white/[0.12] hover:border-white/25 shadow-[0_18px_45px_rgba(22,22,22,0.14)]'
-                }`}
-              >
+              <Reveal key={pkg.id} delay={idx * 90} className="flex">
+                <div
+                  id={`pkg-${pkg.id}`}
+                  className={`relative w-full rounded-2xl p-6 sm:p-8 flex flex-col justify-between scroll-mt-24 bg-[#161616] text-white transition-all duration-200 ${
+                    isPopular
+                      ? 'border-2 border-[#2563EB] shadow-[0_24px_60px_rgba(37,99,235,0.22)] lg:-translate-y-2'
+                      : 'border border-white/[0.12] hover:border-white/25 shadow-[0_18px_45px_rgba(22,22,22,0.14)]'
+                  }`}
+                >
                 {/* Floating Top-Center Pill Badge for Popular Card */}
                 {isPopular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
@@ -162,13 +165,15 @@ export function ServicesSection({ onSelectPackage }) {
                   <span>เลือกแพ็กเกจนี้</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-              </div>
+                </div>
+              </Reveal>
             );
           })}
         </div>
 
         {/* Bottom Full-Width Dark Enterprise Callout Bar */}
-        <div className="mt-8 sm:mt-10 px-6 sm:px-8 py-5 sm:py-6 rounded-2xl bg-[#161616] border border-white/[0.12] shadow-[0_16px_40px_rgba(22,22,22,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <Reveal delay={120}>
+          <div className="mt-8 sm:mt-10 px-6 sm:px-8 py-5 sm:py-6 rounded-2xl bg-[#161616] border border-white/[0.12] shadow-[0_16px_40px_rgba(22,22,22,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="flex items-start sm:items-center gap-4">
             <div className="w-11 h-11 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#3B82F6] flex items-center justify-center shrink-0">
               <Send className="w-5 h-5" />
@@ -190,7 +195,8 @@ export function ServicesSection({ onSelectPackage }) {
             <span>คุยกับทีมวิศวกร</span>
             <ArrowRight className="w-4 h-4" />
           </a>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

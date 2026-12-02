@@ -12,6 +12,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import { WORK_PROCESS_STEPS } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 const STEP_ICONS = [MessageSquare, LayoutTemplate, Code2, ShieldCheck];
 
@@ -128,7 +129,8 @@ export function ProcessAndStackSection() {
       <div className="pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
           {/* Row 1: Editorial Header Left + Sleek Laptop Visual Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.15] font-mono text-[11px] font-medium text-[#D4D4D4] tracking-[0.06em]">
@@ -152,7 +154,8 @@ export function ProcessAndStackSection() {
             <div className="lg:col-span-6">
               <ProcessLaptopVisual />
             </div>
-          </div>
+            </div>
+          </Reveal>
 
           {/* Row 2: 4 Crisp White Cards with Connected Black Circles 01-04 */}
           <div className="relative pt-5">
@@ -167,37 +170,36 @@ export function ProcessAndStackSection() {
                 const Icon = STEP_ICONS[index] || ShieldCheck;
 
                 return (
-                  <div
-                    key={item.step}
-                    className="relative bg-white text-[#161616] rounded-2xl border border-white/15 shadow-[0_20px_48px_rgba(0,0,0,0.35)] pt-10 pb-6 px-5 sm:px-6 text-center flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
-                  >
-                    {/* Solid Black Circle Number with Crisp White Rim */}
-                    <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#161616] text-white font-mono text-sm font-bold flex items-center justify-center border-2 border-white shadow-[0_6px_18px_rgba(0,0,0,0.45)]">
-                      {item.step}
-                    </div>
-
-                    <div>
-                      <div className="w-13 h-13 rounded-2xl bg-[#F3F4F6] border border-[#E5E7EB] text-[#161616] flex items-center justify-center mx-auto mb-5">
-                        <Icon className="w-6 h-6 stroke-[1.75]" />
+                  <Reveal key={item.step} delay={index * 75} className="flex">
+                    <div className="relative w-full bg-white text-[#161616] rounded-2xl border border-white/15 shadow-[0_20px_48px_rgba(0,0,0,0.35)] pt-10 pb-6 px-5 sm:px-6 text-center flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
+                      {/* Solid Black Circle Number with Crisp White Rim */}
+                      <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#161616] text-white font-mono text-sm font-bold flex items-center justify-center border-2 border-white shadow-[0_6px_18px_rgba(0,0,0,0.45)]">
+                        {item.step}
                       </div>
 
-                      <h3 className="text-[16px] sm:text-[17px] font-bold text-[#161616] leading-snug">
-                        {item.title}
-                      </h3>
+                      <div>
+                        <div className="w-13 h-13 rounded-2xl bg-[#F3F4F6] border border-[#E5E7EB] text-[#161616] flex items-center justify-center mx-auto mb-5">
+                          <Icon className="w-6 h-6 stroke-[1.75]" />
+                        </div>
 
-                      <p className="text-[13px] text-[#505050] leading-[1.68] mt-2.5">
-                        {item.description}
-                      </p>
-                    </div>
+                        <h3 className="text-[16px] sm:text-[17px] font-bold text-[#161616] leading-snug">
+                          {item.title}
+                        </h3>
 
-                    {/* Full Un-Truncated Dark Deliverable Pill */}
-                    <div className="mt-6 pt-1">
-                      <div className="w-full rounded-xl bg-[#161616] text-white px-3 py-2.5 text-[11px] font-medium inline-flex items-center justify-center gap-1.5 leading-snug">
-                        <FileCheck2 className="w-3.5 h-3.5 text-white/80 shrink-0" />
-                        <span>ส่งมอบ: {item.deliverable}</span>
+                        <p className="text-[13px] text-[#505050] leading-[1.68] mt-2.5">
+                          {item.description}
+                        </p>
+                      </div>
+
+                      {/* Full Un-Truncated Dark Deliverable Pill */}
+                      <div className="mt-6 pt-1">
+                        <div className="w-full rounded-xl bg-[#161616] text-white px-3 py-2.5 text-[11px] font-medium inline-flex items-center justify-center gap-1.5 leading-snug">
+                          <FileCheck2 className="w-3.5 h-3.5 text-white/80 shrink-0" />
+                          <span>ส่งมอบ: {item.deliverable}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </Reveal>
                 );
               })}
             </div>

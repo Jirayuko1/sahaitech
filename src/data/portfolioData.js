@@ -6,8 +6,8 @@
 export const BRAND_CONFIG = {
   name: 'SahaiTech',
   tagline: 'Custom Software & Automation Studio',
-  domain: 'sahaitech.co.th',
-  email: 'contact@sahaitech.co.th',
+  domain: 'sahaitech.com',
+  email: 'contact@sahaitech.com',
   phone: '02-096-4418',
   mobile: '089-412-8890',
   lineId: '@sahaitech',
@@ -500,11 +500,6 @@ export const CASE_STUDIES = [
   },
 ];
 
-export const CLIENT_PORTAL_SHOWCASE_MEDIA = {
-  image: '/images/client-portal-preview.jpg',
-  imageAlt: 'ตัวอย่างหน้าจอระบบติดตามงานลูกค้า SahaiTech Client Portal แสดงความคืบหน้า 75% และไทม์ไลน์ 4 เฟส',
-};
-
 export const CLIENT_PORTAL_PROJECTS = {
   'SHT-2026': {
     projectId: 'SHT-2026',
@@ -762,6 +757,6 @@ export const PRIVACY_POLICY_SECTIONS = [
   },
   {
     heading: '4. สิทธิของเจ้าของข้อมูลส่วนบุคคล (PDPA)',
-    body: 'ท่านสามารถขอเข้าถึง แก้ไข หรือขอให้ลบข้อมูลการติดต่อของท่านออกจากระบบได้ตลอดเวลา โดยแจ้งผ่านอีเมล contact@sahaitech.co.th หรือ LINE Official Account: @sahaitech',
+    body: 'ท่านสามารถขอเข้าถึง แก้ไข หรือขอให้ลบข้อมูลการติดต่อของท่านออกจากระบบได้ตลอดเวลา โดยแจ้งผ่านอีเมล contact@sahaitech.com หรือ LINE Official Account: @sahaitech',
   },
 ];

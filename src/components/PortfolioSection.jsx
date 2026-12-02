@@ -2,58 +2,76 @@ import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { CASE_STUDIES, CASE_STUDY_FILTERS } from '../data/portfolioData';
 import { ProjectCardMedia } from './ProjectCardMedia';
+import { Reveal } from './Reveal';
 
-function ProjectCard({ study, onOpenCaseStudy }) {
+function ProjectCard({ study, onOpenCaseStudy, delay = 0 }) {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <article className="group">
-      <button
-        type="button"
-        onClick={() => onOpenCaseStudy(study)}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setHovered(true)}
-        onBlur={() => setHovered(false)}
-        aria-label={`เปิดดูรายละเอียดโปรเจกต์ ${study.title}`}
-        className="block w-full text-left focus-ring rounded-lg"
-      >
-        <ProjectCardMedia
-          image={study.image}
-          imageAlt={study.imageAlt}
-          previewVideo={study.previewVideo}
-          isHovered={hovered}
-        />
+    <Reveal delay={delay}>
+      <article className="group">
+        <button
+          type="button"
+          onClick={() => onOpenCaseStudy(study)}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocus={() => setHovered(true)}
+          onBlur={() => setHovered(false)}
+          aria-label={`เปิดดูรายละเอียดโปรเจกต์ ${study.title}`}
+          className="block w-full text-left focus-ring rounded-lg"
+        >
+          <ProjectCardMedia
+            image={study.image}
+            imageAlt={study.imageAlt}
+            previewVideo={study.previewVideo}
+            isHovered={hovered}
+          />
 
-        {/* Single Crisp Meta Row (Wraps Cleanly on Small 360px Screens) */}
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mt-4 sm:mt-5 mb-2.5 sm:mb-3">
-          <span className="font-mono text-[11px] sm:text-xs font-medium text-white tracking-[0.04em]">
-            {study.code}
-            <span className="text-white/30 mx-2">·</span>
-            <span className="text-[#B9B9B9]">{study.clientLabel}</span>
-          </span>
-          <span className="font-mono text-[10px] sm:text-[11px] font-medium text-[#878787] uppercase tracking-[0.06em] shrink-0">
-            {study.shortBadge}
-          </span>
-        </div>
+          {/* Single Crisp Meta Row (Wraps Cleanly on Small 360px Screens) */}
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mt-4 sm:mt-5 mb-2.5 sm:mb-3">
+            <span className="font-mono text-[11px] sm:text-xs font-medium text-white tracking-[0.04em]">
+              {study.code}
+              <span className="text-white/30 mx-2">·</span>
+              <span className="text-[#B9B9B9]">{study.clientLabel}</span>
+            </span>
+            <span className="font-mono text-[10px] sm:text-[11px] font-medium text-[#878787] uppercase tracking-[0.06em] shrink-0">
+              {study.shortBadge}
+            </span>
+          </div>
 
-        {/* Concise Bold Project Title */}
-        <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-blue-400 transition-colors leading-[1.3] tracking-[-0.015em]">
-          {study.title}
-        </h3>
+          {/* Concise Bold Project Title */}
+          <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-blue-400 transition-colors leading-[1.3] tracking-[-0.015em]">
+            {study.title}
+          </h3>
 
-        {/* Concise 1–2 Line Summary */}
-        <p className="text-sm sm:text-[15px] text-[#B9B9B9] leading-[1.68] mt-2.5 line-clamp-2">
-          {study.shortSummary}
-        </p>
+          {/* Concise 1–2 Line Summary */}
+          <p className="text-sm sm:text-[15px] text-[#B9B9B9] leading-[1.68] mt-2.5 line-clamp-2">
+            {study.shortSummary}
+          </p>
 
-        {/* Subtle Editorial Read-More Cue */}
-        <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white/80 group-hover:text-white transition-colors">
-          <span>ดูรายละเอียดโปรเจกต์</span>
-          <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </div>
-      </button>
-    </article>
+          {/* Clean Minimalist 1-Line KPI Strip */}
+          {study.metrics && study.metrics.length > 0 && (
+            <div className="mt-4 pt-3.5 border-t border-white/[0.1] flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                {study.metrics.map((m) => (
+                  <div key={m.label} className="inline-flex items-baseline gap-1.5">
+                    <span className="font-mono text-sm sm:text-[15px] font-bold text-white">
+                      {m.value}
+                    </span>
+                    <span className="text-[11px] text-[#878787]">{m.label}</span>
+                  </div>
+                ))}
+              </div>
+
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-blue-400 transition-colors shrink-0">
+                <span>ดูรายละเอียด</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </div>
+          )}
+        </button>
+      </article>
+    </Reveal>
   );
 }
 
@@ -74,20 +92,22 @@ export function PortfolioSection({ onOpenCaseStudy }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Netguru Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-12">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium text-blue-400 tracking-[0.04em] mb-3">
-              02 / SELECTED WORK
+        <Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-12">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-medium text-blue-400 tracking-[0.04em] mb-3">
+                02 / SELECTED WORK
+              </p>
+              <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[42px] tracking-[-0.02em] leading-[1.2] text-white">
+                <span className="font-normal text-white/75">ตัวอย่างผลงานจริงที่ออกแบบจาก</span>{' '}
+                <strong className="font-bold text-white">ปัญหาหน้างานธุรกิจ</strong>
+              </h2>
+            </div>
+            <p className="text-sm sm:text-[15px] text-[#B9B9B9] max-w-md leading-[1.7]">
+              คลิกที่โปรเจกต์เพื่อดูรายละเอียดการออกแบบ ขั้นตอนการทำงาน และทดลองใช้งานระบบตัวอย่างแบบเต็มหน้าจอ
             </p>
-            <h2 className="text-[26px] sm:text-4xl lg:text-[42px] tracking-[-0.025em] leading-[1.2] text-white">
-              <span className="font-normal text-white/75">ตัวอย่างผลงานจริงที่ออกแบบจาก</span>{' '}
-              <strong className="font-bold text-white">ปัญหาหน้างานธุรกิจ</strong>
-            </h2>
           </div>
-          <p className="text-sm sm:text-[15px] text-[#B9B9B9] max-w-md leading-[1.7]">
-            คลิกที่โปรเจกต์เพื่อดูรายละเอียดการออกแบบ ขั้นตอนการทำงาน และทดลองใช้งานระบบตัวอย่างแบบเต็มหน้าจอ
-          </p>
-        </div>
+        </Reveal>
 
         {/* Category Filter Bar */}
         <div
@@ -128,7 +148,7 @@ export function PortfolioSection({ onOpenCaseStudy }) {
           })}
         </div>
 
-        {/* Minimalist Netguru UBS-Style Project Grid */}
+        {/* Minimalist Netguru UBS-Style Project Grid with Clean KPI Strip */}
         <div
           className={`grid gap-x-8 gap-y-12 sm:gap-y-14 ${
             isSingleResult
@@ -136,11 +156,12 @@ export function PortfolioSection({ onOpenCaseStudy }) {
               : 'grid-cols-1 lg:grid-cols-2'
           }`}
         >
-          {filteredStudies.map((study) => (
+          {filteredStudies.map((study, idx) => (
             <ProjectCard
               key={study.id}
               study={study}
               onOpenCaseStudy={onOpenCaseStudy}
+              delay={(idx % 2) * 90}
             />
           ))}
         </div>
