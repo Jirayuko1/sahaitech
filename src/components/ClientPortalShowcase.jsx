@@ -260,11 +260,6 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 <span>ดูวิธีการใช้งาน</span>
               </button>
             </div>
-
-            <p className="text-xs font-mono text-[#505050]">
-              รหัสตัวอย่าง: <strong className="text-[#161616]">SHT-2026</strong> · PIN:{' '}
-              <strong className="text-[#161616]">1234</strong>
-            </p>
           </div>
 
           {/* Right 7 Columns: Sharp Retina MacBook Showcase */}
