@@ -648,54 +648,101 @@ export const WORK_PROCESS_STEPS = [
   },
 ];
 
-export const FAIR_TERMS = [
+export const INDUSTRY_SPECIALTIES = [
   {
-    title: 'แบ่งชำระ 3 งวดตามความคืบหน้าจริง',
-    description:
-      'แบ่งจ่าย 40% / 30% / 30% ผูกตามรอบส่งมอบแต่ละเฟส พร้อมออกใบเสนอราคาและใบเสร็จในนามนิติบุคคล',
+    key: 'stock',
+    label: 'ค้าส่ง & คลังสินค้า',
+    hint: 'ระบบสต็อก / OMS / LINE OA',
+    iconName: 'Package',
   },
   {
-    title: 'กรรมสิทธิ์ Source Code 100% เป็นของลูกค้า',
-    description:
-      'ส่งมอบโค้ดและโครงสร้างฐานข้อมูลทั้งหมดผ่าน Git Repository ไม่มีค่าเช่าซอฟต์แวร์ผูกมัดรายเดือน',
+    key: 'kiosk',
+    label: 'ร้านอาหาร & ศูนย์อาหาร',
+    hint: 'ตู้ Kiosk / บัตร NFC / POS',
+    iconName: 'Store',
   },
   {
-    title: 'รับประกันแก้ไขข้อผิดพลาด 90 วันหลังส่งมอบ',
-    description:
-      'หากพบข้อผิดพลาดจากการพัฒนาหลังขึ้นระบบจริง ทีมวิศวกรเข้าดำเนินการแก้ไขให้โดยไม่มีค่าใช้จ่ายเพิ่มเติม',
+    key: 'clinic',
+    label: 'คลินิก & ความงาม',
+    hint: 'จองคิวแพทย์ / LINE LIFF',
+    iconName: 'Stethoscope',
+  },
+  {
+    key: 'classroom',
+    label: 'ฝึกอบรม & EdTech',
+    hint: 'ห้องเรียนเรียลไทม์ / Workshop',
+    iconName: 'GraduationCap',
   },
 ];
 
-export const TECH_STACK = [
+export const ESTIMATOR_SYSTEM_TYPES = [
   {
-    name: 'React',
-    role: 'Web Frontend',
-    benefit: 'หน้าจอตอบสนองเร็ว ดูแลและขยายฟีเจอร์ง่าย',
+    id: 'landing-web',
+    label: 'เว็บไซต์ธุรกิจ / Landing Page',
+    shortLabel: 'เว็บไซต์ธุรกิจ',
+    formValue: 'เว็บไซต์ธุรกิจ / Landing Page',
+    minPrice: 15000,
+    maxPrice: 30000,
+    minWeeks: 2,
+    maxWeeks: 3,
   },
   {
-    name: 'Next.js',
-    role: 'SSR & SEO Web',
-    benefit: 'โหลดไว รองรับการทำ SEO และยิงโฆษณา',
+    id: 'web-application',
+    label: 'ระบบหลังบ้าน / Web Application',
+    shortLabel: 'ระบบหลังบ้าน',
+    formValue: 'ระบบจัดการหลังบ้าน / Web Application',
+    minPrice: 35000,
+    maxPrice: 65000,
+    minWeeks: 4,
+    maxWeeks: 7,
   },
   {
-    name: 'Node.js',
-    role: 'Backend & API',
-    benefit: 'เชื่อมต่อ LINE OA, Payment และระบบภายนอกเสถียร',
+    id: 'mobile-hardware',
+    label: 'แอปมือถือ / ตู้ Kiosk & ฮาร์ดแวร์',
+    shortLabel: 'แอปมือถือ / Kiosk',
+    formValue: 'แอปพลิเคชันมือถือ & ระบบเชื่อมต่อฮาร์ดแวร์',
+    minPrice: 50000,
+    maxPrice: 110000,
+    minWeeks: 6,
+    maxWeeks: 11,
+  },
+];
+
+export const ESTIMATOR_ADDONS = [
+  {
+    id: 'line-oa',
+    label: 'เชื่อมต่อแจ้งเตือน LINE OA / LIFF',
+    minPrice: 8000,
+    maxPrice: 15000,
+    weeks: 1,
   },
   {
-    name: 'Supabase',
-    role: 'PostgreSQL & Auth',
-    benefit: 'ฐานข้อมูลมาตรฐานสากล ปลอดภัยและเรียลไทม์',
+    id: 'payment-billing',
+    label: 'ชำระเงินออนไลน์ / ออกบิล-ใบกำกับภาษี',
+    minPrice: 10000,
+    maxPrice: 20000,
+    weeks: 1,
   },
   {
-    name: 'Flutter',
-    role: 'iOS & Android',
-    benefit: 'พัฒนาครั้งเดียวได้ทั้งสองระบบ ประหยัดงบลงทุน',
+    id: 'dashboard-export',
+    label: 'Dashboard รายงาน & ส่งออก Excel/PDF',
+    minPrice: 6000,
+    maxPrice: 12000,
+    weeks: 0.5,
   },
   {
-    name: 'Docker',
-    role: 'Cloud Deployment',
-    benefit: 'ติดตั้งขึ้นเซิร์ฟเวอร์ได้อย่างมีมาตรฐาน ย้ายคลาวด์ได้ง่าย',
+    id: 'rbac-log',
+    label: 'แบ่งสิทธิ์พนักงานหลายระดับ & Audit Log',
+    minPrice: 5000,
+    maxPrice: 10000,
+    weeks: 0.5,
+  },
+  {
+    id: 'hardware-bridge',
+    label: 'เชื่อมต่ออุปกรณ์หน้างาน (NFC / บาร์โค้ด / เครื่องพิมพ์)',
+    minPrice: 15000,
+    maxPrice: 30000,
+    weeks: 2,
   },
 ];
 

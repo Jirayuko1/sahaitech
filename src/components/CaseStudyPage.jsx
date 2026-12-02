@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -6,6 +6,10 @@ import {
   ArrowUpRight,
   Monitor,
   Clock,
+  Share2,
+  Check,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { Footer } from './Footer';
@@ -73,9 +77,58 @@ export function CaseStudyPage({
   onOpenPrivacy,
   onNavigateHomeSection,
 }) {
+  const [linkCopied, setLinkCopied] = useState(false);
+  const [heroVideoPlaying, setHeroVideoPlaying] = useState(true);
+  const heroVideoRef = useRef(null);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    setLinkCopied(false);
+    setHeroVideoPlaying(true);
   }, [study.id]);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video || !study.previewVideo) return;
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => setHeroVideoPlaying(true)).catch(() => setHeroVideoPlaying(false));
+    }
+  }, [study.id, study.previewVideo]);
+
+  const handleToggleHeroVideo = () => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(() => setHeroVideoPlaying(true)).catch(() => {});
+    } else {
+      video.pause();
+      setHeroVideoPlaying(false);
+    }
+  };
+
+  const handleCopyProjectUrl = async () => {
+    const url = `${window.location.origin}/work/${study.id}`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const area = document.createElement('textarea');
+        area.value = url;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+      }
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2500);
+    } catch {
+      setLinkCopied(false);
+    }
+  };
 
   const relatedStudies = CASE_STUDIES.filter((item) => item.id !== study.id).slice(0, 2);
 
@@ -106,10 +159,29 @@ export function CaseStudyPage({
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleCopyProjectUrl}
+              aria-label="คัดลอกลิงก์หน้าผลงานนี้"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-white/[0.16] hover:border-white text-white/85 hover:text-white text-xs font-medium transition-colors focus-ring"
+            >
+              {linkCopied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="hidden sm:inline text-emerald-300">คัดลอกลิงก์แล้ว</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">แชร์ลิงก์</span>
+                </>
+              )}
+            </button>
+
             <a
               href="#interactive-preview"
-              className="hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-white/[0.18] hover:border-white text-white/85 hover:text-white text-xs font-medium transition-colors"
+              className="hidden lg:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-white/[0.18] hover:border-white text-white/85 hover:text-white text-xs font-medium transition-colors"
             >
               <Monitor className="w-3.5 h-3.5 text-blue-400" />
               <span>ทดลองใช้งานระบบตัวอย่าง</span>
@@ -117,7 +189,7 @@ export function CaseStudyPage({
             <button
               type="button"
               onClick={() => onRequestQuote(study)}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors focus-ring"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors focus-ring"
             >
               <span>ขอประเมินราคาระบบนี้</span>
               <ArrowRight className="w-3.5 h-3.5 hidden sm:inline" />
@@ -166,16 +238,52 @@ export function CaseStudyPage({
                 </div>
               </div>
 
-              {/* Right Showcase Visual */}
+              {/* Right Showcase Visual (Plays Real Project Preview Video with Pause/Play Toggle) */}
               <div className="lg:col-span-6">
-                <div className="rounded-lg overflow-hidden bg-[#222222] border border-white/[0.1] shadow-[0_28px_72px_rgba(0,0,0,0.55)]">
-                  <img
-                    src={study.image}
-                    alt={study.imageAlt}
-                    width={1376}
-                    height={768}
-                    className="w-full aspect-[16/10] object-cover object-center"
-                  />
+                <div className="relative rounded-lg overflow-hidden bg-[#222222] border border-white/[0.1] shadow-[0_28px_72px_rgba(0,0,0,0.55)]">
+                  {study.previewVideo ? (
+                    <>
+                      <video
+                        ref={heroVideoRef}
+                        key={study.previewVideo}
+                        src={study.previewVideo}
+                        poster={study.image}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="auto"
+                        disablePictureInPicture
+                        className="w-full aspect-[16/10] object-cover object-center"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleToggleHeroVideo}
+                        aria-label={heroVideoPlaying ? 'หยุดวิดีโอตัวอย่างชั่วคราว' : 'เล่นวิดีโอตัวอย่าง'}
+                        className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-[#161616]/80 hover:bg-[#161616] backdrop-blur-md border border-white/[0.18] text-[11px] font-mono text-white transition-colors focus-ring"
+                      >
+                        {heroVideoPlaying ? (
+                          <>
+                            <Pause className="w-3 h-3" />
+                            <span>หยุดชั่วคราว</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-3 h-3 fill-current" />
+                            <span>เล่นวิดีโอ</span>
+                          </>
+                        )}
+                      </button>
+                    </>
+                  ) : (
+                    <img
+                      src={study.image}
+                      alt={study.imageAlt}
+                      width={1376}
+                      height={768}
+                      className="w-full aspect-[16/10] object-cover object-center"
+                    />
+                  )}
                 </div>
               </div>
             </div>

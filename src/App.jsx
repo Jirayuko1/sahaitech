@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { IndustriesBar } from './components/IndustriesBar';
 import { ServicesSection } from './components/ServicesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ClientPortalShowcase } from './components/ClientPortalShowcase';
@@ -37,6 +38,7 @@ export default function App() {
   const [lineModalOpen, setLineModalOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [preselectedPackage, setPreselectedPackage] = useState(null);
+  const [portfolioFilter, setPortfolioFilter] = useState('all');
 
   useEffect(() => {
     const handlePopState = () => {
@@ -119,6 +121,21 @@ export default function App() {
       ts: Date.now(),
     });
     const el = document.getElementById('contact');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  const handleApplyEstimate = useCallback((estimatePayload) => {
+    setPreselectedPackage({
+      ...estimatePayload,
+      ts: Date.now(),
+    });
+    const el = document.getElementById('contact');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  const handleSelectIndustry = useCallback((industryKey) => {
+    setPortfolioFilter(industryKey);
+    const el = document.getElementById('portfolio');
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
@@ -222,8 +239,16 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection />
-        <ServicesSection onSelectPackage={handleSelectPackage} />
-        <PortfolioSection onOpenCaseStudy={handleOpenCaseStudy} />
+        <IndustriesBar onSelectIndustry={handleSelectIndustry} />
+        <ServicesSection
+          onSelectPackage={handleSelectPackage}
+          onApplyEstimate={handleApplyEstimate}
+        />
+        <PortfolioSection
+          onOpenCaseStudy={handleOpenCaseStudy}
+          activeFilter={portfolioFilter}
+          onFilterChange={setPortfolioFilter}
+        />
         <ClientPortalShowcase onOpenPortal={handleOpenPortal} />
         <ProcessAndStackSection />
         <FaqSection />

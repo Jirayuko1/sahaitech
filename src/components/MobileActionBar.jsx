@@ -3,18 +3,36 @@ import { ArrowRight, MessageSquare, ExternalLink } from 'lucide-react';
 import { BRAND_CONFIG } from '../data/portfolioData';
 
 export function MobileActionBar({ chatOpen, onOpenChat }) {
-  const [visible, setVisible] = useState(false);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+  const [inContactSection, setInContactSection] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setVisible(window.scrollY > 360);
+      setScrolledPastHero(window.scrollY > 360);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  if (!visible || chatOpen) return null;
+  // Auto-hide sticky bar when the user is already inside the #contact quote form
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const contactEl = document.getElementById('contact');
+    if (!contactEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInContactSection(entry.isIntersecting);
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(contactEl);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!scrolledPastHero || chatOpen || inContactSection) return null;
 
   return (
     <div

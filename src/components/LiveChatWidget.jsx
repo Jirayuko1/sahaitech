@@ -133,7 +133,11 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
   };
 
   return (
-    <div className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end">
+    <div
+      className={`fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 flex flex-col items-end ${
+        isOpen ? 'z-50' : 'z-40'
+      }`}
+    >
       {/* Mobile-Only Dismissible Backdrop when Chat is Open */}
       {isOpen && (
         <div

@@ -75,8 +75,17 @@ function ProjectCard({ study, onOpenCaseStudy, delay = 0 }) {
   );
 }
 
-export function PortfolioSection({ onOpenCaseStudy }) {
-  const [activeFilter, setActiveFilter] = useState('all');
+export function PortfolioSection({
+  onOpenCaseStudy,
+  activeFilter: controlledFilter,
+  onFilterChange,
+}) {
+  const [internalFilter, setInternalFilter] = useState('all');
+  const activeFilter = controlledFilter ?? internalFilter;
+  const setActiveFilter = (next) => {
+    if (onFilterChange) onFilterChange(next);
+    else setInternalFilter(next);
+  };
 
   const filteredStudies =
     activeFilter === 'all'

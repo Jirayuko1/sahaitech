@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { SERVICE_PACKAGES } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { ProjectEstimator } from './ProjectEstimator';
 
 const ICON_MAP = {
   Globe,
@@ -18,7 +19,7 @@ const ICON_MAP = {
   Smartphone,
 };
 
-export function ServicesSection({ onSelectPackage }) {
+export function ServicesSection({ onSelectPackage, onApplyEstimate }) {
   return (
     <section
       id="services"
@@ -170,6 +171,13 @@ export function ServicesSection({ onSelectPackage }) {
             );
           })}
         </div>
+
+        {/* Interactive 15-Second Budget & Timeline Estimator */}
+        {onApplyEstimate && (
+          <Reveal delay={90}>
+            <ProjectEstimator onApplyEstimate={onApplyEstimate} />
+          </Reveal>
+        )}
 
         {/* Bottom Full-Width Dark Enterprise Callout Bar */}
         <Reveal delay={120}>
