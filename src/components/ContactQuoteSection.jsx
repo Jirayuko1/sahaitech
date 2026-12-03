@@ -257,19 +257,12 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-white">โทรปรึกษาทีมงานโดยตรง</p>
-                  <p className="font-mono text-xs text-[#B9B9B9] mt-0.5 flex flex-wrap items-center gap-1.5">
+                  <p className="font-mono text-xs text-[#B9B9B9] mt-0.5">
                     <a
                       href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
                       className="text-white hover:underline"
                     >
                       {BRAND_CONFIG.mobile}
-                    </a>
-                    <span className="text-white/25">/</span>
-                    <a
-                      href={`tel:${BRAND_CONFIG.phone.replace(/[^0-9+]/g, '')}`}
-                      className="hover:text-white hover:underline"
-                    >
-                      {BRAND_CONFIG.phone}
                     </a>
                   </p>
                 </div>

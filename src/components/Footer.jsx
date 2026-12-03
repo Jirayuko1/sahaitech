@@ -73,21 +73,12 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
             <ul className="space-y-2.5">
               <li className="flex items-center gap-2.5 text-[#D4D4D4]">
                 <Phone className="w-3.5 h-3.5 text-white/75 shrink-0" />
-                <span className="font-mono text-xs flex flex-wrap items-center gap-1.5">
-                  <a
-                    href={`tel:${BRAND_CONFIG.phone.replace(/[^0-9+]/g, '')}`}
-                    className="hover:text-white hover:underline"
-                  >
-                    {BRAND_CONFIG.phone}
-                  </a>
-                  <span className="text-white/25">/</span>
-                  <a
-                    href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
-                    className="hover:text-white hover:underline"
-                  >
-                    {BRAND_CONFIG.mobile}
-                  </a>
-                </span>
+                <a
+                  href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+                  className="font-mono text-xs text-white hover:underline"
+                >
+                  {BRAND_CONFIG.mobile}
+                </a>
               </li>
               <li className="flex items-center gap-2.5 text-[#D4D4D4]">
                 <MessageSquare className="w-3.5 h-3.5 text-white/75 shrink-0" />
