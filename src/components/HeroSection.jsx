@@ -112,21 +112,13 @@ export function HeroSection() {
             {HERO_CONTENT.subheadline}
           </p>
 
-          {/* Primary & Secondary CTAs */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+          {/* Primary CTA */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center pt-1 sm:pt-2">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2.5 min-h-[48px] sm:h-[52px] px-7 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm sm:text-[15px] transition-colors focus-ring shadow-sm"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[48px] sm:h-[52px] px-7 rounded-md bg-white/[0.06] hover:bg-white text-white hover:text-[#161616] border-[1.5px] border-white/75 hover:border-white backdrop-blur-[2px] font-semibold text-sm sm:text-[15px] transition-colors focus-ring"
             >
               <span>{HERO_CONTENT.primaryCta}</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-
-            <a
-              href="#portfolio"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] sm:h-[52px] px-7 rounded-md bg-white/[0.06] hover:bg-white text-white hover:text-[#161616] border-[1.5px] border-white/75 hover:border-white backdrop-blur-[2px] font-semibold text-sm sm:text-[15px] transition-colors focus-ring"
-            >
-              <span>{HERO_CONTENT.secondaryCta}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
