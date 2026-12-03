@@ -1,15 +1,9 @@
 import React, { useRef, useEffect } from 'react';
-import {
-  ArrowRight,
-  Code2,
-  CalendarCheck,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { HERO_CONTENT } from '../data/portfolioData';
 
 export function HeroSection() {
   const videoRef = useRef(null);
-  const trustIcons = [Code2, CalendarCheck, ShieldCheck];
 
   useEffect(() => {
     const video = videoRef.current;
@@ -104,7 +98,7 @@ export function HeroSection() {
       </div>
 
       {/* Main Concise Editorial Content */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 pb-8 md:mt-0 md:pt-36 md:pb-14 lg:pt-44 lg:pb-16 flex-1 flex flex-col justify-center">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 pb-10 md:mt-0 md:pt-36 md:pb-20 lg:pt-44 lg:pb-24 flex-1 flex flex-col justify-center">
         <div className="max-w-3xl space-y-4 sm:space-y-6">
           {/* Commanding Hero H1 (IBM Plex Sans Thai) */}
           <h1 className="font-hero-thai text-[30px] sm:text-[40px] md:text-5xl lg:text-[56px] xl:text-[62px] tracking-[-0.02em] leading-[1.18] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
@@ -135,32 +129,6 @@ export function HeroSection() {
               <span>{HERO_CONTENT.secondaryCta}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Slim Translucent Bottom Trust Strip */}
-      <div className="relative z-10 border-t border-white/[0.12] bg-[#161616] md:bg-black/30 md:backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6 pr-16 sm:pr-0 md:pr-44 lg:pr-52">
-            {HERO_CONTENT.trustHighlights.map((item, idx) => {
-              const Icon = trustIcons[idx];
-              return (
-                <div key={item.label} className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-md bg-white/[0.08] border border-white/[0.14] flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4 text-blue-400" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[13px] sm:text-sm font-semibold text-white leading-tight truncate">
-                      {item.label}
-                    </p>
-                    <p className="text-[11px] sm:text-xs text-white/70 truncate mt-0.5">
-                      {item.detail}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
           </div>
         </div>
       </div>
