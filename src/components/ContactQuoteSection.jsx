@@ -13,9 +13,11 @@ import {
   Lock,
   Mail,
   Phone,
+  Loader2,
 } from 'lucide-react';
 import { BRAND_CONFIG, SERVICE_PACKAGES, BUDGET_OPTIONS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { submitQuoteLead } from '../services/leadsService';
 
 const QUICK_BRIEF_TEMPLATES = [
   {
@@ -50,8 +52,11 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
   const [systemType, setSystemType] = useState(SERVICE_PACKAGES[1].formValue);
   const [budget, setBudget] = useState(BUDGET_OPTIONS[1]);
   const [details, setDetails] = useState('');
+  const [leadSource, setLeadSource] = useState('contact_form');
+  const [honeypot, setHoneypot] = useState('');
   const [highlightBanner, setHighlightBanner] = useState(null);
 
+  const [submitting, setSubmitting] = useState(false);
   const [submittedSummary, setSubmittedSummary] = useState(null);
   const [copied, setCopied] = useState(false);
 
@@ -65,6 +70,9 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     }
     if (preselectedPackage.prefillNote) {
       setDetails(preselectedPackage.prefillNote);
+    }
+    if (preselectedPackage.source) {
+      setLeadSource(preselectedPackage.source);
     }
     setHighlightBanner(preselectedPackage.bannerLabel || preselectedPackage.formValue);
     const timer = setTimeout(() => setHighlightBanner(null), 5000);
@@ -85,26 +93,53 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     };
   }, [submittedSummary]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+
+    const cleanName = fullName.trim();
+    const cleanContact = contactInfo.trim();
+    const cleanDetails =
+      details.trim() || 'ต้องการปรึกษาและให้ทีมช่วยวางโครงสร้างเบื้องต้น';
+
     const summaryText = [
       'ขอปรึกษาและประเมินราคาโปรเจกต์ — SahaiTech',
-      `ชื่อ-นามสกุล: ${fullName.trim()}`,
-      `เบอร์โทร / LINE ID: ${contactInfo.trim()}`,
+      `ชื่อ-นามสกุล: ${cleanName}`,
+      `เบอร์โทร / LINE ID: ${cleanContact}`,
       `ประเภทระบบที่สนใจ: ${systemType}`,
       `งบประมาณโดยประมาณ: ${budget}`,
-      `รายละเอียดโปรเจกต์: ${details.trim() || 'ต้องการปรึกษาและให้ทีมช่วยวางโครงสร้างเบื้องต้น'}`,
+      `รายละเอียดโปรเจกต์: ${cleanDetails}`,
     ].join('\n');
 
-    setSubmittedSummary({
-      fullName: fullName.trim(),
-      contactInfo: contactInfo.trim(),
+    setSubmitting(true);
+    const result = await submitQuoteLead({
+      fullName: cleanName,
+      contactInfo: cleanContact,
       systemType,
       budget,
-      details: details.trim() || 'ต้องการปรึกษาและให้ทีมช่วยวางโครงสร้างเบื้องต้น',
+      details: cleanDetails,
+      source: leadSource,
+      website: honeypot,
+    });
+    setSubmitting(false);
+
+    setSubmittedSummary({
+      fullName: cleanName,
+      contactInfo: cleanContact,
+      systemType,
+      budget,
+      details: cleanDetails,
       rawText: summaryText,
+      savedToDb: result.savedToDb,
     });
     setCopied(false);
+
+    if (result.savedToDb) {
+      setFullName('');
+      setContactInfo('');
+      setDetails('');
+      setLeadSource('contact_form');
+    }
   };
 
   const handleCopySummary = async () => {
@@ -143,6 +178,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
     setSystemType(tpl.systemType);
     setBudget(tpl.budget);
     setDetails(tpl.text);
+    setLeadSource('quick_brief');
   };
 
   // Dark obsidian input field (text-base on mobile prevents iOS Safari auto-zoom)
@@ -291,6 +327,18 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                {/* Invisible anti-bot honeypot field */}
+                <input
+                  type="text"
+                  name="website"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="quote-name" className="block text-xs font-semibold text-white/90 mb-1.5">
@@ -405,10 +453,20 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
 
                 <button
                   type="submit"
-                  className="w-full min-h-[50px] sm:h-[52px] px-6 rounded-lg bg-white hover:bg-[#E5E5E5] text-[#161616] font-semibold text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 transition-colors focus-ring"
+                  disabled={submitting}
+                  className="w-full min-h-[50px] sm:h-[52px] px-6 rounded-lg bg-white hover:bg-[#E5E5E5] disabled:bg-white/60 text-[#161616] font-semibold text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 transition-colors focus-ring"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>ส่งข้อมูลเพื่อขอใบเสนอราคาฟรี</span>
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>กำลังส่งข้อมูลให้ทีมวิศวกร...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>ส่งข้อมูลเพื่อขอใบเสนอราคาฟรี</span>
+                    </>
+                  )}
                 </button>
 
                 <p className="text-[11px] text-[#878787] text-center flex items-center justify-center gap-1.5 leading-relaxed">
@@ -439,7 +497,9 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <h3 id="quote-summary-title" className="font-semibold text-sm">
-                  สรุปข้อมูลขอใบเสนอราคาเรียบร้อยแล้ว
+                  {submittedSummary.savedToDb
+                    ? 'ส่งข้อมูลขอใบเสนอราคาเรียบร้อยแล้ว'
+                    : 'สรุปข้อมูลขอใบเสนอราคาเรียบร้อยแล้ว'}
                 </h3>
               </div>
               <button
@@ -453,11 +513,18 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
             </div>
 
             <div className="p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4 overflow-y-auto thin-scroll">
-              <p className="text-xs sm:text-sm text-[#505050] leading-relaxed">
-                คุณสามารถกด <strong className="text-[#161616]">คัดลอกข้อความ</strong> ด้านล่าง หรือกดปุ่ม{' '}
-                <strong className="text-[#161616]">เปิดลิงก์ LINE OA ({BRAND_CONFIG.lineId})</strong>{' '}
-                เพื่อส่งข้อความสรุปให้ทีมวิศวกรประเมินราคาต่อได้ทันที
-              </p>
+              {submittedSummary.savedToDb ? (
+                <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm text-emerald-900 leading-relaxed">
+                  <strong>ทีมวิศวกร SahaiTech ได้รับข้อมูลของคุณแล้ว!</strong> เราจะตรวจสอบรายละเอียดและติดต่อกลับภายใน 24 ชม. หรือหากต้องการส่งไฟล์บรีฟเพิ่มเติม สามารถกดทัก{' '}
+                  <strong>LINE OA ({BRAND_CONFIG.lineId})</strong> ด้านล่างได้ทันทีค่ะ
+                </div>
+              ) : (
+                <p className="text-xs sm:text-sm text-[#505050] leading-relaxed">
+                  คุณสามารถกด <strong className="text-[#161616]">คัดลอกข้อความ</strong> ด้านล่าง หรือกดปุ่ม{' '}
+                  <strong className="text-[#161616]">เปิดลิงก์ LINE OA ({BRAND_CONFIG.lineId})</strong>{' '}
+                  เพื่อส่งข้อความสรุปให้ทีมวิศวกรประเมินราคาต่อได้ทันที
+                </p>
+              )}
 
               <pre className="rounded-md bg-[#F5F5F5] border border-[#EBEBEB] p-4 text-xs sm:text-[13px] text-[#161616] whitespace-pre-wrap font-sans leading-relaxed">
                 {submittedSummary.rawText}

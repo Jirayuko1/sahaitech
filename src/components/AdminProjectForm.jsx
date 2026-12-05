@@ -368,7 +368,7 @@ export function AdminProjectForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Top Sticky Editor Header */}
-      <div className="sticky top-16 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 bg-white/95 backdrop-blur-md border-b border-[#EBEBEB] flex flex-wrap items-center justify-between gap-3">
+      <div className="sticky top-14 lg:top-0 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 bg-white/95 backdrop-blur-md border-b border-[#EBEBEB] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"

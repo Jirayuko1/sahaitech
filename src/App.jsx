@@ -164,6 +164,7 @@ export default function App() {
       recommendedBudget: pkg.recommendedBudget,
       prefillNote: `สนใจแพ็กเกจ ${pkg.name} (เริ่มต้น ${pkg.startingPrice} บาท) ต้องการสอบถามรายละเอียดเพิ่มเติม`,
       bannerLabel: `${pkg.name} (เริ่มต้น ${pkg.startingPrice} บาท)`,
+      source: 'package_card',
       ts: Date.now(),
     });
     const el = document.getElementById('contact');
@@ -173,6 +174,7 @@ export default function App() {
   const handleApplyEstimate = useCallback((estimatePayload) => {
     setPreselectedPackage({
       ...estimatePayload,
+      source: 'project_estimator',
       ts: Date.now(),
     });
     const el = document.getElementById('contact');
@@ -193,6 +195,7 @@ export default function App() {
       recommendedBudget,
       prefillNote: `สนใจพัฒนาระบบลักษณะเดียวกับตัวอย่าง: ${title}`,
       bannerLabel: `อ้างอิงจากตัวอย่างระบบ: ${title}`,
+      source: 'case_study',
       ts: Date.now(),
     });
     const el = document.getElementById('contact');
