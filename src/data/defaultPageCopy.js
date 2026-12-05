@@ -162,6 +162,7 @@ export const DEFAULT_PAGE_COPY = {
       'ทีมวิศวกรซอฟต์แวร์รับพัฒนาเว็บไซต์ ระบบหลังบ้าน แอปมือถือ และระบบเชื่อมต่อฮาร์ดแวร์สำหรับธุรกิจ SME และองค์กร',
     footerTagline: 'Source Code 100% · Weekly Updates · 90-Day Bug Warranty',
   },
+  _styles: {},
 };
 
 /**
@@ -173,7 +174,7 @@ export function mergePageCopy(saved) {
   }
 
   const base = structuredCloneSafe(DEFAULT_PAGE_COPY);
-  const sectionKeys = Object.keys(base);
+  const sectionKeys = Object.keys(base).filter((k) => k !== '_styles');
 
   for (const key of sectionKeys) {
     const savedSec = saved[key];
@@ -196,6 +197,10 @@ export function mergePageCopy(saved) {
         baseSec[field] = val;
       }
     }
+  }
+
+  if (saved._styles && typeof saved._styles === 'object' && !Array.isArray(saved._styles)) {
+    base._styles = { ...saved._styles };
   }
 
   return base;

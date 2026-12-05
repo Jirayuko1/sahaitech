@@ -11,6 +11,7 @@ import {
 import { Reveal } from './Reveal';
 import { ProjectEstimator } from './ProjectEstimator';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { StyledText } from './StyledText';
 
 const ICON_MAP = {
   Globe,
@@ -31,10 +32,12 @@ export function ServicesSection({ onSelectPackage, onApplyEstimate }) {
         <Reveal>
           <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14 lg:mb-16">
             <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[44px] font-bold tracking-[-0.02em] leading-[1.2] text-[#161616]">
-              {copy.headingLine1}
+              <StyledText text={copy.headingLine1} styleKey="services.headingLine1" />
               <br />
-              {copy.headingLine2Lead}
-              <span className="text-[#2563EB]">{copy.headingHighlight}</span>
+              <StyledText text={copy.headingLine2Lead} styleKey="services.headingLine2Lead" />
+              <span className="text-[#2563EB]">
+                <StyledText text={copy.headingHighlight} styleKey="services.headingHighlight" />
+              </span>
             </h2>
           </div>
         </Reveal>
@@ -155,7 +158,9 @@ export function ServicesSection({ onSelectPackage, onApplyEstimate }) {
                       : 'bg-transparent hover:bg-white text-white hover:text-[#161616] border border-white/30 hover:border-white'
                   }`}
                 >
-                  <span>{copy.selectPackageCta}</span>
+                  <span>
+                    <StyledText text={copy.selectPackageCta} styleKey="services.selectPackageCta" />
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 </div>

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { StyledText } from './StyledText';
 
 const HIGHLIGHT_ICONS = [Clock, ShieldCheck, FolderOpen];
 
@@ -219,12 +220,22 @@ export function ClientPortalShowcase({ onOpenPortal }) {
           {/* Left 5 Columns: Crisp Headline + Pill CTAs */}
           <div className="lg:col-span-5 space-y-6">
             <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[42px] tracking-[-0.025em] leading-[1.2] text-[#161616]">
-              <span className="font-normal">{copy.headingPart1}</span>
-              <strong className="font-bold">{copy.headingBold1}</strong>
-              <span className="font-normal">{copy.headingPart2}</span>
+              <span className="font-normal">
+                <StyledText text={copy.headingPart1} styleKey="portalShowcase.headingPart1" />
+              </span>
+              <strong className="font-bold">
+                <StyledText text={copy.headingBold1} styleKey="portalShowcase.headingBold1" />
+              </strong>
+              <span className="font-normal">
+                <StyledText text={copy.headingPart2} styleKey="portalShowcase.headingPart2" />
+              </span>
               <br />
-              <span className="font-normal">{copy.headingPart3}</span>{' '}
-              <strong className="font-bold">{copy.headingBold2}</strong>
+              <span className="font-normal">
+                <StyledText text={copy.headingPart3} styleKey="portalShowcase.headingPart3" />
+              </span>{' '}
+              <strong className="font-bold">
+                <StyledText text={copy.headingBold2} styleKey="portalShowcase.headingBold2" />
+              </strong>
             </h2>
 
             {/* Dual Pill CTA Buttons (Reference Design) */}
@@ -234,7 +245,9 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 onClick={onOpenPortal}
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#161616] hover:bg-[#2563EB] text-white font-semibold text-sm transition-colors shadow-[0_10px_24px_rgba(22,22,22,0.16)] focus-ring"
               >
-                <span>{copy.primaryCta}</span>
+                <span>
+                  <StyledText text={copy.primaryCta} styleKey="portalShowcase.primaryCta" />
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -244,7 +257,9 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-full bg-white/85 hover:bg-[#161616] text-[#161616] hover:text-white border-[1.5px] border-[#161616] font-semibold text-sm transition-colors focus-ring"
               >
                 <PlayCircle className="w-4 h-4" />
-                <span>{copy.secondaryCta}</span>
+                <span>
+                  <StyledText text={copy.secondaryCta} styleKey="portalShowcase.secondaryCta" />
+                </span>
               </button>
             </div>
           </div>
@@ -268,10 +283,16 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-sm sm:text-[15px] font-bold text-[#161616] leading-snug">
-                      {item.title}
+                      <StyledText
+                        text={item.title}
+                        styleKey={`portalShowcase.highlights.${idx}.title`}
+                      />
                     </h3>
                     <p className="text-xs text-[#666666] leading-relaxed mt-0.5">
-                      {item.description}
+                      <StyledText
+                        text={item.description}
+                        styleKey={`portalShowcase.highlights.${idx}.description`}
+                      />
                     </p>
                   </div>
                 </div>
@@ -301,10 +322,10 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 </div>
                 <div className="min-w-0">
                   <h3 id="portal-guide-title" className="font-semibold text-sm text-white truncate">
-                    {copy.guideTitle}
+                    <StyledText text={copy.guideTitle} styleKey="portalShowcase.guideTitle" />
                   </h3>
                   <p className="text-[11px] text-[#B9B9B9] truncate">
-                    {copy.guideSubtitle}
+                    <StyledText text={copy.guideSubtitle} styleKey="portalShowcase.guideSubtitle" />
                   </p>
                 </div>
               </div>
@@ -329,9 +350,17 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                       {item.step || `0${idx + 1}`}
                     </span>
                     <div>
-                      <h4 className="text-sm font-bold text-[#161616]">{item.title}</h4>
+                      <h4 className="text-sm font-bold text-[#161616]">
+                        <StyledText
+                          text={item.title}
+                          styleKey={`portalShowcase.guideSteps.${idx}.title`}
+                        />
+                      </h4>
                       <p className="text-xs text-[#505050] leading-relaxed mt-1">
-                        {item.detail}
+                        <StyledText
+                          text={item.detail}
+                          styleKey={`portalShowcase.guideSteps.${idx}.detail`}
+                        />
                       </p>
                     </div>
                   </div>
@@ -347,7 +376,9 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                   }}
                   className="flex-1 min-h-[44px] px-5 rounded-full bg-[#161616] hover:bg-[#2563EB] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-ring"
                 >
-                  <span>{copy.primaryCta}</span>
+                  <span>
+                    <StyledText text={copy.primaryCta} styleKey="portalShowcase.primaryCta" />
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button

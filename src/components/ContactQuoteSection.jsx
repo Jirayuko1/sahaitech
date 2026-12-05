@@ -19,6 +19,7 @@ import { BUDGET_OPTIONS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 import { submitQuoteLead } from '../services/leadsService';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { StyledText } from './StyledText';
 
 const QUICK_BRIEF_TEMPLATES = [
   {
@@ -199,8 +200,12 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
         {/* Mobile Header */}
         <div className="lg:hidden mb-7">
           <h2 className="font-hero-thai text-[28px] sm:text-3xl tracking-[-0.02em] leading-[1.2] text-white">
-            <span className="font-normal text-white/90">{copy.headingLead}</span>{' '}
-            <strong className="font-bold text-white">{copy.headingHighlight}</strong>
+            <span className="font-normal text-white/90">
+              <StyledText text={copy.headingLead} styleKey="contactFooter.headingLead" />
+            </span>{' '}
+            <strong className="font-bold text-white">
+              <StyledText text={copy.headingHighlight} styleKey="contactFooter.headingHighlight" />
+            </strong>
           </h2>
         </div>
 
@@ -210,8 +215,12 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
           <div className="order-2 lg:order-1 lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <div className="hidden lg:block">
               <h2 className="font-hero-thai text-3xl lg:text-[40px] tracking-[-0.02em] leading-[1.18] text-white">
-                <span className="font-normal text-white/90">{copy.headingLead}</span>{' '}
-                <strong className="font-bold text-white">{copy.headingHighlight}</strong>
+                <span className="font-normal text-white/90">
+                  <StyledText text={copy.headingLead} styleKey="contactFooter.headingLead" />
+                </span>{' '}
+                <strong className="font-bold text-white">
+                  <StyledText text={copy.headingHighlight} styleKey="contactFooter.headingHighlight" />
+                </strong>
               </h2>
             </div>
 
@@ -235,10 +244,10 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-white">
-                    {copy.ndaTitle}
+                    <StyledText text={copy.ndaTitle} styleKey="contactFooter.ndaTitle" />
                   </p>
                   <p className="text-xs text-[#A3A3A3] mt-0.5">
-                    {copy.ndaSubtitle}
+                    <StyledText text={copy.ndaSubtitle} styleKey="contactFooter.ndaSubtitle" />
                   </p>
                 </div>
               </div>
@@ -252,7 +261,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-semibold text-sm text-white leading-snug">
-                    {copy.lineCardTitle}
+                    <StyledText text={copy.lineCardTitle} styleKey="contactFooter.lineCardTitle" />
                   </h3>
                   <p className="text-xs text-[#A3A3A3] mt-0.5">
                     LINE Official: <strong className="font-mono text-white">{brandConfig.lineId}</strong>
@@ -267,7 +276,9 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   rel="noopener noreferrer"
                   className="min-h-[44px] sm:h-11 px-3.5 rounded-lg bg-white hover:bg-[#E5E5E5] text-[#161616] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus-ring"
                 >
-                  <span>{copy.lineCardCta}</span>
+                  <span>
+                    <StyledText text={copy.lineCardCta} styleKey="contactFooter.lineCardCta" />
+                  </span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
                 <button
@@ -297,7 +308,9 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   <Phone className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-white">{copy.phoneCardTitle}</p>
+                  <p className="text-xs font-semibold text-white">
+                    <StyledText text={copy.phoneCardTitle} styleKey="contactFooter.phoneCardTitle" />
+                  </p>
                   <p className="font-mono text-xs text-[#B9B9B9] mt-0.5">
                     <a
                       href={`tel:${brandConfig.mobile.replace(/[^0-9+]/g, '')}`}
@@ -314,7 +327,9 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 className="min-h-[40px] px-4 rounded-lg bg-transparent hover:bg-white border border-white/25 hover:border-white text-white hover:text-[#161616] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors shrink-0 focus-ring"
               >
                 <Phone className="w-3.5 h-3.5" />
-                <span>{copy.phoneCardCta}</span>
+                <span>
+                  <StyledText text={copy.phoneCardCta} styleKey="contactFooter.phoneCardCta" />
+                </span>
               </a>
             </div>
           </div>
@@ -469,14 +484,21 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>{copy.submitButtonText}</span>
+                      <span>
+                        <StyledText
+                          text={copy.submitButtonText}
+                          styleKey="contactFooter.submitButtonText"
+                        />
+                      </span>
                     </>
                   )}
                 </button>
 
                 <p className="text-[11px] text-[#878787] text-center flex items-center justify-center gap-1.5 leading-relaxed">
                   <Lock className="w-3 h-3 shrink-0" />
-                  <span>{copy.formFootnote}</span>
+                  <span>
+                    <StyledText text={copy.formFootnote} styleKey="contactFooter.formFootnote" />
+                  </span>
                 </p>
               </form>
             </div>

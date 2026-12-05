@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { StyledText } from './StyledText';
 
 const STEP_ICONS = [MessageSquare, LayoutTemplate, Code2, ShieldCheck];
 const WHY_ICONS = [ShieldCheck, FileCode2, Headphones];
@@ -144,10 +145,10 @@ function ProcessLaptopVisual({ badgeTitle, badgeSubtitle }) {
           </span>
           <div className="text-left leading-tight">
             <p className="text-[11px] sm:text-[13px] font-bold text-[#161616]">
-              {badgeTitle}
+              <StyledText text={badgeTitle} styleKey="process.laptopBadgeTitle" />
             </p>
             <p className="text-[10px] sm:text-xs font-medium text-[#505050] mt-0.5">
-              {badgeSubtitle}
+              <StyledText text={badgeSubtitle} styleKey="process.laptopBadgeSubtitle" />
             </p>
           </div>
         </div>
@@ -173,9 +174,13 @@ export function ProcessAndStackSection() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div className="lg:col-span-6">
               <h2 className="font-hero-thai text-[30px] sm:text-4xl lg:text-[48px] tracking-[-0.025em] leading-[1.16] text-white">
-                <span className="font-normal text-white/85">{copy.headingLead}</span>
+                <span className="font-normal text-white/85">
+                  <StyledText text={copy.headingLead} styleKey="process.headingLead" />
+                </span>
                 <br />
-                <strong className="font-bold text-white">{copy.headingHighlight}</strong>
+                <strong className="font-bold text-white">
+                  <StyledText text={copy.headingHighlight} styleKey="process.headingHighlight" />
+                </strong>
               </h2>
             </div>
 
@@ -214,11 +219,17 @@ export function ProcessAndStackSection() {
                         </div>
 
                         <h3 className="text-[16px] sm:text-[17px] font-bold text-[#161616] leading-snug">
-                          {item.title}
+                          <StyledText
+                            text={item.title}
+                            styleKey={`process.steps.${index}.title`}
+                          />
                         </h3>
 
                         <p className="text-[13px] text-[#505050] leading-[1.68] mt-2.5">
-                          {item.description}
+                          <StyledText
+                            text={item.description}
+                            styleKey={`process.steps.${index}.description`}
+                          />
                         </p>
                       </div>
 
@@ -226,7 +237,13 @@ export function ProcessAndStackSection() {
                       <div className="mt-6 pt-1">
                         <div className="w-full rounded-xl bg-[#161616] text-white px-3 py-2.5 text-[11px] font-medium inline-flex items-center justify-center gap-1.5 leading-snug">
                           <FileCheck2 className="w-3.5 h-3.5 text-white/80 shrink-0" />
-                          <span>ส่งมอบ: {item.deliverable}</span>
+                          <span>
+                            ส่งมอบ:{' '}
+                            <StyledText
+                              text={item.deliverable}
+                              styleKey={`process.steps.${index}.deliverable`}
+                            />
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -245,10 +262,10 @@ export function ProcessAndStackSection() {
             {/* Col 1: Title */}
             <div className="lg:col-span-3 lg:pr-7 space-y-2">
               <h3 className="font-hero-thai text-2xl sm:text-[26px] font-bold text-white tracking-[-0.02em] leading-tight">
-                {copy.whyTitle}
+                <StyledText text={copy.whyTitle} styleKey="process.whyTitle" />
               </h3>
               <p className="text-xs sm:text-[13px] text-[#B9B9B9] leading-relaxed">
-                {copy.whyDescription}
+                <StyledText text={copy.whyDescription} styleKey="process.whyDescription" />
               </p>
             </div>
 
@@ -264,11 +281,21 @@ export function ProcessAndStackSection() {
                     <Icon className="w-7 h-7 text-white stroke-[1.6] shrink-0 mt-0.5 sm:mt-0" />
                     <div>
                       <p className="text-sm font-bold text-white leading-snug">
-                        {item.title}
+                        <StyledText
+                          text={item.title}
+                          styleKey={`process.whyItems.${idx}.title`}
+                        />
                       </p>
                       <p className="text-xs text-[#B9B9B9] leading-relaxed mt-1">
-                        {item.line1}
-                        <br className="hidden sm:inline" /> {item.line2}
+                        <StyledText
+                          text={item.line1}
+                          styleKey={`process.whyItems.${idx}.line1`}
+                        />
+                        <br className="hidden sm:inline" />{' '}
+                        <StyledText
+                          text={item.line2}
+                          styleKey={`process.whyItems.${idx}.line2`}
+                        />
                       </p>
                     </div>
                   </div>
@@ -282,12 +309,16 @@ export function ProcessAndStackSection() {
                 href="#contact"
                 className="w-full min-h-[46px] px-5 rounded-full bg-white hover:bg-[#E5E5E5] text-[#161616] text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-ring"
               >
-                <span>{copy.whyCta}</span>
+                <span>
+                  <StyledText text={copy.whyCta} styleKey="process.whyCta" />
+                </span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
               <p className="inline-flex items-center justify-center gap-1.5 text-[11px] text-[#A3A3A3] mt-2.5 w-full text-center">
                 <Calendar className="w-3.5 h-3.5 text-[#878787] shrink-0" />
-                <span>{copy.whySubCta}</span>
+                <span>
+                  <StyledText text={copy.whySubCta} styleKey="process.whySubCta" />
+                </span>
               </p>
             </div>
           </div>

@@ -3,16 +3,17 @@ import { Phone, Mail, MessageSquare, MapPin, Lock } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { NAV_LINKS } from '../data/portfolioData';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { StyledText } from './StyledText';
 
 export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
   const { brandConfig, pageCopy } = useSiteSettings();
   const navCopy = pageCopy.navbar;
   const footerCopy = pageCopy.contactFooter;
   const footerLinks = [
-    { href: '#services', label: navCopy.linkServices },
-    { href: '#portfolio', label: navCopy.linkPortfolio },
-    { href: '#process', label: navCopy.linkProcess },
-    { href: '#contact', label: navCopy.linkContact },
+    { href: '#services', label: navCopy.linkServices, styleKey: 'navbar.linkServices' },
+    { href: '#portfolio', label: navCopy.linkPortfolio, styleKey: 'navbar.linkPortfolio' },
+    { href: '#process', label: navCopy.linkProcess, styleKey: 'navbar.linkProcess' },
+    { href: '#contact', label: navCopy.linkContact, styleKey: 'navbar.linkContact' },
   ];
   const handleAnchorClick = (e, href) => {
     if (!onNavigateSection) return;
@@ -33,10 +34,16 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
               </span>
             </div>
             <p className="text-[13px] text-[#A3A3A3] leading-[1.7] max-w-sm">
-              {footerCopy.footerDescription}
+              <StyledText
+                text={footerCopy.footerDescription}
+                styleKey="contactFooter.footerDescription"
+              />
             </p>
             <p className="text-[11px] font-mono text-[#B9B9B9]">
-              {footerCopy.footerTagline}
+              <StyledText
+                text={footerCopy.footerTagline}
+                styleKey="contactFooter.footerTagline"
+              />
             </p>
           </div>
 
@@ -51,7 +58,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
                     onClick={(e) => handleAnchorClick(e, link.href)}
                     className="hover:text-white transition-colors"
                   >
-                    {link.label}
+                    <StyledText text={link.label} styleKey={link.styleKey} />
                   </a>
                 </li>
               ))}
@@ -61,7 +68,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
                   onClick={(e) => handleAnchorClick(e, '#faq')}
                   className="hover:text-white transition-colors"
                 >
-                  {navCopy.linkFaq}
+                  <StyledText text={navCopy.linkFaq} styleKey="navbar.linkFaq" />
                 </a>
               </li>
               <li>

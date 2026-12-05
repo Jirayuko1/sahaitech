@@ -4,6 +4,7 @@ import { CASE_STUDIES, CASE_STUDY_FILTERS } from '../data/portfolioData';
 import { ProjectCardMedia } from './ProjectCardMedia';
 import { Reveal } from './Reveal';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { StyledText } from './StyledText';
 
 function ProjectCard({ study, onOpenCaseStudy, delay = 0, ctaLabel = 'ดูรายละเอียด' }) {
   const [hovered, setHovered] = useState(false);
@@ -65,7 +66,9 @@ function ProjectCard({ study, onOpenCaseStudy, delay = 0, ctaLabel = 'ดูร�
               </div>
 
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-blue-400 transition-colors shrink-0">
-                <span>{ctaLabel}</span>
+                <span>
+                  <StyledText text={ctaLabel} styleKey="portfolio.cardCta" />
+                </span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </div>
@@ -119,8 +122,12 @@ export function PortfolioSection({
         <Reveal>
           <div className="max-w-2xl mb-8 sm:mb-10">
             <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[42px] tracking-[-0.02em] leading-[1.2] text-white">
-              <span className="font-normal text-white/75">{copy.headingLead}</span>{' '}
-              <strong className="font-bold text-white">{copy.headingHighlight}</strong>
+              <span className="font-normal text-white/75">
+                <StyledText text={copy.headingLead} styleKey="portfolio.headingLead" />
+              </span>{' '}
+              <strong className="font-bold text-white">
+                <StyledText text={copy.headingHighlight} styleKey="portfolio.headingHighlight" />
+              </strong>
             </h2>
           </div>
         </Reveal>

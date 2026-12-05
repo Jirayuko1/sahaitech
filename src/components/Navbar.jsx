@@ -3,15 +3,16 @@ import { Menu, X, Lock, ArrowRight, Phone, ExternalLink } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { NAV_LINKS } from '../data/portfolioData';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { StyledText } from './StyledText';
 
 export function Navbar({ onOpenPortal }) {
   const { brandConfig, pageCopy } = useSiteSettings();
   const navCopy = pageCopy.navbar;
   const navItems = [
-    { href: '#services', label: navCopy.linkServices },
-    { href: '#portfolio', label: navCopy.linkPortfolio },
-    { href: '#process', label: navCopy.linkProcess },
-    { href: '#contact', label: navCopy.linkContact },
+    { href: '#services', label: navCopy.linkServices, styleKey: 'navbar.linkServices' },
+    { href: '#portfolio', label: navCopy.linkPortfolio, styleKey: 'navbar.linkPortfolio' },
+    { href: '#process', label: navCopy.linkProcess, styleKey: 'navbar.linkProcess' },
+    { href: '#contact', label: navCopy.linkContact, styleKey: 'navbar.linkContact' },
   ];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -107,7 +108,7 @@ export function Navbar({ onOpenPortal }) {
                       : 'text-white/80 hover:text-white'
                   }`}
                 >
-                  {link.label}
+                  <StyledText text={link.label} styleKey={link.styleKey} />
                   {isActive && (
                     <span
                       aria-hidden="true"
@@ -137,14 +138,18 @@ export function Navbar({ onOpenPortal }) {
                   isLightMode ? 'text-emerald-600' : 'text-emerald-400'
                 }`}
               />
-              <span>{navCopy.portalButton}</span>
+              <span>
+                <StyledText text={navCopy.portalButton} styleKey="navbar.portalButton" />
+              </span>
             </button>
 
             <a
               href="#contact"
               className="inline-flex items-center gap-2 h-10 px-4 sm:px-5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-semibold transition-colors focus-ring"
             >
-              <span>{navCopy.primaryCta}</span>
+              <span>
+                <StyledText text={navCopy.primaryCta} styleKey="navbar.primaryCta" />
+              </span>
               <ArrowRight className="w-3.5 h-3.5 hidden sm:inline" />
             </a>
 
@@ -200,7 +205,9 @@ export function Navbar({ onOpenPortal }) {
                       : 'text-[#505050] hover:text-[#161616] hover:bg-[#F5F5F5]'
                   }`}
                 >
-                  <span>{link.label}</span>
+                  <span>
+                    <StyledText text={link.label} styleKey={link.styleKey} />
+                  </span>
                   <ArrowRight className="w-4 h-4 text-[#878787]" />
                 </a>
               );
@@ -211,7 +218,9 @@ export function Navbar({ onOpenPortal }) {
               onClick={() => setMobileOpen(false)}
               className="flex items-center justify-between px-3.5 min-h-[46px] rounded-md text-sm font-medium text-[#505050] hover:text-[#161616] hover:bg-[#F5F5F5] transition-colors"
             >
-              <span>{navCopy.linkFaq}</span>
+              <span>
+                <StyledText text={navCopy.linkFaq} styleKey="navbar.linkFaq" />
+              </span>
               <ArrowRight className="w-4 h-4 text-[#878787]" />
             </a>
 
@@ -222,7 +231,9 @@ export function Navbar({ onOpenPortal }) {
                 className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-4 rounded-md border border-[#161616] bg-white hover:bg-[#161616] text-[#161616] hover:text-white text-sm font-semibold transition-colors"
               >
                 <Lock className="w-4 h-4 text-emerald-600" />
-                <span>{navCopy.mobilePortalButton}</span>
+                <span>
+                  <StyledText text={navCopy.mobilePortalButton} styleKey="navbar.mobilePortalButton" />
+                </span>
               </button>
 
               <div className="grid grid-cols-2 gap-2.5">
@@ -231,7 +242,9 @@ export function Navbar({ onOpenPortal }) {
                   className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-md bg-[#F5F5F5] border border-[#EBEBEB] text-[#161616] text-xs font-semibold"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#505050]" />
-                  <span>{navCopy.mobileCallButton}</span>
+                  <span>
+                    <StyledText text={navCopy.mobileCallButton} styleKey="navbar.mobileCallButton" />
+                  </span>
                 </a>
                 <a
                   href={brandConfig.lineUrl}

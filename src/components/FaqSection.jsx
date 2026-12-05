@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { StyledText } from './StyledText';
 
 export function FaqSection() {
   const { faqItems, pageCopy } = useSiteSettings();
@@ -23,15 +24,21 @@ export function FaqSection() {
           <Reveal className="lg:col-span-4">
             <div className="space-y-4">
               <h2 className="font-hero-thai text-[28px] sm:text-3xl lg:text-[38px] tracking-[-0.02em] leading-[1.2] text-[#161616]">
-                <span className="font-normal text-[#505050]">{copy.headingLead}</span>{' '}
-                <strong className="font-bold text-[#161616]">{copy.headingHighlight}</strong>
+                <span className="font-normal text-[#505050]">
+                  <StyledText text={copy.headingLead} styleKey="faq.headingLead" />
+                </span>{' '}
+                <strong className="font-bold text-[#161616]">
+                  <StyledText text={copy.headingHighlight} styleKey="faq.headingHighlight" />
+                </strong>
               </h2>
               <div className="pt-1">
                 <a
                   href="#contact"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#161616] hover:text-[#2563EB] transition-colors"
                 >
-                  <span>{copy.contactLinkText}</span>
+                  <span>
+                    <StyledText text={copy.contactLinkText} styleKey="faq.contactLinkText" />
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
