@@ -17,6 +17,7 @@ import {
   Tag,
   Wallet,
   AlertCircle,
+  FolderPlus,
 } from 'lucide-react';
 import {
   LEAD_STATUS_OPTIONS,
@@ -54,6 +55,7 @@ export function AdminLeadsPanel({
   initialSelectedLeadId = null,
   onReload,
   onLeadsChange,
+  onCreatePortalFromLead,
   onNotify,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -525,12 +527,23 @@ export function AdminLeadsPanel({
                     placeholder="เช่น โทรคุยแล้ว นัดส่งใบเสนอราคาวันจันทร์ 10:00 น. / ขอเพิ่มโมดูลออกใบกำกับภาษี..."
                     className="w-full rounded-xl border border-[#D4D4D4] bg-white px-3.5 py-2.5 text-sm text-[#161616] placeholder:text-[#878787] focus:border-[#2563EB] focus:outline-none"
                   />
-                  <div className="flex justify-end">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    {onCreatePortalFromLead && (
+                      <button
+                        type="button"
+                        onClick={() => onCreatePortalFromLead(selectedLead)}
+                        className="h-9 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                      >
+                        <FolderPlus className="w-3.5 h-3.5" />
+                        <span>สร้างห้องติดตามงานจาก Lead นี้</span>
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       disabled={savingNotes || notesDraft === (selectedLead.adminNotes || '')}
                       onClick={() => handleSaveNotes(selectedLead)}
-                      className="h-9 px-4 rounded-lg bg-[#161616] hover:bg-[#2563EB] disabled:bg-[#CCCCCC] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                      className="h-9 px-4 rounded-lg bg-[#161616] hover:bg-[#2563EB] disabled:bg-[#CCCCCC] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ml-auto"
                     >
                       {savingNotes ? (
                         <>

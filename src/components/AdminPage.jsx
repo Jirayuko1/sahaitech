@@ -32,6 +32,7 @@ import {
 import { BrandMark } from './BrandMark';
 import { AdminProjectForm } from './AdminProjectForm';
 import { AdminLeadsPanel } from './AdminLeadsPanel';
+import { AdminPortalPanel } from './AdminPortalPanel';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import {
   checkIsCurrentUserAdmin,
@@ -43,6 +44,7 @@ import {
   seedDefaultProjects,
 } from '../services/portfolioService';
 import { fetchAdminLeads, getStatusMeta } from '../services/leadsService';
+import { fetchAdminPortalProjects } from '../services/portalService';
 
 function formatShortThaiDate(iso) {
   if (!iso) return '';
@@ -90,6 +92,12 @@ export function AdminPage({ onExitAdmin, onOpenCaseStudy, onPortfolioUpdated }) 
   const [loadingLeads, setLoadingLeads] = useState(false);
   const [leadsError, setLeadsError] = useState('');
 
+  // Client Portal projects state
+  const [portalProjects, setPortalProjects] = useState([]);
+  const [loadingPortal, setLoadingPortal] = useState(false);
+  const [portalError, setPortalError] = useState('');
+  const [prefillPortalLead, setPrefillPortalLead] = useState(null);
+
   const [toast, setToast] = useState(null);
 
   const showToast = useCallback((type, message) => {
@@ -121,6 +129,19 @@ export function AdminPage({ onExitAdmin, onOpenCaseStudy, onPortfolioUpdated }) 
       setLeadsError(err.message || 'ไม่สามารถโหลดรายการใบเสนอราคาได้');
     } finally {
       setLoadingLeads(false);
+    }
+  }, []);
+
+  const loadPortalProjects = useCallback(async () => {
+    setLoadingPortal(true);
+    setPortalError('');
+    try {
+      const list = await fetchAdminPortalProjects();
+      setPortalProjects(list);
+    } catch (err) {
+      setPortalError(err.message || 'ไม่สามารถโหลดโครงการลูกค้าได้');
+    } finally {
+      setLoadingPortal(false);
     }
   }, []);
 
@@ -164,8 +185,9 @@ export function AdminPage({ onExitAdmin, onOpenCaseStudy, onPortfolioUpdated }) 
     if (session && isAdmin) {
       loadProjects();
       loadLeads();
+      loadPortalProjects();
     }
-  }, [session, isAdmin, loadProjects, loadLeads]);
+  }, [session, isAdmin, loadProjects, loadLeads, loadPortalProjects]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -197,6 +219,7 @@ export function AdminPage({ onExitAdmin, onOpenCaseStudy, onPortfolioUpdated }) 
     await supabase.auth.signOut();
     setProjects([]);
     setLeads([]);
+    setPortalProjects([]);
     setEditingProject(null);
     setEmail('');
     setPassword('');
@@ -536,6 +559,8 @@ VALUES ('${session.user?.email}');`}
   const draftCount = projects.length - publishedCount;
   const unreadLeadsCount = leads.filter((l) => !l.isRead).length;
   const wonLeadsCount = leads.filter((l) => l.status === 'won').length;
+  const unreadPortalCount = portalProjects.filter((p) => p.hasUnreadClientMsg).length;
+  const activePortalCount = portalProjects.filter((p) => p.overallProgress < 100).length;
 
   const NAV_ITEMS = [
     { key: 'overview', label: 'ภาพรวมสตูดิโอ', icon: LayoutDashboard },
@@ -547,18 +572,21 @@ VALUES ('${session.user?.email}');`}
       badgeAccent: true,
     },
     {
+      key: 'portal',
+      label: 'ห้องติดตามงานลูกค้า',
+      icon: Users,
+      badge:
+        unreadPortalCount > 0
+          ? String(unreadPortalCount)
+          : String(portalProjects.length),
+      badgeAccent: unreadPortalCount > 0,
+    },
+    {
       key: 'portfolio',
       label: 'จัดการผลงาน',
       icon: FolderKanban,
       badge: String(projects.length),
       badgeAccent: false,
-    },
-    {
-      key: 'portal',
-      label: 'ห้องติดตามงานลูกค้า',
-      icon: Users,
-      badge: 'เฟส 2',
-      badgeMuted: true,
     },
     {
       key: 'settings',
@@ -572,19 +600,19 @@ VALUES ('${session.user?.email}');`}
   const pageMeta = {
     overview: {
       title: 'ภาพรวมสตูดิโอ',
-      subtitle: 'ติดตามใบเสนอราคาใหม่และสถานะผลงานทั้งหมดในหน้าเดียว',
+      subtitle: 'ติดตามใบเสนอราคาใหม่ โครงการลูกค้า และผลงานทั้งหมดในหน้าเดียว',
     },
     leads: {
       title: 'ใบเสนอราคา & งานขาย (Leads CRM)',
       subtitle: 'ลูกค้าที่ส่งข้อมูลจากหน้าเว็บจะบันทึกลงที่นี่และแจ้งเตือนเข้า Discord ทันที',
     },
+    portal: {
+      title: 'ห้องติดตามงานลูกค้า (Client Portal /track)',
+      subtitle: 'ออกรหัสโครงการ + PIN 4 หลัก อัปเดตความคืบหน้า 4 เฟส และรับ-ตอบคอมเมนต์ลูกค้าแบบเรียลไทม์',
+    },
     portfolio: {
       title: 'จัดการผลงาน (Portfolio CMS)',
       subtitle: 'เพิ่ม แก้ไข อัปโหลดรูป-วิดีโอ และอัปเดตขึ้นหน้าเว็บ sahaitech.com ทันที',
-    },
-    portal: {
-      title: 'ห้องติดตามงานลูกค้า (Client Portal)',
-      subtitle: 'พร้อมต่อยอดเชื่อมหน้า /track ในเฟส 2',
     },
     settings: {
       title: 'ตั้งค่าเว็บ แพ็กเกจราคา & FAQ',
@@ -861,18 +889,21 @@ VALUES ('${session.user?.email}');`}
                   </p>
                 </button>
 
-                <div className="rounded-2xl bg-[#161616] text-white border border-white/[0.1] p-5 flex flex-col justify-between">
-                  <p className="text-xs font-medium text-[#B9B9B9]">สถานะการเชื่อมต่อ</p>
-                  <div className="mt-2 space-y-1">
-                    <p className="text-sm font-bold text-white inline-flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                      <span>Supabase ออนไลน์</span>
-                    </p>
-                    <p className="text-[11px] text-[#878787]">
-                      อัปเดตข้อมูล Real-time ขึ้น sahaitech.com
-                    </p>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => handleSelectNav('portal')}
+                  className="text-left rounded-2xl bg-[#161616] text-white border border-white/[0.1] hover:border-[#2563EB] p-5 transition-colors flex flex-col justify-between"
+                >
+                  <p className="text-xs font-medium text-[#B9B9B9]">โครงการลูกค้า (Client Portal)</p>
+                  <p className="font-mono text-3xl font-bold text-white mt-1.5">
+                    {portalProjects.length}
+                  </p>
+                  <p className="text-[11px] text-emerald-400 mt-1">
+                    {unreadPortalCount > 0
+                      ? `มีข้อความลูกค้าใหม่ ${unreadPortalCount} โครงการ`
+                      : `กำลังพัฒนา ${activePortalCount} โครงการ`}
+                  </p>
+                </button>
               </div>
 
               {/* 2-Column Overview Grid */}
@@ -983,6 +1014,18 @@ VALUES ('${session.user?.email}');`}
 
                     <button
                       type="button"
+                      onClick={() => handleSelectNav('portal')}
+                      className="w-full h-11 px-4 rounded-xl bg-[#F5F5F5] hover:bg-[#EBEBEB] border border-[#E5E5E5] text-[#161616] text-xs sm:text-sm font-semibold inline-flex items-center justify-between transition-colors"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <Users className="w-4 h-4 text-[#2563EB]" />
+                        <span>จัดการห้องติดตามงานลูกค้า ({portalProjects.length})</span>
+                      </span>
+                      <ArrowRight className="w-4 h-4 text-[#878787]" />
+                    </button>
+
+                    <button
+                      type="button"
                       onClick={() => handleSelectNav('portfolio')}
                       className="w-full h-11 px-4 rounded-xl bg-[#F5F5F5] hover:bg-[#EBEBEB] border border-[#E5E5E5] text-[#161616] text-xs sm:text-sm font-semibold inline-flex items-center justify-between transition-colors"
                     >
@@ -1017,6 +1060,22 @@ VALUES ('${session.user?.email}');`}
               initialSelectedLeadId={focusedLeadId}
               onReload={loadLeads}
               onLeadsChange={setLeads}
+              onCreatePortalFromLead={(lead) => {
+                setPrefillPortalLead(lead);
+                setActiveTab('portal');
+              }}
+              onNotify={showToast}
+            />
+          ) : activeTab === 'portal' ? (
+            /* CLIENT PORTAL MANAGER MODULE (PHASE 2) */
+            <AdminPortalPanel
+              projects={portalProjects}
+              loading={loadingPortal}
+              error={portalError}
+              prefillLead={prefillPortalLead}
+              onClearPrefillLead={() => setPrefillPortalLead(null)}
+              onReload={loadPortalProjects}
+              onProjectsChange={setPortalProjects}
               onNotify={showToast}
             />
           ) : activeTab === 'portfolio' ? (
@@ -1324,18 +1383,16 @@ VALUES ('${session.user?.email}');`}
               )}
             </div>
           ) : (
-            /* PHASE 2 / PHASE 3 PLACEHOLDER */
+            /* PHASE 3 PLACEHOLDER */
             <div className="rounded-2xl bg-white border border-[#E5E5E5] p-10 text-center space-y-3">
               <p className="font-mono text-xs uppercase text-[#2563EB] font-semibold">
-                {activeTab === 'portal' ? 'PHASE 2 · READY TO EXTEND' : 'PHASE 3 · READY TO EXTEND'}
+                PHASE 3 · READY TO EXTEND
               </p>
               <h2 className="text-lg font-bold text-[#161616]">
-                {activeTab === 'portal'
-                  ? 'ระบบจัดการ Client Portal ลูกค้าจริง (/track)'
-                  : 'ระบบจัดการแพ็กเกจราคา, FAQ และตั้งค่าช่องทางติดต่อ'}
+                ระบบจัดการแพ็กเกจราคา, FAQ และตั้งค่าช่องทางติดต่อ
               </h2>
               <p className="text-xs sm:text-sm text-[#666666] max-w-md mx-auto leading-relaxed">
-                โครงสร้าง Sidebar และฐานข้อมูล Supabase พร้อมแล้ว สามารถสั่งต่อยอดเฟสถัดไปได้ทันทีเมื่อพร้อมค่ะ
+                โครงสร้าง Sidebar และฐานข้อมูล Supabase พร้อมแล้ว สามารถสั่งต่อยอดเฟส 3 ได้ทันทีเมื่อพร้อมค่ะ
               </p>
             </div>
           )}
