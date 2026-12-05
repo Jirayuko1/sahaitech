@@ -167,61 +167,42 @@ export async function uploadPortalFile(file, projectId) {
 }
 
 /**
- * ล็อกอินฝั่งลูกค้าผ่าน RPC `portal_login` (ตรวจ Project ID + PIN ฝั่งเซิร์ฟเวอร์)
- * หากฐานข้อมูลยังไม่ถูกสร้างหรือยังไม่ได้ Seed โครงการตัวอย่าง จะ Fallback ไปใช้ข้อมูลตัวอย่าง SHT-2026 / SHT-2027 อัตโนมัติ
+ * ล็อกอินฝั่งลูกค้าผ่าน RPC `portal_login` (ตรวจ Project ID + PIN ฝั่งเซิร์ฟเวอร์ Supabase เท่านั้น)
  */
 export async function loginClientPortal(projectId, pin) {
   const normalizedId = String(projectId || '').trim().toUpperCase();
   const normalizedPin = String(pin || '').trim();
 
   if (!normalizedId || !normalizedPin) {
-    throw new Error('กรุณากรอกรหัสโครงการและรหัส PIN 4 หลัก');
+    throw new Error('กรุณากรอกรหัสโครงการและรหัสผ่าน 4 หลัก');
   }
 
-  if (isSupabaseConfigured && supabase) {
-    try {
-      const { data, error } = await supabase.rpc('portal_login', {
-        p_project_id: normalizedId,
-        p_pin: normalizedPin,
-      });
-
-      if (!error && data?.project) {
-        return {
-          project: dbProjectToPortalModel(data.project),
-          entries: Array.isArray(data.entries)
-            ? data.entries.map(dbEntryToTimelineItem)
-            : [],
-          source: 'supabase',
-        };
-      }
-    } catch {
-      // Fall through to sample check below
-    }
+  if (!isSupabaseConfigured || !supabase) {
+    throw new Error('ระบบติดตามงานอยู่ระหว่างการเชื่อมต่อฐานข้อมูล กรุณาติดต่อทีมงาน');
   }
 
-  // Fallback for built-in sample demo projects (SHT-2026 / SHT-2027)
-  const fallback = CLIENT_PORTAL_PROJECTS[normalizedId];
-  if (fallback && fallback.pin === normalizedPin) {
-    return {
-      project: {
-        ...fallback,
-        stagingUrl: '',
-        isActive: true,
-      },
-      entries: fallback.initialTimeline || [],
-      source: 'demo-local',
-    };
+  const { data, error } = await supabase.rpc('portal_login', {
+    p_project_id: normalizedId,
+    p_pin: normalizedPin,
+  });
+
+  if (error) {
+    throw new Error('ไม่สามารถตรวจสอบข้อมูลได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง');
   }
 
-  if (fallback && fallback.pin !== normalizedPin) {
+  if (!data?.project) {
     throw new Error(
-      `รหัส PIN ไม่ถูกต้อง (รหัส PIN สำหรับโครงการตัวอย่าง ${normalizedId} คือ ${fallback.pin})`
+      'ไม่พบรหัสโครงการหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบรหัสที่ได้รับจากทีมงานอีกครั้ง'
     );
   }
 
-  throw new Error(
-    'ไม่พบรหัสโครงการหรือรหัส PIN ไม่ถูกต้อง กรุณาตรวจสอบข้อมูลอีกครั้ง'
-  );
+  return {
+    project: dbProjectToPortalModel(data.project),
+    entries: Array.isArray(data.entries)
+      ? data.entries.map(dbEntryToTimelineItem)
+      : [],
+    source: 'supabase',
+  };
 }
 
 /**

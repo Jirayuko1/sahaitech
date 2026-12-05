@@ -351,13 +351,6 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 ))}
               </div>
 
-              <div className="rounded-xl bg-blue-50 border border-blue-100 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="text-[#505050]">รหัสทดลองเข้าใช้งานระบบตัวอย่าง:</span>
-                <span className="font-mono font-semibold text-[#161616]">
-                  ID: SHT-2026 · PIN: 1234
-                </span>
-              </div>
-
               <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
                 <button
                   type="button"
@@ -367,7 +360,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                   }}
                   className="flex-1 min-h-[44px] px-5 rounded-full bg-[#161616] hover:bg-[#2563EB] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-ring"
                 >
-                  <span>ทดลองเข้าห้องติดตามงานเลย</span>
+                  <span>เข้าสู่ห้องติดตามงาน</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button

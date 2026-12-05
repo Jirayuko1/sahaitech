@@ -108,12 +108,6 @@ export function ClientPortal({
 
   if (mode === 'modal' && !isOpen) return null;
 
-  const handleFillSampleCredentials = (id = 'SHT-2026', pin = '1234') => {
-    setProjectIdInput(id);
-    setPinInput(pin);
-    setLoginError('');
-  };
-
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     if (loggingIn) return;
@@ -432,29 +426,6 @@ export function ClientPortal({
             )}
           </button>
         </form>
-
-        {/* Subtle Sample Project Preview */}
-        <div className="pt-4 border-t border-white/[0.1] space-y-2.5">
-          <p className="text-[11px] text-[#A3A3A3] text-center">
-            ยังไม่มีโครงการ? ลองกดดูตัวอย่างหน้าติดตามงานได้ทันที
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => handleFillSampleCredentials('SHT-2026', '1234')}
-              className="min-h-[38px] px-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-white text-xs font-medium transition-colors"
-            >
-              ตัวอย่างงานกำลังทำ (75%)
-            </button>
-            <button
-              type="button"
-              onClick={() => handleFillSampleCredentials('SHT-2027', '5678')}
-              className="min-h-[38px] px-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-white text-xs font-medium transition-colors"
-            >
-              ตัวอย่างงานส่งมอบแล้ว (100%)
-            </button>
-          </div>
-        </div>
 
         {/* Friendly Non-Tech Help Footer */}
         <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
