@@ -71,7 +71,7 @@ function createEmptyProjectDraft(existingProjects, prefillLead = null) {
     startDate,
     targetLaunchDate: '',
     overallProgress: 25,
-    statusLabel: 'กำลังพัฒนา (Phase 2)',
+    statusLabel: 'กำลังดำเนินการ (ขั้นตอนที่ 2 จาก 4)',
     stagingVersion: 'v0.1.0',
     stagingUrl: '',
     stagingUrlLabel: '',
@@ -79,8 +79,8 @@ function createEmptyProjectDraft(existingProjects, prefillLead = null) {
     phases: DEFAULT_PORTAL_PHASES.map((p) => ({ ...p })),
     isActive: true,
     welcomeNote: prefillLead
-      ? `เปิดห้องติดตามงานสำหรับโครงการของคุณเรียบร้อยแล้ว ทีมวิศวกรกำลังสรุปโครงสร้างตามบรีฟ: ${prefillLead.details?.slice(0, 180) || ''}`
-      : 'เปิดห้องติดตามความคืบหน้าโครงการเรียบร้อยแล้ว ทีมวิศวกร SahaiTech จะอัปเดตความคืบหน้าให้ตรวจสอบทุกสัปดาห์ครับ',
+      ? `เปิดพื้นที่ติดตามงานสำหรับโครงการของคุณเรียบร้อยแล้ว ทีมงานกำลังสรุปรายละเอียดตามข้อมูลที่คุณแจ้งไว้: ${prefillLead.details?.slice(0, 180) || ''}`
+      : 'ยินดีต้อนรับสู่ศูนย์ติดตามงานโครงการครับ ทีมงาน SahaiTech จะอัปเดตความคืบหน้าให้คุณตรวจสอบได้ตลอด 24 ชม. หากมีคำถามหรือต้องการแนบเอกสารเพิ่มเติม สามารถส่งข้อความมาในหน้านี้ได้ทันทีครับ',
   };
 }
 

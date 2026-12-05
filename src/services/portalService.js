@@ -6,31 +6,31 @@ const PORTAL_BUCKET = 'portal-files';
 export const DEFAULT_PORTAL_PHASES = [
   {
     step: 1,
-    name: 'เก็บ Requirement & วางโครงสร้าง',
+    name: 'สรุปความต้องการและแผนงาน',
     progress: 100,
     status: 'completed',
-    note: 'สรุปขอบเขตงานและวางโครงสร้างฐานข้อมูลเรียบร้อย',
+    note: 'สรุปรายละเอียดงานและวางแผนการทำงานเรียบร้อยแล้ว',
   },
   {
     step: 2,
-    name: 'ออกแบบ UI/UX Prototype',
+    name: 'ออกแบบหน้าตาและขั้นตอนใช้งาน',
     progress: 50,
     status: 'in_progress',
-    note: 'กำลังออกแบบหน้าจอและรอตรวจแบบ',
+    note: 'กำลังออกแบบหน้าจอเพื่อให้ใช้งานง่ายและส่งให้ตรวจแบบ',
   },
   {
     step: 3,
-    name: 'พัฒนาระบบ & เชื่อมต่อ API',
+    name: 'พัฒนาระบบและฟังก์ชันหลัก',
     progress: 0,
     status: 'pending',
-    note: 'รอดำเนินการหลังยืนยันแบบหน้าจอ',
+    note: 'จะเริ่มดำเนินการทันทีหลังยืนยันแบบหน้าจอเรียบร้อย',
   },
   {
     step: 4,
-    name: 'ทดสอบ UAT & ส่งมอบระบบจริง',
+    name: 'ทดสอบก่อนเปิดใช้และส่งมอบงาน',
     progress: 0,
     status: 'pending',
-    note: 'ตรวจรับระบบและส่งมอบ Source Code 100%',
+    note: 'ตรวจรับระบบ อบรมการใช้งาน และส่งมอบงานครบ 100%',
   },
 ];
 
@@ -49,12 +49,12 @@ export function computeOverallProgress(phases = []) {
 }
 
 export function deriveStatusLabel(phases = [], overallProgress = 0) {
-  if (overallProgress >= 100) return 'ส่งมอบแล้ว (รับประกัน 90 วัน)';
+  if (overallProgress >= 100) return 'ส่งมอบงานเรียบร้อยแล้ว (ดูแลหลังการขาย 90 วัน)';
   const active = phases.find((p) => p.status === 'in_progress');
-  if (active) return `กำลังพัฒนา (Phase ${active.step})`;
+  if (active) return `กำลังดำเนินการ (ขั้นตอนที่ ${active.step} จาก 4)`;
   const completedCount = phases.filter((p) => p.status === 'completed').length;
-  if (completedCount === 0) return 'เริ่มดำเนินการ (Phase 1)';
-  return `กำลังดำเนินการ (Phase ${Math.min(4, completedCount + 1)})`;
+  if (completedCount === 0) return 'เริ่มดำเนินการ (ขั้นตอนที่ 1 จาก 4)';
+  return `กำลังดำเนินการ (ขั้นตอนที่ ${Math.min(4, completedCount + 1)} จาก 4)`;
 }
 
 export function generateRandomPin() {
@@ -244,13 +244,13 @@ export async function postClientPortalComment({
     month: 'short',
     year: 'numeric',
   });
-  const weekLabel = `${dateStr} เวลา ${timeStr} น. · ข้อความจากผู้ว่าจ้าง`;
+  const weekLabel = `${dateStr} เวลา ${timeStr} น.`;
   const title =
     file && !cleanDesc
-      ? `เอกสารแนบเพิ่มเติม: ${file.name}`
-      : 'บันทึกเพิ่มเติมจากผู้ว่าจ้าง';
+      ? `แนบไฟล์เพิ่มเติม: ${file.name}`
+      : 'ข้อความจากคุณถึงทีมงาน';
   const finalDesc =
-    cleanDesc || 'แนบไฟล์เอกสารเพิ่มเติมเพื่อให้ทีมวิศวกรตรวจสอบ';
+    cleanDesc || 'แนบไฟล์เอกสารหรือรูปภาพเพิ่มเติมเพื่อให้ทีมงานตรวจสอบ';
 
   if (source === 'supabase' && isSupabaseConfigured && supabase) {
     let uploadedAttachment = null;
