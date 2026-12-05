@@ -9,6 +9,7 @@ import { FaqSection } from './components/FaqSection';
 import { ContactQuoteSection } from './components/ContactQuoteSection';
 import { Footer } from './components/Footer';
 import { ClientPortal } from './components/ClientPortal';
+import { AdminPortal } from './components/AdminPortal';
 import { LiveDemoModal } from './components/LiveDemoModal';
 import { CaseStudyPage } from './components/CaseStudyPage';
 import { PrivacyPolicyModal, LineContactModal } from './components/Modals';
@@ -21,6 +22,11 @@ function isTrackPath() {
   return window.location.pathname.replace(/\/+$/, '') === '/track';
 }
 
+function isAdminPath() {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname.replace(/\/+$/, '') === '/admin';
+}
+
 function getWorkSlugFromPath() {
   if (typeof window === 'undefined') return null;
   const clean = window.location.pathname.replace(/\/+$/, '');
@@ -30,6 +36,7 @@ function getWorkSlugFromPath() {
 
 export default function App() {
   const [routeIsTrack, setRouteIsTrack] = useState(isTrackPath);
+  const [routeIsAdmin, setRouteIsAdmin] = useState(isAdminPath);
   const [activeWorkSlug, setActiveWorkSlug] = useState(getWorkSlugFromPath);
   const [portalModalOpen, setPortalModalOpen] = useState(false);
   const [activeDemo, setActiveDemo] = useState(null);
@@ -41,6 +48,7 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       setRouteIsTrack(isTrackPath());
+      setRouteIsAdmin(isAdminPath());
       setActiveWorkSlug(getWorkSlugFromPath());
     };
     window.addEventListener('popstate', handlePopState);
@@ -49,6 +57,10 @@ export default function App() {
 
   // Update browser tab title dynamically per route
   useEffect(() => {
+    if (routeIsAdmin) {
+      document.title = 'Admin Console — จัดการระบบติดตามโครงการ | SahaiTech';
+      return;
+    }
     if (routeIsTrack) {
       document.title = 'Client Portal — ระบบติดตามความคืบหน้าโครงการ | SahaiTech';
       return;
@@ -62,7 +74,7 @@ export default function App() {
     }
     document.title =
       'SahaiTech — รับพัฒนาเว็บไซต์ แอปพลิเคชัน และระบบซอฟต์แวร์ตามสั่งสำหรับธุรกิจ';
-  }, [routeIsTrack, activeWorkSlug]);
+  }, [routeIsAdmin, routeIsTrack, activeWorkSlug]);
 
   useEffect(() => {
     const hasModal =
@@ -80,16 +92,30 @@ export default function App() {
     setPortalModalOpen(true);
   }, []);
 
-  const handleOpenTrackPage = useCallback(() => {
+  const handleOpenTrackPage = useCallback((projectId = null) => {
     setPortalModalOpen(false);
     setActiveWorkSlug(null);
-    window.history.pushState({}, '', '/track');
+    setRouteIsAdmin(false);
+    const nextUrl =
+      typeof projectId === 'string' && projectId
+        ? `/track?project=${encodeURIComponent(projectId)}`
+        : '/track';
+    window.history.pushState({}, '', nextUrl);
     setRouteIsTrack(true);
+  }, []);
+
+  const handleOpenAdminPage = useCallback(() => {
+    setPortalModalOpen(false);
+    setActiveWorkSlug(null);
+    setRouteIsTrack(false);
+    window.history.pushState({}, '', '/admin');
+    setRouteIsAdmin(true);
   }, []);
 
   const handleExitTrackPage = useCallback(() => {
     window.history.pushState({}, '', '/');
     setRouteIsTrack(false);
+    setRouteIsAdmin(false);
   }, []);
 
   const handleOpenCaseStudy = useCallback((study) => {
@@ -151,6 +177,16 @@ export default function App() {
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
+  // Dedicated standalone `/admin` route support
+  if (routeIsAdmin) {
+    return (
+      <AdminPortal
+        onBackHome={handleExitTrackPage}
+        onOpenClientTrack={(projId) => handleOpenTrackPage(projId)}
+      />
+    );
+  }
+
   // Dedicated standalone `/track` route support
   if (routeIsTrack) {
     return (
@@ -159,6 +195,7 @@ export default function App() {
           mode="page"
           isOpen
           onClose={handleExitTrackPage}
+          onOpenAdmin={handleOpenAdminPage}
           onOpenStagingDemo={(demoStudy) => setActiveDemo(demoStudy)}
         />
         <LiveDemoModal
@@ -201,6 +238,7 @@ export default function App() {
           onClose={() => setPortalModalOpen(false)}
           onOpenStagingDemo={(demoStudy) => setActiveDemo(demoStudy)}
           onOpenFullPage={handleOpenTrackPage}
+          onOpenAdmin={handleOpenAdminPage}
           suspendEscape={Boolean(activeDemo)}
         />
 
@@ -257,6 +295,7 @@ export default function App() {
         onClose={() => setPortalModalOpen(false)}
         onOpenStagingDemo={(demoStudy) => setActiveDemo(demoStudy)}
         onOpenFullPage={handleOpenTrackPage}
+        onOpenAdmin={handleOpenAdminPage}
         suspendEscape={Boolean(activeDemo)}
       />
 
