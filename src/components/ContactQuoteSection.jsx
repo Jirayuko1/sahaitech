@@ -15,9 +15,10 @@ import {
   Phone,
   Loader2,
 } from 'lucide-react';
-import { BRAND_CONFIG, SERVICE_PACKAGES, BUDGET_OPTIONS } from '../data/portfolioData';
+import { BUDGET_OPTIONS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 import { submitQuoteLead } from '../services/leadsService';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 const QUICK_BRIEF_TEMPLATES = [
   {
@@ -47,9 +48,12 @@ const QUICK_BRIEF_TEMPLATES = [
 ];
 
 export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
+  const { brandConfig, servicePackages } = useSiteSettings();
   const [fullName, setFullName] = useState('');
   const [contactInfo, setContactInfo] = useState('');
-  const [systemType, setSystemType] = useState(SERVICE_PACKAGES[1].formValue);
+  const [systemType, setSystemType] = useState(
+    servicePackages[1]?.formValue || servicePackages[0]?.formValue || ''
+  );
   const [budget, setBudget] = useState(BUDGET_OPTIONS[1]);
   const [details, setDetails] = useState('');
   const [leadSource, setLeadSource] = useState('contact_form');
@@ -165,14 +169,14 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
   };
 
   const lineShareUrl = submittedSummary
-    ? `https://line.me/R/oaMessage/${BRAND_CONFIG.lineId}/?${encodeURIComponent(submittedSummary.rawText)}`
-    : BRAND_CONFIG.lineUrl;
+    ? `https://line.me/R/oaMessage/${brandConfig.lineId}/?${encodeURIComponent(submittedSummary.rawText)}`
+    : brandConfig.lineUrl;
 
   const emailShareUrl = submittedSummary
-    ? `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(
+    ? `mailto:${brandConfig.email}?subject=${encodeURIComponent(
         `ขอใบเสนอราคาโปรเจกต์ — ${submittedSummary.fullName}`
       )}&body=${encodeURIComponent(submittedSummary.rawText)}`
-    : `mailto:${BRAND_CONFIG.email}`;
+    : `mailto:${brandConfig.email}`;
 
   const handleApplyQuickBrief = (tpl) => {
     setSystemType(tpl.systemType);
@@ -217,9 +221,9 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">{BRAND_CONFIG.responseSla}</p>
+                  <p className="text-sm font-semibold text-white">{brandConfig.responseSla}</p>
                   <p className="text-xs text-[#A3A3A3] mt-0.5">
-                    เวลาทำการ {BRAND_CONFIG.workingHours}
+                    เวลาทำการ {brandConfig.workingHours}
                   </p>
                 </div>
               </div>
@@ -250,14 +254,14 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                     ต้องการส่งบรีฟหรือปรึกษาด่วนทาง LINE?
                   </h3>
                   <p className="text-xs text-[#A3A3A3] mt-0.5">
-                    LINE Official: <strong className="font-mono text-white">{BRAND_CONFIG.lineId}</strong>
+                    LINE Official: <strong className="font-mono text-white">{brandConfig.lineId}</strong>
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <a
-                  href={BRAND_CONFIG.lineUrl}
+                  href={brandConfig.lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[44px] sm:h-11 px-3.5 rounded-lg bg-white hover:bg-[#E5E5E5] text-[#161616] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus-ring"
@@ -270,7 +274,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   onClick={onOpenLineModal}
                   className="min-h-[44px] sm:h-11 px-3.5 rounded-lg bg-transparent hover:bg-white/[0.08] border border-white/25 hover:border-white/50 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus-ring"
                 >
-                  {BRAND_CONFIG.lineQrImage ? (
+                  {brandConfig.lineQrImage ? (
                     <>
                       <QrCode className="w-3.5 h-3.5 shrink-0" />
                       <span>ดู QR Code</span>
@@ -295,17 +299,17 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                   <p className="text-xs font-semibold text-white">โทรปรึกษาทีมงานโดยตรง</p>
                   <p className="font-mono text-xs text-[#B9B9B9] mt-0.5">
                     <a
-                      href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+                      href={`tel:${brandConfig.mobile.replace(/[^0-9+]/g, '')}`}
                       className="text-white hover:underline"
                     >
-                      {BRAND_CONFIG.mobile}
+                      {brandConfig.mobile}
                     </a>
                   </p>
                 </div>
               </div>
 
               <a
-                href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+                href={`tel:${brandConfig.mobile.replace(/[^0-9+]/g, '')}`}
                 className="min-h-[40px] px-4 rounded-lg bg-transparent hover:bg-white border border-white/25 hover:border-white text-white hover:text-[#161616] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors shrink-0 focus-ring"
               >
                 <Phone className="w-3.5 h-3.5" />
@@ -382,7 +386,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                       onChange={(e) => setSystemType(e.target.value)}
                       className={inputClass}
                     >
-                      {SERVICE_PACKAGES.map((pkg) => (
+                      {servicePackages.map((pkg) => (
                         <option key={pkg.id} value={pkg.formValue} className="bg-[#1D1D1D] text-white">
                           {pkg.name} (เริ่มต้น {pkg.startingPrice} บ.)
                         </option>
@@ -516,12 +520,12 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
               {submittedSummary.savedToDb ? (
                 <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm text-emerald-900 leading-relaxed">
                   <strong>ทีมวิศวกร SahaiTech ได้รับข้อมูลของคุณแล้ว!</strong> เราจะตรวจสอบรายละเอียดและติดต่อกลับภายใน 24 ชม. หรือหากต้องการส่งไฟล์บรีฟเพิ่มเติม สามารถกดทัก{' '}
-                  <strong>LINE OA ({BRAND_CONFIG.lineId})</strong> ด้านล่างได้ทันทีค่ะ
+                  <strong>LINE OA ({brandConfig.lineId})</strong> ด้านล่างได้ทันทีค่ะ
                 </div>
               ) : (
                 <p className="text-xs sm:text-sm text-[#505050] leading-relaxed">
                   คุณสามารถกด <strong className="text-[#161616]">คัดลอกข้อความ</strong> ด้านล่าง หรือกดปุ่ม{' '}
-                  <strong className="text-[#161616]">เปิดลิงก์ LINE OA ({BRAND_CONFIG.lineId})</strong>{' '}
+                  <strong className="text-[#161616]">เปิดลิงก์ LINE OA ({brandConfig.lineId})</strong>{' '}
                   เพื่อส่งข้อความสรุปให้ทีมวิศวกรประเมินราคาต่อได้ทันที
                 </p>
               )}
@@ -565,7 +569,7 @@ export function ContactQuoteSection({ preselectedPackage, onOpenLineModal }) {
                 className="w-full min-h-[42px] px-4 rounded-md bg-[#F5F5F5] hover:bg-[#EBEBEB] border border-[#E2E2E2] text-[#161616] text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-[#505050]" />
-                <span>หรือส่งข้อมูลทางอีเมล ({BRAND_CONFIG.email})</span>
+                <span>หรือส่งข้อมูลทางอีเมล ({brandConfig.email})</span>
               </a>
             </div>
           </div>

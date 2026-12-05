@@ -9,7 +9,8 @@ import {
   Clock,
   ShieldCheck,
 } from 'lucide-react';
-import { BRAND_CONFIG, PRIVACY_POLICY_SECTIONS } from '../data/portfolioData';
+import { PRIVACY_POLICY_SECTIONS } from '../data/portfolioData';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function PrivacyPolicyModal({ isOpen, onClose }) {
   useEffect(() => {
@@ -82,6 +83,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }) {
 }
 
 export function LineContactModal({ isOpen, onClose }) {
+  const { brandConfig } = useSiteSettings();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -102,10 +104,10 @@ export function LineContactModal({ isOpen, onClose }) {
   const handleCopyLineId = async () => {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(BRAND_CONFIG.lineId);
+        await navigator.clipboard.writeText(brandConfig.lineId);
       } else {
         const area = document.createElement('textarea');
-        area.value = BRAND_CONFIG.lineId;
+        area.value = brandConfig.lineId;
         area.style.position = 'fixed';
         area.style.opacity = '0';
         document.body.appendChild(area);
@@ -122,7 +124,7 @@ export function LineContactModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const hasQrImage = Boolean(BRAND_CONFIG.lineQrImage && BRAND_CONFIG.lineQrImage.trim());
+  const hasQrImage = Boolean(brandConfig.lineQrImage && brandConfig.lineQrImage.trim());
 
   return (
     <div
@@ -168,14 +170,14 @@ export function LineContactModal({ isOpen, onClose }) {
             <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col items-center gap-3 text-center">
               <div className="p-2.5 bg-white rounded-xl border border-slate-200 shadow-2xs">
                 <img
-                  src={BRAND_CONFIG.lineQrImage}
-                  alt={`QR Code LINE Official Account ${BRAND_CONFIG.lineId}`}
+                  src={brandConfig.lineQrImage}
+                  alt={`QR Code LINE Official Account ${brandConfig.lineId}`}
                   className="w-44 h-44 object-contain"
                 />
               </div>
               <p className="text-xs text-slate-600">
                 สแกน QR Code ด้วยแอป LINE หรือค้นหาไอดี{' '}
-                <strong className="font-mono text-slate-950">{BRAND_CONFIG.lineId}</strong>
+                <strong className="font-mono text-slate-950">{brandConfig.lineId}</strong>
               </p>
             </div>
           ) : (
@@ -186,7 +188,7 @@ export function LineContactModal({ isOpen, onClose }) {
 
               <div>
                 <p className="font-mono text-2xl sm:text-[26px] font-bold text-slate-950 tracking-tight select-all">
-                  {BRAND_CONFIG.lineId}
+                  {brandConfig.lineId}
                 </p>
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                   คัดลอกไอดีเพื่อเพิ่มเพื่อนในแอป LINE หรือกดปุ่มด้านล่างเพื่อเปิดห้องสนทนากับทีมงานได้ทันที
@@ -200,9 +202,9 @@ export function LineContactModal({ isOpen, onClose }) {
             <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5">
               <Clock className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-slate-900">{BRAND_CONFIG.responseSla}</p>
+                <p className="font-semibold text-slate-900">{brandConfig.responseSla}</p>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  เวลาทำการ {BRAND_CONFIG.workingHours}
+                  เวลาทำการ {brandConfig.workingHours}
                 </p>
               </div>
             </div>
@@ -220,7 +222,7 @@ export function LineContactModal({ isOpen, onClose }) {
           {/* Actions */}
           <div className="space-y-2.5 pt-1">
             <a
-              href={BRAND_CONFIG.lineUrl}
+              href={brandConfig.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full min-h-[44px] sm:h-11 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-ring"
@@ -237,12 +239,12 @@ export function LineContactModal({ isOpen, onClose }) {
               {copied ? (
                 <>
                   <Check className="w-4 h-4 text-emerald-400" />
-                  <span>คัดลอก LINE ID แล้ว ({BRAND_CONFIG.lineId})</span>
+                  <span>คัดลอก LINE ID แล้ว ({brandConfig.lineId})</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  <span>คัดลอก LINE ID ({BRAND_CONFIG.lineId})</span>
+                  <span>คัดลอก LINE ID ({brandConfig.lineId})</span>
                 </>
               )}
             </button>

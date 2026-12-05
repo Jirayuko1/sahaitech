@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function FaqSection() {
+  const { faqItems } = useSiteSettings();
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggleIndex = (idx) => {
@@ -39,7 +40,7 @@ export function FaqSection() {
           {/* Right Crisp White Accordion List */}
           <Reveal delay={90} className="lg:col-span-8">
             <div className="divide-y divide-[#EBEBEB] rounded-2xl bg-white border border-[#E5E5E5] overflow-hidden shadow-[0_10px_28px_rgba(22,22,22,0.04)]">
-              {FAQ_ITEMS.map((item, idx) => {
+              {faqItems.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 return (
                   <div key={item.question}>

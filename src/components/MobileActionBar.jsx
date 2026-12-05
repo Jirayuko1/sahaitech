@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, MessageSquare, ExternalLink } from 'lucide-react';
-import { BRAND_CONFIG } from '../data/portfolioData';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function MobileActionBar({ chatOpen, onOpenChat }) {
+  const { brandConfig } = useSiteSettings();
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [inContactSection, setInContactSection] = useState(false);
 
@@ -50,7 +51,7 @@ export function MobileActionBar({ chatOpen, onOpenChat }) {
         </a>
 
         <a
-          href={BRAND_CONFIG.lineUrl}
+          href={brandConfig.lineUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="min-h-[42px] px-3.5 rounded-md bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors shrink-0"

@@ -8,9 +8,9 @@ import {
   ArrowRight,
   Star,
 } from 'lucide-react';
-import { SERVICE_PACKAGES } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 import { ProjectEstimator } from './ProjectEstimator';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 const ICON_MAP = {
   Globe,
@@ -19,6 +19,7 @@ const ICON_MAP = {
 };
 
 export function ServicesSection({ onSelectPackage, onApplyEstimate }) {
+  const { servicePackages } = useSiteSettings();
   return (
     <section
       id="services"
@@ -38,7 +39,7 @@ export function ServicesSection({ onSelectPackage, onApplyEstimate }) {
 
         {/* Mobile Quick Price Jump Strip */}
         <div className="flex lg:hidden gap-2 overflow-x-auto thin-scroll pb-6 -mx-4 px-4">
-          {SERVICE_PACKAGES.map((pkg) => (
+          {servicePackages.map((pkg) => (
             <a
               key={pkg.id}
               href={`#pkg-${pkg.id}`}
@@ -58,7 +59,7 @@ export function ServicesSection({ onSelectPackage, onApplyEstimate }) {
 
         {/* 3 Dark Obsidian Pricing Cards on Crisp White Background */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-6 items-stretch pt-4">
-          {SERVICE_PACKAGES.map((pkg, idx) => {
+          {servicePackages.map((pkg, idx) => {
             const Icon = ICON_MAP[pkg.iconName] || Layers;
             const isPopular = pkg.popular;
 

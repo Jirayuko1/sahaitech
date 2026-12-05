@@ -33,8 +33,9 @@ import {
   Globe,
   HelpCircle,
 } from 'lucide-react';
-import { BRAND_CONFIG, CASE_STUDIES } from '../data/portfolioData';
+import { CASE_STUDIES } from '../data/portfolioData';
 import { BrandMark } from './BrandMark';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 import {
   loginClientPortal,
   postClientPortalComment,
@@ -63,6 +64,7 @@ export function ClientPortal({
   onOpenFullPage,
   suspendEscape = false,
 }) {
+  const { brandConfig } = useSiteSettings();
   const [projectIdInput, setProjectIdInput] = useState('');
   const [pinInput, setPinInput] = useState('');
   const [showPin, setShowPin] = useState(false);
@@ -435,14 +437,14 @@ export function ClientPortal({
           </span>
           <div className="flex items-center gap-3">
             <a
-              href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+              href={`tel:${brandConfig.mobile.replace(/[^0-9+]/g, '')}`}
               className="text-white hover:text-blue-400 font-medium transition-colors"
             >
-              โทร {BRAND_CONFIG.mobile}
+              โทร {brandConfig.mobile}
             </a>
             <span className="text-white/20">|</span>
             <a
-              href={BRAND_CONFIG.lineUrl}
+              href={brandConfig.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
@@ -680,14 +682,14 @@ export function ClientPortal({
           <p className="text-[11px] font-medium text-[#B9B9B9]">ต้องการสอบถามด่วน?</p>
           <div className="grid grid-cols-2 gap-1.5">
             <a
-              href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+              href={`tel:${brandConfig.mobile.replace(/[^0-9+]/g, '')}`}
               className="h-8 rounded-md bg-white/[0.08] hover:bg-white/[0.15] text-white text-[11px] font-medium inline-flex items-center justify-center gap-1 transition-colors"
             >
               <Phone className="w-3 h-3 text-blue-400" />
               <span>โทรหาทีม</span>
             </a>
             <a
-              href={BRAND_CONFIG.lineUrl}
+              href={brandConfig.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="h-8 rounded-md bg-[#06C755]/20 hover:bg-[#06C755]/30 border border-[#06C755]/35 text-emerald-300 text-[11px] font-semibold inline-flex items-center justify-center gap-1 transition-colors"
@@ -1033,7 +1035,7 @@ export function ClientPortal({
                 </button>
 
                 <a
-                  href={BRAND_CONFIG.lineUrl}
+                  href={brandConfig.lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full h-11 px-4 rounded-xl bg-white hover:bg-emerald-50 border border-[#E5E5E5] hover:border-emerald-200 text-[#161616] text-xs sm:text-sm font-medium inline-flex items-center justify-between transition-colors"

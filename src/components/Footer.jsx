@@ -1,9 +1,11 @@
 import React from 'react';
 import { Phone, Mail, MessageSquare, MapPin, Lock } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { BRAND_CONFIG, NAV_LINKS } from '../data/portfolioData';
+import { NAV_LINKS } from '../data/portfolioData';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
+  const { brandConfig } = useSiteSettings();
   const handleAnchorClick = (e, href) => {
     if (!onNavigateSection) return;
     e.preventDefault();
@@ -74,10 +76,10 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
               <li className="flex items-center gap-2.5 text-[#D4D4D4]">
                 <Phone className="w-3.5 h-3.5 text-white/75 shrink-0" />
                 <a
-                  href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+                  href={`tel:${brandConfig.mobile.replace(/[^0-9+]/g, '')}`}
                   className="font-mono text-xs text-white hover:underline"
                 >
-                  {BRAND_CONFIG.mobile}
+                  {brandConfig.mobile}
                 </a>
               </li>
               <li className="flex items-center gap-2.5 text-[#D4D4D4]">
@@ -85,24 +87,24 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
                 <span>
                   LINE Official:{' '}
                   <a
-                    href={BRAND_CONFIG.lineUrl}
+                    href={brandConfig.lineUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-mono text-white hover:underline"
                   >
-                    {BRAND_CONFIG.lineId}
+                    {brandConfig.lineId}
                   </a>
                 </span>
               </li>
               <li className="flex items-center gap-2.5 text-[#D4D4D4]">
                 <Mail className="w-3.5 h-3.5 text-white/75 shrink-0" />
-                <a href={`mailto:${BRAND_CONFIG.email}`} className="hover:text-white transition-colors">
-                  {BRAND_CONFIG.email}
+                <a href={`mailto:${brandConfig.email}`} className="hover:text-white transition-colors">
+                  {brandConfig.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-[#A3A3A3]">
                 <MapPin className="w-3.5 h-3.5 text-white/75 shrink-0 mt-0.5" />
-                <span>{BRAND_CONFIG.location}</span>
+                <span>{brandConfig.location}</span>
               </li>
             </ul>
           </div>
@@ -111,7 +113,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
         {/* Bottom Legal Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#878787]">
           <p>
-            © {BRAND_CONFIG.copyrightYear} {BRAND_CONFIG.name}. สงวนลิขสิทธิ์ทั้งหมด
+            © {brandConfig.copyrightYear} {brandConfig.name}. สงวนลิขสิทธิ์ทั้งหมด
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button

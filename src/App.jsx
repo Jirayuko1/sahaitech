@@ -16,6 +16,7 @@ import { LiveChatWidget } from './components/LiveChatWidget';
 import { MobileActionBar } from './components/MobileActionBar';
 import { CASE_STUDIES } from './data/portfolioData';
 import { fetchPublishedProjects } from './services/portfolioService';
+import { SiteSettingsProvider } from './context/SiteSettingsContext';
 
 const AdminPage = lazy(() =>
   import('./components/AdminPage').then((m) => ({ default: m.AdminPage }))
@@ -38,7 +39,7 @@ function getWorkSlugFromPath() {
   return clean.slice('/work/'.length) || null;
 }
 
-export default function App() {
+function AppContent() {
   const [routeIsTrack, setRouteIsTrack] = useState(isTrackPath);
   const [routeIsAdmin, setRouteIsAdmin] = useState(isAdminPath);
   const [activeWorkSlug, setActiveWorkSlug] = useState(getWorkSlugFromPath);
@@ -371,5 +372,13 @@ export default function App() {
       />
       <LiveChatWidget isOpen={chatOpen} onOpenChange={setChatOpen} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <SiteSettingsProvider>
+      <AppContent />
+    </SiteSettingsProvider>
   );
 }

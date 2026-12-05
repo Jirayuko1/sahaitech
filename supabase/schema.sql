@@ -492,7 +492,73 @@ CREATE POLICY "Admins can view and delete portal files"
   WITH CHECK (bucket_id = 'portal-files' AND public.is_admin());
 
 -- =============================================================================
--- 6. เพิ่มอีเมลแอดมินของคุณ (เปลี่ยนเป็นอีเมลเดียวกับที่คุณสร้างใน Authentication -> Users)
+-- 6. ระบบตั้งค่าหน้าเว็บและจัดการทีมแอดมิน (Site Settings CMS & Team Access)
+-- =============================================================================
+CREATE TABLE IF NOT EXISTS public.site_settings (
+  key TEXT PRIMARY KEY,
+  value JSONB NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+DROP TRIGGER IF EXISTS trg_site_settings_updated_at ON public.site_settings;
+CREATE TRIGGER trg_site_settings_updated_at
+  BEFORE UPDATE ON public.site_settings
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public can read site settings" ON public.site_settings;
+CREATE POLICY "Public can read site settings"
+  ON public.site_settings
+  FOR SELECT
+  USING (TRUE);
+
+DROP POLICY IF EXISTS "Admins can insert site settings" ON public.site_settings;
+CREATE POLICY "Admins can insert site settings"
+  ON public.site_settings
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can update site settings" ON public.site_settings;
+CREATE POLICY "Admins can update site settings"
+  ON public.site_settings
+  FOR UPDATE
+  TO authenticated
+  USING (public.is_admin())
+  WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can delete site settings" ON public.site_settings;
+CREATE POLICY "Admins can delete site settings"
+  ON public.site_settings
+  FOR DELETE
+  TO authenticated
+  USING (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can list all admin users" ON public.admin_users;
+CREATE POLICY "Admins can list all admin users"
+  ON public.admin_users
+  FOR SELECT
+  TO authenticated
+  USING (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can add admin users" ON public.admin_users;
+CREATE POLICY "Admins can add admin users"
+  ON public.admin_users
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can remove admin users" ON public.admin_users;
+CREATE POLICY "Admins can remove admin users"
+  ON public.admin_users
+  FOR DELETE
+  TO authenticated
+  USING (public.is_admin() AND LOWER(email) <> LOWER(COALESCE(auth.jwt() ->> 'email', '')));
+
+-- =============================================================================
+-- 7. เพิ่มอีเมลแอดมินของคุณ (เปลี่ยนเป็นอีเมลเดียวกับที่คุณสร้างใน Authentication -> Users)
 -- =============================================================================
 INSERT INTO public.admin_users (email)
 VALUES ('contact@sahaitech.com')

@@ -7,9 +7,10 @@ import {
   Headphones,
   FileText,
 } from 'lucide-react';
-import { BRAND_CONFIG, CHAT_QUICK_TOPICS } from '../data/portfolioData';
+import { CHAT_QUICK_TOPICS } from '../data/portfolioData';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
-function generateAutoReply(input) {
+function generateAutoReply(input, lineId) {
   const msg = input.toLowerCase();
 
   if (msg.includes('เว็บไซต์') || msg.includes('landing') || msg.includes('เซลส์เพจ')) {
@@ -31,7 +32,7 @@ function generateAutoReply(input) {
     return 'เรามีราคาเริ่มต้นชัดเจน 3 ระดับครับ: เว็บไซต์ธุรกิจ 15,000 บ. / ระบบหลังบ้าน Web App 35,000 บ. / แอปมือถือและเชื่อมต่อฮาร์ดแวร์ 50,000 บ. เล่าฟีเจอร์คร่าวๆ ให้ทีมช่วยประเมินงบจริงให้ฟรีได้เลยครับ';
   }
 
-  return `ได้รับข้อความเรียบร้อยครับ ทีมวิศวกร SahaiTech ยินดีช่วยวางโครงสร้างและประเมินราคาให้ฟรี หากต้องการส่งไฟล์บรีฟหรือรูปตัวอย่างเพิ่มเติม สามารถกด “คุยต่อใน LINE OA (${BRAND_CONFIG.lineId})” หรือไปที่ฟอร์มขอใบเสนอราคาด้านบนได้เลยครับ`;
+  return `ได้รับข้อความเรียบร้อยครับ ทีมวิศวกร SahaiTech ยินดีช่วยวางโครงสร้างและประเมินราคาให้ฟรี หากต้องการส่งไฟล์บรีฟหรือรูปตัวอย่างเพิ่มเติม สามารถกด “คุยต่อใน LINE OA (${lineId})” หรือไปที่ฟอร์มขอใบเสนอราคาด้านบนได้เลยครับ`;
 }
 
 function getCurrentTimeLabel() {
@@ -39,6 +40,7 @@ function getCurrentTimeLabel() {
 }
 
 export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
+  const { brandConfig } = useSiteSettings();
   const [internalOpen, setInternalOpen] = useState(false);
   const isOpen = typeof controlledOpen === 'boolean' ? controlledOpen : internalOpen;
   const setIsOpen = (next) => {
@@ -109,7 +111,7 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
         {
           id: `t-${Date.now()}`,
           sender: 'team',
-          text: generateAutoReply(clean),
+          text: generateAutoReply(clean, brandConfig.lineId),
           time: replyTime,
         },
       ]);
@@ -194,7 +196,7 @@ export function LiveChatWidget({ isOpen: controlledOpen, onOpenChange }) {
               <span>ขอใบเสนอราคาฟรี</span>
             </button>
             <a
-              href={BRAND_CONFIG.lineUrl}
+              href={brandConfig.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1 rounded-md bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold shrink-0 inline-flex items-center gap-1 transition-colors"

@@ -33,6 +33,7 @@ import { BrandMark } from './BrandMark';
 import { AdminProjectForm } from './AdminProjectForm';
 import { AdminLeadsPanel } from './AdminLeadsPanel';
 import { AdminPortalPanel } from './AdminPortalPanel';
+import { AdminSettingsPanel } from './AdminSettingsPanel';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import {
   checkIsCurrentUserAdmin,
@@ -592,8 +593,6 @@ VALUES ('${session.user?.email}');`}
       key: 'settings',
       label: 'ตั้งค่าเว็บ & เนื้อหา',
       icon: SlidersHorizontal,
-      badge: 'เฟส 3',
-      badgeMuted: true,
     },
   ];
 
@@ -616,7 +615,7 @@ VALUES ('${session.user?.email}');`}
     },
     settings: {
       title: 'ตั้งค่าเว็บ แพ็กเกจราคา & FAQ',
-      subtitle: 'พร้อมต่อยอดจัดการเนื้อหาหน้าเว็บในเฟส 3',
+      subtitle: 'แก้ไขช่องทางติดต่อ อัปโหลด QR LINE OA ปรับราคาแพ็กเกจ FAQ และจัดการสิทธิ์ทีมแอดมินได้ทันที',
     },
   }[activeTab];
 
@@ -1383,18 +1382,11 @@ VALUES ('${session.user?.email}');`}
               )}
             </div>
           ) : (
-            /* PHASE 3 PLACEHOLDER */
-            <div className="rounded-2xl bg-white border border-[#E5E5E5] p-10 text-center space-y-3">
-              <p className="font-mono text-xs uppercase text-[#2563EB] font-semibold">
-                PHASE 3 · READY TO EXTEND
-              </p>
-              <h2 className="text-lg font-bold text-[#161616]">
-                ระบบจัดการแพ็กเกจราคา, FAQ และตั้งค่าช่องทางติดต่อ
-              </h2>
-              <p className="text-xs sm:text-sm text-[#666666] max-w-md mx-auto leading-relaxed">
-                โครงสร้าง Sidebar และฐานข้อมูล Supabase พร้อมแล้ว สามารถสั่งต่อยอดเฟส 3 ได้ทันทีเมื่อพร้อมค่ะ
-              </p>
-            </div>
+            /* SITE SETTINGS, PACKAGES, FAQ & TEAM MODULE (PHASE 3) */
+            <AdminSettingsPanel
+              currentAdminEmail={session.user?.email || ''}
+              onNotify={showToast}
+            />
           )}
         </div>
       </main>

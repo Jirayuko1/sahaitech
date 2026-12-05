@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Lock, ArrowRight, Phone, ExternalLink } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { BRAND_CONFIG, NAV_LINKS } from '../data/portfolioData';
+import { NAV_LINKS } from '../data/portfolioData';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function Navbar({ onOpenPortal }) {
+  const { brandConfig } = useSiteSettings();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -218,14 +220,14 @@ export function Navbar({ onOpenPortal }) {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <a
-                  href={`tel:${BRAND_CONFIG.mobile.replace(/[^0-9+]/g, '')}`}
+                  href={`tel:${brandConfig.mobile.replace(/[^0-9+]/g, '')}`}
                   className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-md bg-[#F5F5F5] border border-[#EBEBEB] text-[#161616] text-xs font-semibold"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#505050]" />
                   <span>โทรปรึกษา</span>
                 </a>
                 <a
-                  href={BRAND_CONFIG.lineUrl}
+                  href={brandConfig.lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-md bg-[#06C755] text-white text-xs font-semibold"
