@@ -8,6 +8,7 @@ const SiteSettingsContext = createContext({
   brandConfig: DEFAULT_SITE_SETTINGS.brand,
   servicePackages: DEFAULT_SITE_SETTINGS.packages,
   faqItems: DEFAULT_SITE_SETTINGS.faqs,
+  pageCopy: DEFAULT_SITE_SETTINGS.pageCopy,
   settingsLoaded: false,
   settingsError: '',
   refreshSiteSettings: async () => {},
@@ -17,6 +18,7 @@ export function SiteSettingsProvider({ children }) {
   const [brandConfig, setBrandConfig] = useState(DEFAULT_SITE_SETTINGS.brand);
   const [servicePackages, setServicePackages] = useState(DEFAULT_SITE_SETTINGS.packages);
   const [faqItems, setFaqItems] = useState(DEFAULT_SITE_SETTINGS.faqs);
+  const [pageCopy, setPageCopy] = useState(DEFAULT_SITE_SETTINGS.pageCopy);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [settingsError, setSettingsError] = useState('');
 
@@ -25,6 +27,7 @@ export function SiteSettingsProvider({ children }) {
     setBrandConfig(res.brand);
     setServicePackages(res.packages);
     setFaqItems(res.faqs);
+    setPageCopy(res.pageCopy || DEFAULT_SITE_SETTINGS.pageCopy);
     setSettingsError(res.error || '');
     setSettingsLoaded(true);
   }, []);
@@ -39,6 +42,7 @@ export function SiteSettingsProvider({ children }) {
         brandConfig,
         servicePackages,
         faqItems,
+        pageCopy,
         settingsLoaded,
         settingsError,
         refreshSiteSettings,

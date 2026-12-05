@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Calculator, Check, ArrowRight, RotateCcw, Clock, ChevronDown } from 'lucide-react';
 import { ESTIMATOR_SYSTEM_TYPES, ESTIMATOR_ADDONS } from '../data/portfolioData';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 function mapEstimatedBudgetOption(minPrice, maxPrice) {
   const mid = (minPrice + maxPrice) / 2;
@@ -11,6 +12,8 @@ function mapEstimatedBudgetOption(minPrice, maxPrice) {
 }
 
 export function ProjectEstimator({ onApplyEstimate }) {
+  const { pageCopy } = useSiteSettings();
+  const copy = pageCopy.services;
   const [selectedTypeId, setSelectedTypeId] = useState(ESTIMATOR_SYSTEM_TYPES[1].id);
   const [selectedAddons, setSelectedAddons] = useState(['line-oa']);
   const [mobileExpanded, setMobileExpanded] = useState(false);
@@ -83,12 +86,10 @@ export function ProjectEstimator({ onApplyEstimate }) {
           </div>
           <div className="min-w-0">
             <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
-              คำนวณงบประมาณและระยะเวลาเบื้องต้นใน 15 วินาที
+              {copy.estimatorTitle}
             </h3>
             <p className="text-xs text-[#A3A3A3] mt-0.5">
-              <span className="hidden lg:inline">
-                เลือกประเภทระบบและฟีเจอร์ที่ต้องการ เพื่อดูช่วงงบประมาณและส่งต่อเข้าฟอร์มขอราคาได้ทันที
-              </span>
+              <span className="hidden lg:inline">{copy.estimatorSubtitle}</span>
               <span className="lg:hidden">
                 ช่วงงบเบื้องต้น:{' '}
                 <strong className="font-mono text-white">
@@ -266,11 +267,11 @@ export function ProjectEstimator({ onApplyEstimate }) {
               onClick={handleApply}
               className="w-full min-h-[48px] px-5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-[0_8px_24px_rgba(37,99,235,0.35)] focus-ring"
             >
-              <span>ส่งสเปกนี้เข้าฟอร์มขอใบเสนอราคา</span>
+              <span>{copy.estimatorCta}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <p className="text-[11px] text-[#878787] text-center">
-              *ตัวเลขเป็นการประเมินเบื้องต้น รวม Source Code 100% และประกันแก้บั๊ก 90 วันแล้ว
+              {copy.estimatorFootnote}
             </p>
           </div>
         </div>

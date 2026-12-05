@@ -4,6 +4,10 @@ import {
   SERVICE_PACKAGES,
   FAQ_ITEMS,
 } from '../data/portfolioData';
+import {
+  DEFAULT_PAGE_COPY,
+  mergePageCopy,
+} from '../data/defaultPageCopy';
 
 const MEDIA_BUCKET = 'portfolio-media';
 
@@ -14,6 +18,7 @@ export const DEFAULT_SITE_SETTINGS = {
     features: [...pkg.features],
   })),
   faqs: FAQ_ITEMS.map((item) => ({ ...item })),
+  pageCopy: DEFAULT_PAGE_COPY,
 };
 
 /**
@@ -25,6 +30,7 @@ export async function fetchSiteSettings() {
       brand: DEFAULT_SITE_SETTINGS.brand,
       packages: DEFAULT_SITE_SETTINGS.packages,
       faqs: DEFAULT_SITE_SETTINGS.faqs,
+      pageCopy: DEFAULT_SITE_SETTINGS.pageCopy,
       source: 'fallback',
     };
   }
@@ -39,6 +45,7 @@ export async function fetchSiteSettings() {
         brand: DEFAULT_SITE_SETTINGS.brand,
         packages: DEFAULT_SITE_SETTINGS.packages,
         faqs: DEFAULT_SITE_SETTINGS.faqs,
+        pageCopy: DEFAULT_SITE_SETTINGS.pageCopy,
         source: error ? 'fallback-error' : 'fallback-empty',
         error: error?.message || '',
       };
@@ -64,12 +71,15 @@ export async function fetchSiteSettings() {
         ? byKey.faqs
         : DEFAULT_SITE_SETTINGS.faqs;
 
-    return { brand, packages, faqs, source: 'supabase' };
+    const pageCopy = mergePageCopy(byKey.page_copy);
+
+    return { brand, packages, faqs, pageCopy, source: 'supabase' };
   } catch (err) {
     return {
       brand: DEFAULT_SITE_SETTINGS.brand,
       packages: DEFAULT_SITE_SETTINGS.packages,
       faqs: DEFAULT_SITE_SETTINGS.faqs,
+      pageCopy: DEFAULT_SITE_SETTINGS.pageCopy,
       source: 'fallback-error',
       error: err?.message || '',
     };

@@ -13,31 +13,11 @@ import {
   Calendar,
   ArrowUpRight,
 } from 'lucide-react';
-import { WORK_PROCESS_STEPS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 const STEP_ICONS = [MessageSquare, LayoutTemplate, Code2, ShieldCheck];
-
-const WHY_CHOOSE_ITEMS = [
-  {
-    icon: ShieldCheck,
-    title: 'แบ่งชำระตามผลงานจริง',
-    line1: '3 งวด (40% / 30% / 30%)',
-    line2: 'ตามความคืบหน้าแต่ละเฟส',
-  },
-  {
-    icon: FileCode2,
-    title: 'ส่งมอบ Source Code 100%',
-    line1: 'เป็นเจ้าของโค้ดเต็มรูปแบบ',
-    line2: 'ไม่มีค่าใช้จ่ายผูกมัดรายเดือน',
-  },
-  {
-    icon: Headphones,
-    title: 'รับประกันแก้ไขบั๊ก 90 วัน',
-    line1: 'ทีมวิศวกรดูแลหลังส่งมอบ',
-    line2: 'แก้ไขข้อผิดพลาดภายใน 90 วัน',
-  },
-];
+const WHY_ICONS = [ShieldCheck, FileCode2, Headphones];
 
 const SPRINT_UPDATES = [
   { num: '01', task: 'Database & Core API', status: 'done', tag: 'เสร็จแล้ว' },
@@ -45,7 +25,7 @@ const SPRINT_UPDATES = [
   { num: '03', task: 'UAT & Go-Live Checklist', status: 'pending', tag: 'รอบถัดไป' },
 ];
 
-function ProcessLaptopVisual() {
+function ProcessLaptopVisual({ badgeTitle, badgeSubtitle }) {
   return (
     <div className="relative mx-auto max-w-[460px] lg:max-w-none lg:ml-auto lg:w-[92%] pt-2">
       <div className="relative">
@@ -164,10 +144,10 @@ function ProcessLaptopVisual() {
           </span>
           <div className="text-left leading-tight">
             <p className="text-[11px] sm:text-[13px] font-bold text-[#161616]">
-              อัปเดตความคืบหน้า
+              {badgeTitle}
             </p>
             <p className="text-[10px] sm:text-xs font-medium text-[#505050] mt-0.5">
-              ทุกสัปดาห์
+              {badgeSubtitle}
             </p>
           </div>
         </div>
@@ -177,6 +157,9 @@ function ProcessLaptopVisual() {
 }
 
 export function ProcessAndStackSection() {
+  const { pageCopy } = useSiteSettings();
+  const copy = pageCopy.process;
+
   return (
     <section
       id="process"
@@ -190,14 +173,17 @@ export function ProcessAndStackSection() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div className="lg:col-span-6">
               <h2 className="font-hero-thai text-[30px] sm:text-4xl lg:text-[48px] tracking-[-0.025em] leading-[1.16] text-white">
-                <span className="font-normal text-white/85">ขั้นตอนการทำงาน 4 ขั้นตอน</span>
+                <span className="font-normal text-white/85">{copy.headingLead}</span>
                 <br />
-                <strong className="font-bold text-white">ที่ตรวจสอบได้จริง</strong>
+                <strong className="font-bold text-white">{copy.headingHighlight}</strong>
               </h2>
             </div>
 
             <div className="lg:col-span-6">
-              <ProcessLaptopVisual />
+              <ProcessLaptopVisual
+                badgeTitle={copy.laptopBadgeTitle}
+                badgeSubtitle={copy.laptopBadgeSubtitle}
+              />
             </div>
             </div>
           </Reveal>
@@ -211,11 +197,11 @@ export function ProcessAndStackSection() {
             />
 
             <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 lg:gap-6">
-              {WORK_PROCESS_STEPS.map((item, index) => {
+              {(copy.steps || []).map((item, index) => {
                 const Icon = STEP_ICONS[index] || ShieldCheck;
 
                 return (
-                  <Reveal key={item.step} delay={index * 75} className="flex">
+                  <Reveal key={item.step || index} delay={index * 75} className="flex">
                     <div className="relative w-full bg-white text-[#161616] rounded-2xl border border-white/15 shadow-[0_20px_48px_rgba(0,0,0,0.35)] pt-10 pb-6 px-5 sm:px-6 text-center flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
                       {/* Solid Black Circle Number with Crisp White Rim */}
                       <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#161616] text-white font-mono text-sm font-bold flex items-center justify-center border-2 border-white shadow-[0_6px_18px_rgba(0,0,0,0.45)]">
@@ -259,20 +245,20 @@ export function ProcessAndStackSection() {
             {/* Col 1: Title */}
             <div className="lg:col-span-3 lg:pr-7 space-y-2">
               <h3 className="font-hero-thai text-2xl sm:text-[26px] font-bold text-white tracking-[-0.02em] leading-tight">
-                ทำไมต้องเลือกเรา?
+                {copy.whyTitle}
               </h3>
               <p className="text-xs sm:text-[13px] text-[#B9B9B9] leading-relaxed">
-                มาตรฐานการทำงานระดับบริษัทที่ดูแลทุกโครงการอย่างใกล้ชิดและตรวจสอบได้จริง
+                {copy.whyDescription}
               </p>
             </div>
 
             {/* Cols 2–4: 3 Core Guarantees Separated by Subtle White Hairlines */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.12] lg:border-x lg:border-white/[0.12]">
-              {WHY_CHOOSE_ITEMS.map((item) => {
-                const Icon = item.icon;
+              {(copy.whyItems || []).map((item, idx) => {
+                const Icon = WHY_ICONS[idx] || ShieldCheck;
                 return (
                   <div
-                    key={item.title}
+                    key={idx}
                     className="py-4 sm:py-1 sm:px-5 lg:px-6 flex sm:flex-col items-start sm:items-center sm:text-center gap-3.5 sm:gap-2.5"
                   >
                     <Icon className="w-7 h-7 text-white stroke-[1.6] shrink-0 mt-0.5 sm:mt-0" />
@@ -296,12 +282,12 @@ export function ProcessAndStackSection() {
                 href="#contact"
                 className="w-full min-h-[46px] px-5 rounded-full bg-white hover:bg-[#E5E5E5] text-[#161616] text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-ring"
               >
-                <span>ปรึกษาโปรเจกต์ของคุณวันนี้</span>
+                <span>{copy.whyCta}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
               <p className="inline-flex items-center justify-center gap-1.5 text-[11px] text-[#A3A3A3] mt-2.5 w-full text-center">
                 <Calendar className="w-3.5 h-3.5 text-[#878787] shrink-0" />
-                <span>หรือนัดหมายคุยรายละเอียดได้ฟรี</span>
+                <span>{copy.whySubCta}</span>
               </p>
             </div>
           </div>

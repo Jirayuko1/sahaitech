@@ -17,24 +17,9 @@ import {
   Lock,
 } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
-const PORTAL_HIGHLIGHTS = [
-  {
-    icon: Clock,
-    title: 'อัปเดตงานแบบเรียลไทม์',
-    description: 'ติดตามความคืบหน้าและไทม์ไลน์ได้ตลอด 24 ชม.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'ปลอดภัยด้วยรหัส PIN 4 หลัก',
-    description: 'เข้าถึงเฉพาะผู้เกี่ยวข้อง พร้อมลิงก์ตรวจงานจริง',
-  },
-  {
-    icon: FolderOpen,
-    title: 'รวมไฟล์และบรีฟในที่เดียว',
-    description: 'แนบเอกสารและส่งฟีดแบ็กถึงทีมวิศวกรได้ทันที',
-  },
-];
+const HIGHLIGHT_ICONS = [Clock, ShieldCheck, FolderOpen];
 
 const MOCK_PHASES = [
   { num: '01', name: 'Discovery & Architecture', state: 'done' },
@@ -204,6 +189,8 @@ function PortalLaptopMockup({ onOpenPortal }) {
 }
 
 export function ClientPortalShowcase({ onOpenPortal }) {
+  const { pageCopy } = useSiteSettings();
+  const copy = pageCopy.portalShowcase;
   const [guideOpen, setGuideOpen] = useState(false);
 
   useEffect(() => {
@@ -232,12 +219,12 @@ export function ClientPortalShowcase({ onOpenPortal }) {
           {/* Left 5 Columns: Crisp Headline + Pill CTAs */}
           <div className="lg:col-span-5 space-y-6">
             <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[42px] tracking-[-0.025em] leading-[1.2] text-[#161616]">
-              <span className="font-normal">เช็ก</span>
-              <strong className="font-bold">ความคืบหน้าโปรเจกต์</strong>
-              <span className="font-normal">ได้</span>
+              <span className="font-normal">{copy.headingPart1}</span>
+              <strong className="font-bold">{copy.headingBold1}</strong>
+              <span className="font-normal">{copy.headingPart2}</span>
               <br />
-              <span className="font-normal">ตลอด 24 ชม.</span>{' '}
-              <strong className="font-bold">ผ่านห้องติดตามงานส่วนตัว</strong>
+              <span className="font-normal">{copy.headingPart3}</span>{' '}
+              <strong className="font-bold">{copy.headingBold2}</strong>
             </h2>
 
             {/* Dual Pill CTA Buttons (Reference Design) */}
@@ -247,7 +234,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 onClick={onOpenPortal}
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#161616] hover:bg-[#2563EB] text-white font-semibold text-sm transition-colors shadow-[0_10px_24px_rgba(22,22,22,0.16)] focus-ring"
               >
-                <span>เข้าสู่ห้องติดตามงาน</span>
+                <span>{copy.primaryCta}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -257,7 +244,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-full bg-white/85 hover:bg-[#161616] text-[#161616] hover:text-white border-[1.5px] border-[#161616] font-semibold text-sm transition-colors focus-ring"
               >
                 <PlayCircle className="w-4 h-4" />
-                <span>ดูวิธีการใช้งาน</span>
+                <span>{copy.secondaryCta}</span>
               </button>
             </div>
           </div>
@@ -271,10 +258,10 @@ export function ClientPortalShowcase({ onOpenPortal }) {
 
         {/* Bottom Row: 3 Crisp White Feature Cards */}
         <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          {PORTAL_HIGHLIGHTS.map((item, idx) => {
-            const Icon = item.icon;
+          {(copy.highlights || []).map((item, idx) => {
+            const Icon = HIGHLIGHT_ICONS[idx] || Clock;
             return (
-              <Reveal key={item.title} delay={idx * 80}>
+              <Reveal key={idx} delay={idx * 80}>
                 <div className="h-full rounded-2xl bg-white/95 backdrop-blur-sm border border-[#E5E5E5] px-5 py-5 flex items-center gap-4 shadow-[0_8px_24px_rgba(22,22,22,0.06)]">
                   <div className="w-11 h-11 rounded-xl bg-[#F5F5F5] border border-[#EBEBEB] text-[#161616] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
@@ -314,10 +301,10 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                 </div>
                 <div className="min-w-0">
                   <h3 id="portal-guide-title" className="font-semibold text-sm text-white truncate">
-                    วิธีใช้งานห้องติดตามงาน (Client Portal)
+                    {copy.guideTitle}
                   </h3>
                   <p className="text-[11px] text-[#B9B9B9] truncate">
-                    3 ขั้นตอนง่ายๆ ในการตรวจสอบความคืบหน้าโครงการ
+                    {copy.guideSubtitle}
                   </p>
                 </div>
               </div>
@@ -333,13 +320,13 @@ export function ClientPortalShowcase({ onOpenPortal }) {
 
             <div className="p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-5 overflow-y-auto thin-scroll">
               <div className="space-y-4">
-                {GUIDE_STEPS.map((item) => (
+                {(copy.guideSteps || GUIDE_STEPS).map((item, idx) => (
                   <div
-                    key={item.step}
+                    key={item.step || idx}
                     className="flex items-start gap-3.5 rounded-xl bg-[#F5F5F5] border border-[#EBEBEB] p-4"
                   >
                     <span className="w-8 h-8 rounded-md bg-[#161616] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
-                      {item.step}
+                      {item.step || `0${idx + 1}`}
                     </span>
                     <div>
                       <h4 className="text-sm font-bold text-[#161616]">{item.title}</h4>
@@ -360,7 +347,7 @@ export function ClientPortalShowcase({ onOpenPortal }) {
                   }}
                   className="flex-1 min-h-[44px] px-5 rounded-full bg-[#161616] hover:bg-[#2563EB] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-ring"
                 >
-                  <span>เข้าสู่ห้องติดตามงาน</span>
+                  <span>{copy.primaryCta}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button

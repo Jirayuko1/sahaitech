@@ -4,7 +4,8 @@ import { Reveal } from './Reveal';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function FaqSection() {
-  const { faqItems } = useSiteSettings();
+  const { faqItems, pageCopy } = useSiteSettings();
+  const copy = pageCopy.faq;
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggleIndex = (idx) => {
@@ -22,15 +23,15 @@ export function FaqSection() {
           <Reveal className="lg:col-span-4">
             <div className="space-y-4">
               <h2 className="font-hero-thai text-[28px] sm:text-3xl lg:text-[38px] tracking-[-0.02em] leading-[1.2] text-[#161616]">
-                <span className="font-normal text-[#505050]">เรื่องที่เจ้าของธุรกิจ</span>{' '}
-                <strong className="font-bold text-[#161616]">มักถามก่อนเริ่มพัฒนา</strong>
+                <span className="font-normal text-[#505050]">{copy.headingLead}</span>{' '}
+                <strong className="font-bold text-[#161616]">{copy.headingHighlight}</strong>
               </h2>
               <div className="pt-1">
                 <a
                   href="#contact"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#161616] hover:text-[#2563EB] transition-colors"
                 >
-                  <span>มีคำถามเพิ่มเติม? ทักสอบถามฟรี</span>
+                  <span>{copy.contactLinkText}</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>

@@ -5,7 +5,15 @@ import { NAV_LINKS } from '../data/portfolioData';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
-  const { brandConfig } = useSiteSettings();
+  const { brandConfig, pageCopy } = useSiteSettings();
+  const navCopy = pageCopy.navbar;
+  const footerCopy = pageCopy.contactFooter;
+  const footerLinks = [
+    { href: '#services', label: navCopy.linkServices },
+    { href: '#portfolio', label: navCopy.linkPortfolio },
+    { href: '#process', label: navCopy.linkProcess },
+    { href: '#contact', label: navCopy.linkContact },
+  ];
   const handleAnchorClick = (e, href) => {
     if (!onNavigateSection) return;
     e.preventDefault();
@@ -25,10 +33,10 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
               </span>
             </div>
             <p className="text-[13px] text-[#A3A3A3] leading-[1.7] max-w-sm">
-              ทีมวิศวกรซอฟต์แวร์รับพัฒนาเว็บไซต์ ระบบหลังบ้าน แอปมือถือ และระบบเชื่อมต่อฮาร์ดแวร์สำหรับธุรกิจ SME และองค์กร
+              {footerCopy.footerDescription}
             </p>
             <p className="text-[11px] font-mono text-[#B9B9B9]">
-              Source Code 100% · Weekly Updates · 90-Day Bug Warranty
+              {footerCopy.footerTagline}
             </p>
           </div>
 
@@ -36,7 +44,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
           <div className="lg:col-span-3 space-y-3 text-[13px]">
             <h3 className="font-semibold text-white text-sm">เมนูหลัก</h3>
             <ul className="space-y-2.5">
-              {NAV_LINKS.map((link) => (
+              {footerLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
@@ -53,7 +61,7 @@ export function Footer({ onOpenPrivacy, onOpenPortal, onNavigateSection }) {
                   onClick={(e) => handleAnchorClick(e, '#faq')}
                   className="hover:text-white transition-colors"
                 >
-                  คำถามที่พบบ่อย (FAQ)
+                  {navCopy.linkFaq}
                 </a>
               </li>
               <li>

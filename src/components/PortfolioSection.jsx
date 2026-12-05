@@ -3,8 +3,9 @@ import { ArrowUpRight } from 'lucide-react';
 import { CASE_STUDIES, CASE_STUDY_FILTERS } from '../data/portfolioData';
 import { ProjectCardMedia } from './ProjectCardMedia';
 import { Reveal } from './Reveal';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
-function ProjectCard({ study, onOpenCaseStudy, delay = 0 }) {
+function ProjectCard({ study, onOpenCaseStudy, delay = 0, ctaLabel = 'ดูรายละเอียด' }) {
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -64,7 +65,7 @@ function ProjectCard({ study, onOpenCaseStudy, delay = 0 }) {
               </div>
 
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-blue-400 transition-colors shrink-0">
-                <span>ดูรายละเอียด</span>
+                <span>{ctaLabel}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </div>
@@ -81,6 +82,8 @@ export function PortfolioSection({
   activeFilter: controlledFilter,
   onFilterChange,
 }) {
+  const { pageCopy } = useSiteSettings();
+  const copy = pageCopy.portfolio;
   const [internalFilter, setInternalFilter] = useState('all');
   const activeFilter = controlledFilter ?? internalFilter;
   const setActiveFilter = (next) => {
@@ -116,8 +119,8 @@ export function PortfolioSection({
         <Reveal>
           <div className="max-w-2xl mb-8 sm:mb-10">
             <h2 className="font-hero-thai text-[28px] sm:text-4xl lg:text-[42px] tracking-[-0.02em] leading-[1.2] text-white">
-              <span className="font-normal text-white/75">ตัวอย่างผลงานจริงที่ออกแบบจาก</span>{' '}
-              <strong className="font-bold text-white">ปัญหาหน้างานธุรกิจ</strong>
+              <span className="font-normal text-white/75">{copy.headingLead}</span>{' '}
+              <strong className="font-bold text-white">{copy.headingHighlight}</strong>
             </h2>
           </div>
         </Reveal>
@@ -175,6 +178,7 @@ export function PortfolioSection({
               study={study}
               onOpenCaseStudy={onOpenCaseStudy}
               delay={(idx % 2) * 90}
+              ctaLabel={copy.cardCta}
             />
           ))}
         </div>

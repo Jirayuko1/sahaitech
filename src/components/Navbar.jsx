@@ -5,7 +5,14 @@ import { NAV_LINKS } from '../data/portfolioData';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function Navbar({ onOpenPortal }) {
-  const { brandConfig } = useSiteSettings();
+  const { brandConfig, pageCopy } = useSiteSettings();
+  const navCopy = pageCopy.navbar;
+  const navItems = [
+    { href: '#services', label: navCopy.linkServices },
+    { href: '#portfolio', label: navCopy.linkPortfolio },
+    { href: '#process', label: navCopy.linkProcess },
+    { href: '#contact', label: navCopy.linkContact },
+  ];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -84,7 +91,7 @@ export function Navbar({ onOpenPortal }) {
 
           {/* Desktop Anchor Links */}
           <nav aria-label="เมนูหลัก" className="hidden lg:flex items-center gap-1">
-            {NAV_LINKS.map((link) => {
+            {navItems.map((link) => {
               const isActive = activeSection === link.href;
               return (
                 <a
@@ -130,14 +137,14 @@ export function Navbar({ onOpenPortal }) {
                   isLightMode ? 'text-emerald-600' : 'text-emerald-400'
                 }`}
               />
-              <span>ติดตามสถานะงาน</span>
+              <span>{navCopy.portalButton}</span>
             </button>
 
             <a
               href="#contact"
               className="inline-flex items-center gap-2 h-10 px-4 sm:px-5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-semibold transition-colors focus-ring"
             >
-              <span>ปรึกษาฟรี</span>
+              <span>{navCopy.primaryCta}</span>
               <ArrowRight className="w-3.5 h-3.5 hidden sm:inline" />
             </a>
 
@@ -180,7 +187,7 @@ export function Navbar({ onOpenPortal }) {
             className="lg:hidden fixed inset-0 top-16 bg-black/50 backdrop-blur-[1px] z-[-1]"
           />
           <div className="lg:hidden bg-white border-t border-[#EBEBEB] px-4 pt-3 pb-5 space-y-1 shadow-xl max-h-[calc(100dvh-4rem)] overflow-y-auto thin-scroll">
-            {NAV_LINKS.map((link) => {
+            {navItems.map((link) => {
               const isActive = activeSection === link.href;
               return (
                 <a
@@ -204,7 +211,7 @@ export function Navbar({ onOpenPortal }) {
               onClick={() => setMobileOpen(false)}
               className="flex items-center justify-between px-3.5 min-h-[46px] rounded-md text-sm font-medium text-[#505050] hover:text-[#161616] hover:bg-[#F5F5F5] transition-colors"
             >
-              <span>คำถามที่พบบ่อย (FAQ)</span>
+              <span>{navCopy.linkFaq}</span>
               <ArrowRight className="w-4 h-4 text-[#878787]" />
             </a>
 
@@ -215,7 +222,7 @@ export function Navbar({ onOpenPortal }) {
                 className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-4 rounded-md border border-[#161616] bg-white hover:bg-[#161616] text-[#161616] hover:text-white text-sm font-semibold transition-colors"
               >
                 <Lock className="w-4 h-4 text-emerald-600" />
-                <span>ติดตามสถานะงาน (Client Portal)</span>
+                <span>{navCopy.mobilePortalButton}</span>
               </button>
 
               <div className="grid grid-cols-2 gap-2.5">
@@ -224,7 +231,7 @@ export function Navbar({ onOpenPortal }) {
                   className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-md bg-[#F5F5F5] border border-[#EBEBEB] text-[#161616] text-xs font-semibold"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#505050]" />
-                  <span>โทรปรึกษา</span>
+                  <span>{navCopy.mobileCallButton}</span>
                 </a>
                 <a
                   href={brandConfig.lineUrl}

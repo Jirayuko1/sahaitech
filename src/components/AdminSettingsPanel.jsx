@@ -16,8 +16,10 @@ import {
   AlertCircle,
   QrCode,
   UserPlus,
+  Type,
 } from 'lucide-react';
 import { BUDGET_OPTIONS } from '../data/portfolioData';
+import { AdminPageCopyEditor } from './AdminPageCopyEditor';
 import {
   DEFAULT_SITE_SETTINGS,
   saveSiteSetting,
@@ -37,7 +39,7 @@ export function AdminSettingsPanel({ currentAdminEmail = '', onNotify }) {
     refreshSiteSettings,
   } = useSiteSettings();
 
-  const [subTab, setSubTab] = useState('brand'); // 'brand' | 'packages' | 'faqs' | 'team'
+  const [subTab, setSubTab] = useState('copy'); // 'copy' | 'brand' | 'packages' | 'faqs' | 'team'
 
   // Editable drafts
   const [brandDraft, setBrandDraft] = useState(() => ({ ...brandConfig }));
@@ -294,6 +296,7 @@ export function AdminSettingsPanel({ currentAdminEmail = '', onNotify }) {
   const labelClass = 'block text-xs font-semibold text-[#161616] mb-1.5';
 
   const SUB_TABS = [
+    { key: 'copy', label: 'ข้อความทั้งหน้าเว็บ', icon: Type },
     { key: 'brand', label: 'ข้อมูลติดต่อ & QR LINE', icon: Phone },
     { key: 'packages', label: 'แพ็กเกจ & ราคา', icon: Layers },
     { key: 'faqs', label: 'คำถามที่พบบ่อย (FAQ)', icon: HelpCircle },
@@ -338,6 +341,9 @@ export function AdminSettingsPanel({ currentAdminEmail = '', onNotify }) {
           );
         })}
       </div>
+
+      {/* ===================== SUB-TAB 0: ALL PAGE COPY EDITOR ===================== */}
+      {subTab === 'copy' && <AdminPageCopyEditor onNotify={onNotify} />}
 
       {/* ===================== SUB-TAB 1: BRAND & QR LINE ===================== */}
       {subTab === 'brand' && (

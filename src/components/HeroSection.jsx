@@ -1,8 +1,11 @@
 import React, { useRef, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { HERO_CONTENT } from '../data/portfolioData';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function HeroSection() {
+  const { pageCopy } = useSiteSettings();
+  const heroCopy = pageCopy.hero;
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -102,14 +105,14 @@ export function HeroSection() {
         <div className="max-w-3xl space-y-4 sm:space-y-6">
           {/* Commanding Hero H1 (IBM Plex Sans Thai) */}
           <h1 className="font-hero-thai text-[30px] sm:text-[40px] md:text-5xl lg:text-[56px] xl:text-[62px] tracking-[-0.02em] leading-[1.18] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
-            <span className="font-normal text-white/90">{HERO_CONTENT.headlineLead}</span>
+            <span className="font-normal text-white/90">{heroCopy.headlineLead}</span>
             <br />
-            <strong className="font-bold text-white">{HERO_CONTENT.headlineHighlight}</strong>
+            <strong className="font-bold text-white">{heroCopy.headlineHighlight}</strong>
           </h1>
 
           {/* Single-Line Crisp Value Statement */}
           <p className="text-white/85 text-sm sm:text-base md:text-lg leading-[1.65] max-w-xl font-normal drop-shadow-[0_1px_10px_rgba(0,0,0,0.45)]">
-            {HERO_CONTENT.subheadline}
+            {heroCopy.subheadline}
           </p>
 
           {/* Primary CTA */}
@@ -118,7 +121,7 @@ export function HeroSection() {
               href="#contact"
               className="inline-flex items-center justify-center gap-2.5 min-h-[48px] sm:h-[52px] px-7 rounded-md bg-white/[0.06] hover:bg-white text-white hover:text-[#161616] border-[1.5px] border-white/75 hover:border-white backdrop-blur-[2px] font-semibold text-sm sm:text-[15px] transition-colors focus-ring"
             >
-              <span>{HERO_CONTENT.primaryCta}</span>
+              <span>{heroCopy.primaryCta}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
