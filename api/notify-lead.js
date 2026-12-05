@@ -47,29 +47,41 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: 'Missing required lead fields' });
     }
 
-    const thaiTime = new Date().toLocaleString('th-TH', {
-      timeZone: 'Asia/Bangkok',
-      dateStyle: 'medium',
-      timeStyle: 'short',
-    });
+    const safeContact = contactInfo.replace(/`/g, '');
+    const quotedDetails = details
+      .split(/\r?\n/)
+      .map((line) => `> ${line || ' '}`)
+      .join('\n');
+
+    const description = [
+      '**ข้อมูลติดต่อลูกค้า**',
+      `• ชื่อ-บริษัท: **${fullName}**`,
+      `• ช่องทางติดต่อ: \`${safeContact}\``,
+      '',
+      '**สรุปความต้องการ**',
+      `• ระบบที่สนใจ: **${systemType}**`,
+      `• งบประมาณ: **${budget}**`,
+      `• ที่มา: ${sourceLabel}`,
+      '',
+      '**รายละเอียดโปรเจกต์**',
+      quotedDetails,
+      '',
+      '**[เปิดจัดการ Lead ในหน้า Admin →](https://www.sahaitech.com/admin)**',
+    ].join('\n');
 
     const discordPayload = {
       username: 'SahaiTech Leads',
       embeds: [
         {
-          title: 'มีคำขอใบเสนอราคาใหม่จากหน้าเว็บ!',
+          author: {
+            name: 'SahaiTech · New Lead',
+          },
+          title: `คำขอใบเสนอราคาใหม่ — ${fullName}`,
           url: 'https://www.sahaitech.com/admin',
           color: 0x2563eb,
-          fields: [
-            { name: 'ชื่อ-นามสกุล / บริษัท', value: fullName, inline: true },
-            { name: 'เบอร์โทร / LINE ID', value: `\`${contactInfo}\``, inline: true },
-            { name: 'ประเภทระบบที่สนใจ', value: systemType, inline: false },
-            { name: 'งบประมาณโดยประมาณ', value: budget, inline: true },
-            { name: 'ที่มาของ Lead', value: sourceLabel, inline: true },
-            { name: 'รายละเอียดโปรเจกต์', value: details, inline: false },
-          ],
+          description,
           footer: {
-            text: `SahaiTech CRM • ${thaiTime} • เปิดจัดการได้ที่ sahaitech.com/admin`,
+            text: 'SahaiTech CRM',
           },
           timestamp: new Date().toISOString(),
         },
