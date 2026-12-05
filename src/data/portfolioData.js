@@ -122,6 +122,7 @@ export const SERVICE_PACKAGES = [
 
 export const CASE_STUDY_FILTERS = [
   { key: 'all', label: 'ทั้งหมด' },
+  { key: 'web', label: 'เว็บไซต์ & แอปธุรกิจ' },
   { key: 'stock', label: 'คลัง & ออเดอร์' },
   { key: 'kiosk', label: 'Kiosk & NFC' },
   { key: 'clinic', label: 'คลินิก & จองคิว' },

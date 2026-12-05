@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -15,10 +15,20 @@ import { PrivacyPolicyModal, LineContactModal } from './components/Modals';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { MobileActionBar } from './components/MobileActionBar';
 import { CASE_STUDIES } from './data/portfolioData';
+import { fetchPublishedProjects } from './services/portfolioService';
+
+const AdminPage = lazy(() =>
+  import('./components/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
 
 function isTrackPath() {
   if (typeof window === 'undefined') return false;
   return window.location.pathname.replace(/\/+$/, '') === '/track';
+}
+
+function isAdminPath() {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname.replace(/\/+$/, '') === '/admin';
 }
 
 function getWorkSlugFromPath() {
@@ -30,7 +40,11 @@ function getWorkSlugFromPath() {
 
 export default function App() {
   const [routeIsTrack, setRouteIsTrack] = useState(isTrackPath);
+  const [routeIsAdmin, setRouteIsAdmin] = useState(isAdminPath);
   const [activeWorkSlug, setActiveWorkSlug] = useState(getWorkSlugFromPath);
+  const [previewCaseStudy, setPreviewCaseStudy] = useState(null);
+  const [portfolioProjects, setPortfolioProjects] = useState(CASE_STUDIES);
+  const [portfolioLoaded, setPortfolioLoaded] = useState(false);
   const [portalModalOpen, setPortalModalOpen] = useState(false);
   const [activeDemo, setActiveDemo] = useState(null);
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -38,10 +52,27 @@ export default function App() {
   const [chatOpen, setChatOpen] = useState(false);
   const [preselectedPackage, setPreselectedPackage] = useState(null);
 
+  const refreshPortfolio = useCallback(async () => {
+    try {
+      const { projects } = await fetchPublishedProjects();
+      if (Array.isArray(projects) && projects.length > 0) {
+        setPortfolioProjects(projects);
+      }
+    } finally {
+      setPortfolioLoaded(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshPortfolio();
+  }, [refreshPortfolio]);
+
   useEffect(() => {
     const handlePopState = () => {
       setRouteIsTrack(isTrackPath());
+      setRouteIsAdmin(isAdminPath());
       setActiveWorkSlug(getWorkSlugFromPath());
+      setPreviewCaseStudy(null);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -49,12 +80,18 @@ export default function App() {
 
   // Update browser tab title dynamically per route
   useEffect(() => {
+    if (routeIsAdmin) {
+      document.title = 'Admin CMS — จัดการผลงาน | SahaiTech';
+      return;
+    }
     if (routeIsTrack) {
       document.title = 'Client Portal — ระบบติดตามความคืบหน้าโครงการ | SahaiTech';
       return;
     }
     if (activeWorkSlug) {
-      const matched = CASE_STUDIES.find((c) => c.id === activeWorkSlug);
+      const matched =
+        (previewCaseStudy?.id === activeWorkSlug ? previewCaseStudy : null) ||
+        portfolioProjects.find((c) => c.id === activeWorkSlug);
       if (matched) {
         document.title = `${matched.title} — ผลงาน SahaiTech`;
         return;
@@ -62,7 +99,7 @@ export default function App() {
     }
     document.title =
       'SahaiTech — รับพัฒนาเว็บไซต์ แอปพลิเคชัน และระบบซอฟต์แวร์ตามสั่งสำหรับธุรกิจ';
-  }, [routeIsTrack, activeWorkSlug]);
+  }, [routeIsAdmin, routeIsTrack, activeWorkSlug, previewCaseStudy, portfolioProjects]);
 
   useEffect(() => {
     const hasModal =
@@ -82,7 +119,9 @@ export default function App() {
 
   const handleOpenTrackPage = useCallback(() => {
     setPortalModalOpen(false);
+    setRouteIsAdmin(false);
     setActiveWorkSlug(null);
+    setPreviewCaseStudy(null);
     window.history.pushState({}, '', '/track');
     setRouteIsTrack(true);
   }, []);
@@ -92,16 +131,25 @@ export default function App() {
     setRouteIsTrack(false);
   }, []);
 
+  const handleExitAdminPage = useCallback(() => {
+    window.history.pushState({}, '', '/');
+    setRouteIsAdmin(false);
+    refreshPortfolio();
+  }, [refreshPortfolio]);
+
   const handleOpenCaseStudy = useCallback((study) => {
     if (!study?.id) return;
     window.history.pushState({}, '', `/work/${study.id}`);
     setRouteIsTrack(false);
+    setRouteIsAdmin(false);
+    setPreviewCaseStudy(study);
     setActiveWorkSlug(study.id);
   }, []);
 
   const handleExitCaseStudy = useCallback((targetSectionId = null) => {
     window.history.pushState({}, '', '/');
     setActiveWorkSlug(null);
+    setPreviewCaseStudy(null);
     if (targetSectionId) {
       setTimeout(() => {
         const el = document.getElementById(targetSectionId);
@@ -151,6 +199,25 @@ export default function App() {
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
+  // Dedicated Admin CMS Route (`/admin`) — Lazy-Loaded so public visitors never download Admin code
+  if (routeIsAdmin) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#161616] text-white flex items-center justify-center text-sm text-[#B9B9B9]">
+            กำลังเปิดหน้าหลังบ้าน Admin...
+          </div>
+        }
+      >
+        <AdminPage
+          onExitAdmin={handleExitAdminPage}
+          onOpenCaseStudy={handleOpenCaseStudy}
+          onPortfolioUpdated={refreshPortfolio}
+        />
+      </Suspense>
+    );
+  }
+
   // Dedicated standalone `/track` route support
   if (routeIsTrack) {
     return (
@@ -175,19 +242,31 @@ export default function App() {
 
   // Full-Page Case Study Detail View (`/work/<id>`)
   const activeCaseStudy = activeWorkSlug
-    ? CASE_STUDIES.find((c) => c.id === activeWorkSlug) || null
+    ? (previewCaseStudy?.id === activeWorkSlug ? previewCaseStudy : null) ||
+      portfolioProjects.find((c) => c.id === activeWorkSlug) ||
+      null
     : null;
+
+  if (activeWorkSlug && !activeCaseStudy && !portfolioLoaded) {
+    return (
+      <div className="min-h-screen bg-[#161616] text-white flex items-center justify-center text-sm text-[#B9B9B9]">
+        กำลังโหลดข้อมูลผลงาน...
+      </div>
+    );
+  }
 
   if (activeCaseStudy) {
     return (
       <>
         <CaseStudyPage
           study={activeCaseStudy}
+          allProjects={portfolioProjects}
           onBack={() => handleExitCaseStudy('portfolio')}
           onSelectStudy={handleOpenCaseStudy}
           onRequestQuote={(selectedStudy) => {
             window.history.pushState({}, '', '/');
             setActiveWorkSlug(null);
+            setPreviewCaseStudy(null);
             setTimeout(() => handleRequestQuoteFromDemo(selectedStudy), 80);
           }}
           onOpenPortal={handleOpenPortal}
@@ -235,7 +314,10 @@ export default function App() {
           onSelectPackage={handleSelectPackage}
           onApplyEstimate={handleApplyEstimate}
         />
-        <PortfolioSection onOpenCaseStudy={handleOpenCaseStudy} />
+        <PortfolioSection
+          projects={portfolioProjects}
+          onOpenCaseStudy={handleOpenCaseStudy}
+        />
         <ClientPortalShowcase onOpenPortal={handleOpenPortal} />
         <ProcessAndStackSection />
         <FaqSection />

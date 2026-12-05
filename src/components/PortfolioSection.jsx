@@ -76,6 +76,7 @@ function ProjectCard({ study, onOpenCaseStudy, delay = 0 }) {
 }
 
 export function PortfolioSection({
+  projects = CASE_STUDIES,
   onOpenCaseStudy,
   activeFilter: controlledFilter,
   onFilterChange,
@@ -87,10 +88,21 @@ export function PortfolioSection({
     else setInternalFilter(next);
   };
 
+  const studyList = Array.isArray(projects) && projects.length > 0 ? projects : CASE_STUDIES;
+
+  const visibleFilters = CASE_STUDY_FILTERS.filter((filter) => {
+    if (filter.key === 'all') return true;
+    return studyList.some((s) => s.demoType === filter.key);
+  });
+
+  const safeActiveFilter = visibleFilters.some((f) => f.key === activeFilter)
+    ? activeFilter
+    : 'all';
+
   const filteredStudies =
-    activeFilter === 'all'
-      ? CASE_STUDIES
-      : CASE_STUDIES.filter((study) => study.demoType === activeFilter);
+    safeActiveFilter === 'all'
+      ? studyList
+      : studyList.filter((study) => study.demoType === safeActiveFilter);
 
   const isSingleResult = filteredStudies.length === 1;
 
@@ -116,12 +128,12 @@ export function PortfolioSection({
           aria-label="กรองตัวอย่างผลงานตามหมวดหมู่ธุรกิจ"
           className="flex items-center gap-2 overflow-x-auto thin-scroll pb-4 mb-6 sm:mb-9 -mx-4 px-4 sm:mx-0 sm:px-0"
         >
-          {CASE_STUDY_FILTERS.map((filter) => {
-            const selected = activeFilter === filter.key;
+          {visibleFilters.map((filter) => {
+            const selected = safeActiveFilter === filter.key;
             const count =
               filter.key === 'all'
-                ? CASE_STUDIES.length
-                : CASE_STUDIES.filter((s) => s.demoType === filter.key).length;
+                ? studyList.length
+                : studyList.filter((s) => s.demoType === filter.key).length;
 
             return (
               <button
